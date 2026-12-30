@@ -432,3 +432,11 @@ test('long user and host names are read in full', () => {
   const [log] = new RPI({}, quiet).parseLastLogin('homeassistant pts/0        a-very-long-host-name.example.lan 2024-08-06T10:52:20+02:00   still logged in');
   assert.deepStrictEqual([log.user, log.tty, log.host], ['homeassistant', 'pts/0', 'a-very-long-host-name.example.lan']);
 });
+
+test('the update button exists only on a system with apt, and the manifest has the same capabilities', async () => {
+  const driver = createDriver();
+  assert.ok(driver.getCapabilityList({ hasApt: true }).includes('button.update_os'));
+  assert.ok(!driver.getCapabilityList({ hasApt: false }).includes('button.update_os'));
+  await driver.onInit();
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(__dirname, '../../drivers/rpi/driver.compose.json'), 'utf8')).capabilities, driver.ds.capabilities);
+});

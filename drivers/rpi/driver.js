@@ -75,6 +75,7 @@ const capabilities = [
   'alarm_heat',
   'alarm_reboot',
   'meter_updates',
+  'button.update_os',
 ];
 
 class RPiDriver extends Driver {
@@ -94,7 +95,7 @@ class RPiDriver extends Driver {
       if (cap === 'measure_temperature.gpu') return hasGpuTemp !== false;
       if (/^(onoff|button)\.gpio/.test(cap)) return isRaspberryPi && hasGpio !== false;
       if (['alarm_undervoltage', 'alarm_heat'].includes(cap)) return hasThrottled === true;
-      if (['alarm_reboot', 'meter_updates'].includes(cap)) return hasApt === true;
+      if (['alarm_reboot', 'meter_updates', 'button.update_os'].includes(cap)) return hasApt === true;
       return true;
     });
   }

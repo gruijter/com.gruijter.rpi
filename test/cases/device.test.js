@@ -350,3 +350,34 @@ test('flow tokens of a login hold no internal key', async () => {
   await device.updateLogTrigger([]);
   assert.deepStrictEqual(tokens, { user: 'ann' });
 });
+
+test('the update button shows an error at the start, does not wait for the end, and never updates twice at once', async ({ mock }) => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  let updates = 0;
+  let finish;
+  const device = createDevice({
+    update: () => new Promise((resolve, reject) => {
+      updates += 1;
+      finish = { resolve, reject };
+    }),
+    getUpdates: async () => 0,
+  });
+  const listeners = {};
+  device.registerCapabilityListener = (capability, listener) => {
+    listeners[capability] = listener;
+  };
+  await device.registerListeners();
+  const press = listeners['button.update_os'];
+  const refused = assert.rejects(press(), { message: en.errors.noSudo });
+  await new Promise(setImmediate);
+  finish.reject(Object.assign(Error('sudo: ...'), { code: 'noSudo' }));
+  await refused;
+  const pressed = Promise.all([press(), press()]);
+  await new Promise(setImmediate);
+  mock.timers.tick(5000);
+  await pressed;
+  assert.strictEqual(updates, 2);
+  finish.resolve();
+  await new Promise(setImmediate);
+  assert.deepStrictEqual([device.updating, device.values.meter_updates], [null, 0]);
+});

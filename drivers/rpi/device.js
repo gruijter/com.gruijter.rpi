@@ -39,6 +39,7 @@ const OPTIONAL_CAPABILITIES = [
 const WATCH_INTERVAL = 55 * 1000;
 const UPDATE_CHECK_INTERVAL = 24 * 60 * 60 * 1000;
 const UPDATE_CHECK_RETRY = 60 * 60 * 1000;
+const UPDATE_START_TIME = 5 * 1000;
 const LOGIN_ERRORS = ['authFailed', 'invalidKey', 'hostKeyChanged'];
 
 class RPiDevice extends Device {
@@ -616,11 +617,27 @@ class RPiDevice extends Device {
   async update(args, source) {
     return this.attempt(async () => {
       this.log(`${this.getName()} update command sent by ${source}`);
-      await Promise.resolve(this.updateCheck).catch(() => null);
-      await this.rpi.update();
-      this.checkUpdates({ force: true }).catch((err) => this.error(err));
-      return true;
+      if (!this.updating) {
+        this.updating = this.runUpdate().finally(() => {
+          this.updating = null;
+        });
+      }
+      return this.updating;
     });
+  }
+
+  async runUpdate() {
+    await Promise.resolve(this.updateCheck).catch(() => null);
+    await this.rpi.update();
+    this.checkUpdates({ force: true }).catch((err) => this.error(err));
+    return true;
+  }
+
+  // An update takes longer than Homey waits for a button: only an error at the start is shown
+  async startUpdate(source) {
+    const update = this.update({}, source);
+    update.catch(() => null);
+    await Promise.race([update, setTimeoutPromise(UPDATE_START_TIME)]);
   }
 
   async reboot(args, source) {
@@ -702,6 +719,7 @@ class RPiDevice extends Device {
         await this.setGpioFunction({ io: idx, output: value }, 'user app');
       });
     }
+    this.registerCapabilityListener('button.update_os', () => this.startUpdate('user app'));
     this.listenersSet = true;
     this.log(`${this.getName()} ready setting up listeners`);
   }

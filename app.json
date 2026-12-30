@@ -2462,7 +2462,8 @@
         "alarm_undervoltage",
         "alarm_heat",
         "alarm_reboot",
-        "meter_updates"
+        "meter_updates",
+        "button.update_os"
       ],
       "capabilitiesOptions": {
         "measure_temperature.gpu": {
@@ -3191,6 +3192,39 @@
           "uiQuickAction": false,
           "getable": true,
           "setable": true
+        },
+        "button.update_os": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Update OS",
+            "nl": "OS Updaten",
+            "pl": "Zaktualizuj system operacyjny",
+            "da": "Opdater OS",
+            "de": "OS aktualisieren",
+            "es": "Actualizar OS",
+            "fr": "Mettre à jour le système d'exploitation",
+            "it": "Aggiorna OS",
+            "no": "Oppdater OS",
+            "sv": "Uppdatera OS",
+            "ru": "Обновить ОС",
+            "ko": "OS 업데이트",
+            "ar": "تحديث نظام التشغيل"
+          },
+          "desc": {
+            "en": "Installs all updates; this can take a long time.",
+            "nl": "Installeert alle updates; dit kan lang duren.",
+            "pl": "Instaluje wszystkie aktualizacje; może to długo potrwać.",
+            "da": "Installerer alle opdateringer; det kan tage lang tid.",
+            "de": "Installiert alle Updates; das kann lange dauern.",
+            "es": "Instala todas las actualizaciones; puede tardar mucho.",
+            "fr": "Installe toutes les mises à jour ; cela peut prendre longtemps.",
+            "it": "Installa tutti gli aggiornamenti; può richiedere molto tempo.",
+            "no": "Installerer alle oppdateringer; det kan ta lang tid.",
+            "sv": "Installerar alla uppdateringar; det kan ta lång tid.",
+            "ru": "Устанавливает все обновления; это может занять много времени.",
+            "ko": "모든 업데이트를 설치합니다. 시간이 오래 걸릴 수 있습니다.",
+            "ar": "يثبّت جميع التحديثات؛ قد يستغرق ذلك وقتًا طويلًا."
+          }
         }
       },
       "platforms": [
