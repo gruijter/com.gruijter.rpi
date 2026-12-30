@@ -1,3 +1,9 @@
 {
-  "extends": "athom/homey-app"
+  "extends": "athom/homey-app",
+  "overrides": [
+    {
+      "files": ["test/cases/*.js"],
+      "rules": { "@typescript-eslint/no-floating-promises": "off" }
+    }
+  ]
 }

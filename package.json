@@ -10,12 +10,12 @@
     "test": "node --test \"test/cases/*.test.js\""
   },
   "devDependencies": {
-    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.6",
-    "eslint": "^7.32.0",
-    "eslint-config-athom": "^3.1.5"
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.5",
+    "eslint": "^8.57.1",
+    "eslint-config-athom": "^4.0.2"
   },
   "dependencies": {
-    "node-ssh": "^13.2.1",
+    "node-ssh": "^14.0.0",
     "ssh2": "^1.17.0"
   }
 }
