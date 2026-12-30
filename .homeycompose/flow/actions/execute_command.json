@@ -70,7 +70,7 @@
         "ar": "الأمر"
       },
       "placeholder": {
-        "en": "sudo who -u"
+        "en": "who -u"
       }
     }
   ],

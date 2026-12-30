@@ -1,423 +1,493 @@
 [
-  {
-    "type": "group",
-    "label": {
-      "en": "RPi information",
-      "nl": "RPi informatie",
-      "pl": "Informacje o RPi",
-      "da": "RPi information",
-      "de": "RPi Informationen",
-      "es": "Información de RPi",
-      "fr": "Informations sur RPi",
-      "it": "Informazioni su RPi",
-      "no": "RPi informasjon",
-      "sv": "RPi-information",
-      "ru": "Информация о RPi",
-      "ko": "RPi 정보",
-      "ar": "معلومات RPi"
+    {
+        "type": "group",
+        "label": {
+            "en": "RPi information",
+            "nl": "RPi informatie",
+            "pl": "Informacje o RPi",
+            "da": "RPi information",
+            "de": "RPi Informationen",
+            "es": "Información de RPi",
+            "fr": "Informations sur RPi",
+            "it": "Informazioni su RPi",
+            "no": "RPi informasjon",
+            "sv": "RPi-information",
+            "ru": "Информация о RPi",
+            "ko": "RPi 정보",
+            "ar": "معلومات RPi"
+        },
+        "children": [
+            {
+                "id": "hostName",
+                "type": "label",
+                "label": {
+                    "en": "Name on network",
+                    "nl": "Naam in het netwerk",
+                    "pl": "Nazwa w sieci",
+                    "da": "Navn på netværk",
+                    "de": "Name im Netzwerk",
+                    "es": "Nombre en la red",
+                    "fr": "Nom sur le réseau",
+                    "it": "Nome sulla rete",
+                    "no": "Navn på nettverket",
+                    "sv": "Namn på nätverket",
+                    "ru": "Имя в сети",
+                    "ko": "네트워크의 이름",
+                    "ar": "الاسم على الشبكة"
+                },
+                "value": ""
+            },
+            {
+                "id": "model",
+                "type": "label",
+                "label": {
+                    "en": "Model",
+                    "nl": "Model",
+                    "pl": "Model",
+                    "da": "Model",
+                    "de": "Modell",
+                    "es": "Modelo",
+                    "fr": "Modèle",
+                    "it": "Modello",
+                    "no": "Modell",
+                    "sv": "Modell",
+                    "ru": "Модель",
+                    "ko": "모델",
+                    "ar": "الطراز"
+                },
+                "value": ""
+            },
+            {
+                "id": "revision",
+                "type": "label",
+                "label": {
+                    "en": "Revision",
+                    "nl": "Revisie",
+                    "pl": "Rewizja",
+                    "da": "Revision",
+                    "de": "Revision",
+                    "es": "Revisión",
+                    "fr": "Révision",
+                    "it": "Revisione",
+                    "no": "Revisjon",
+                    "sv": "Revision",
+                    "ru": "Ревизия",
+                    "ko": "수정",
+                    "ar": "المراجعة"
+                },
+                "value": ""
+            },
+            {
+                "id": "serial",
+                "type": "label",
+                "label": {
+                    "en": "S/N",
+                    "nl": "S/N",
+                    "pl": "Numer Seryjny",
+                    "da": "S/N",
+                    "de": "S/N",
+                    "es": "N/S",
+                    "fr": "S/N",
+                    "it": "S/N",
+                    "no": "S/N",
+                    "sv": "S/N",
+                    "ru": "С/Н",
+                    "ko": "일련 번호",
+                    "ar": "الرقم التسلسلي"
+                },
+                "value": ""
+            },
+            {
+                "id": "processors",
+                "type": "label",
+                "label": {
+                    "en": "Processors",
+                    "nl": "Processoren",
+                    "pl": "Procesory",
+                    "da": "Processorer",
+                    "de": "Prozessoren",
+                    "es": "Procesadores",
+                    "fr": "Processeurs",
+                    "it": "Processori",
+                    "no": "Prosessorer",
+                    "sv": "Processorer",
+                    "ru": "Процессоры",
+                    "ko": "프로세서",
+                    "ar": "المعالجات"
+                },
+                "value": ""
+            },
+            {
+                "id": "osArch",
+                "type": "label",
+                "label": {
+                    "en": "OS Architecture",
+                    "nl": "OS Architectuur",
+                    "pl": "Architektura systemu operacyjnego",
+                    "da": "OS-arkitektur",
+                    "de": "Betriebssystemarchitektur",
+                    "es": "Arquitectura del SO",
+                    "fr": "Architecture OS",
+                    "it": "Architettura OS",
+                    "no": "OS-arkitektur",
+                    "sv": "OS-arkitektur",
+                    "ru": "Архитектура ОС",
+                    "ko": "운영 체제 아키텍처",
+                    "ar": "بنية نظام التشغيل"
+                },
+                "value": ""
+            },
+            {
+                "id": "osName",
+                "type": "label",
+                "label": {
+                    "en": "OS Name",
+                    "nl": "OS Naam",
+                    "pl": "Nazwa systemu operacyjnego",
+                    "da": "OS-navn",
+                    "de": "Betriebssystemname",
+                    "es": "Nombre del SO",
+                    "fr": "Nom du système d'exploitation",
+                    "it": "Nome del sistema operativo",
+                    "no": "OS-navn",
+                    "sv": "OS-namn",
+                    "ru": "Имя ОС",
+                    "ko": "운영 체제 이름",
+                    "ar": "اسم نظام التشغيل"
+                },
+                "value": ""
+            },
+            {
+                "id": "osVersion",
+                "type": "label",
+                "label": {
+                    "en": "OS Version",
+                    "nl": "OS Versie",
+                    "pl": "Wersja systemu operacyjnego",
+                    "da": "OS-version",
+                    "de": "Betriebssystemversion",
+                    "es": "Versión del SO",
+                    "fr": "Version de l'OS",
+                    "it": "Versione del sistema operativo",
+                    "no": "OS-versjon",
+                    "sv": "OS-version",
+                    "ru": "Версия ОС",
+                    "ko": "운영 체제 버전",
+                    "ar": "إصدار نظام التشغيل"
+                },
+                "value": ""
+            },
+            {
+                "id": "sudo_access",
+                "type": "label",
+                "label": {
+                    "en": "Restart and update",
+                    "nl": "Herstarten en updaten",
+                    "de": "Neustart und Update",
+                    "fr": "Redémarrage et mise à jour",
+                    "es": "Reinicio y actualización",
+                    "it": "Riavvio e aggiornamento",
+                    "da": "Genstart og opdatering",
+                    "sv": "Omstart och uppdatering",
+                    "no": "Omstart og oppdatering",
+                    "pl": "Restart i aktualizacja",
+                    "ru": "Перезагрузка и обновление",
+                    "ko": "재시작 및 업데이트",
+                    "ar": "إعادة التشغيل والتحديث"
+                },
+                "hint": {
+                    "en": "If off: turn off 'Admin Password' in raspi-config on your RPi, under System.",
+                    "nl": "Bij Uit: zet op je RPi in raspi-config, onder System, 'Admin Password' uit.",
+                    "de": "Bei Aus: Schalte auf deinem RPi in raspi-config unter System 'Admin Password' aus.",
+                    "fr": "Si désactivé : désactivez 'Admin Password' dans raspi-config sur votre RPi, sous System.",
+                    "es": "Si está desactivado: desactiva 'Admin Password' en raspi-config en tu RPi, en System.",
+                    "it": "Se disattivato: disattiva 'Admin Password' in raspi-config sul tuo RPi, sotto System.",
+                    "da": "Hvis fra: slå 'Admin Password' fra i raspi-config på din RPi under System.",
+                    "sv": "Om av: stäng av 'Admin Password' i raspi-config på din RPi, under System.",
+                    "no": "Hvis av: slå av 'Admin Password' i raspi-config på RPi-en, under System.",
+                    "pl": "Jeśli wyłączone: wyłącz 'Admin Password' w raspi-config na RPi, w menu System.",
+                    "ru": "Если выключено: отключите 'Admin Password' в raspi-config на RPi, в меню System.",
+                    "ko": "꺼져 있으면 RPi의 raspi-config에서 System 메뉴의 'Admin Password'를 끄세요.",
+                    "ar": "إذا كان متوقفًا: أوقف 'Admin Password' في raspi-config على جهاز RPi ضمن System."
+                },
+                "value": ""
+            },
+            {
+                "id": "docker_access",
+                "type": "label",
+                "label": {
+                    "en": "Docker",
+                    "nl": "Docker",
+                    "de": "Docker",
+                    "fr": "Docker",
+                    "es": "Docker",
+                    "it": "Docker",
+                    "da": "Docker",
+                    "sv": "Docker",
+                    "no": "Docker",
+                    "pl": "Docker",
+                    "ru": "Docker",
+                    "ko": "Docker",
+                    "ar": "Docker"
+                },
+                "hint": {
+                    "en": "If off: add your user to the docker group on your RPi.",
+                    "nl": "Bij Uit: voeg je gebruiker op je RPi toe aan de docker-groep.",
+                    "de": "Bei Aus: Füge deinen Benutzer auf deinem RPi der Gruppe docker hinzu.",
+                    "fr": "Si désactivé : ajoutez votre utilisateur au groupe docker sur votre RPi.",
+                    "es": "Si está desactivado: añade tu usuario al grupo docker en tu RPi.",
+                    "it": "Se disattivato: aggiungi il tuo utente al gruppo docker sul tuo RPi.",
+                    "da": "Hvis fra: føj din bruger til gruppen docker på din RPi.",
+                    "sv": "Om av: lägg till din användare i gruppen docker på din RPi.",
+                    "no": "Hvis av: legg brukeren din til i gruppen docker på RPi-en.",
+                    "pl": "Jeśli wyłączone: dodaj swojego użytkownika do grupy docker na RPi.",
+                    "ru": "Если выключено: добавьте пользователя в группу docker на RPi.",
+                    "ko": "꺼져 있으면 RPi에서 사용자를 docker 그룹에 추가하세요.",
+                    "ar": "إذا كان متوقفًا: أضف المستخدم إلى مجموعة docker على جهاز RPi."
+                },
+                "value": ""
+            }
+        ]
     },
-    "children": [
-      {
-        "id": "hostName",
-        "type": "label",
+    {
+        "type": "group",
         "label": {
-          "en": "Name on network",
-          "nl": "Naam in het netwerk",
-          "pl": "Nazwa w sieci",
-          "da": "Navn på netværk",
-          "de": "Name im Netzwerk",
-          "es": "Nombre en la red",
-          "fr": "Nom sur le réseau",
-          "it": "Nome sulla rete",
-          "no": "Navn på nettverket",
-          "sv": "Namn på nätverket",
-          "ru": "Имя в сети",
-          "ko": "네트워크의 이름",
-          "ar": "الاسم على الشبكة"
+            "en": "Connection settings",
+            "nl": "Verbinding instellingen",
+            "pl": "Ustawienia połączenia",
+            "da": "Forbindelsesindstillinger",
+            "de": "Verbindungseinstellungen",
+            "es": "Ajustes de conexión",
+            "fr": "Paramètres de connexion",
+            "it": "Impostazioni di connessione",
+            "no": "Tilkoblingsinnstillinger",
+            "sv": "Anslutningsinställningar",
+            "ru": "Настройки подключения",
+            "ko": "연결 설정",
+            "ar": "إعدادات الاتصال"
         },
-        "value": ""
-      },
-      {
-        "id": "model",
-        "type": "label",
-        "label": {
-          "en": "Model",
-          "nl": "Model",
-          "pl": "Model",
-          "da": "Model",
-          "de": "Modell",
-          "es": "Modelo",
-          "fr": "Modèle",
-          "it": "Modello",
-          "no": "Modell",
-          "sv": "Modell",
-          "ru": "Модель",
-          "ko": "모델",
-          "ar": "الطراز"
-        },
-        "value": ""
-      },
-      {
-        "id": "revision",
-        "type": "label",
-        "label": {
-          "en": "Revision",
-          "nl": "Revisie",
-          "pl": "Rewizja",
-          "da": "Revision",
-          "de": "Revision",
-          "es": "Revisión",
-          "fr": "Révision",
-          "it": "Revisione",
-          "no": "Revisjon",
-          "sv": "Revision",
-          "ru": "Ревизия",
-          "ko": "수정",
-          "ar": "المراجعة"
-        },
-        "value": ""
-      },
-      {
-        "id": "serial",
-        "type": "label",
-        "label": {
-          "en": "S/N",
-          "nl": "S/N",
-          "pl": "Numer Seryjny",
-          "da": "S/N",
-          "de": "S/N",
-          "es": "N/S",
-          "fr": "S/N",
-          "it": "S/N",
-          "no": "S/N",
-          "sv": "S/N",
-          "ru": "С/Н",
-          "ko": "일련 번호",
-          "ar": "الرقم التسلسلي"
-        },
-        "value": ""
-      },
-      {
-        "id": "processors",
-        "type": "label",
-        "label": {
-          "en": "Processors",
-          "nl": "Processoren",
-          "pl": "Procesory",
-          "da": "Processorer",
-          "de": "Prozessoren",
-          "es": "Procesadores",
-          "fr": "Processeurs",
-          "it": "Processori",
-          "no": "Prosessorer",
-          "sv": "Processorer",
-          "ru": "Процессоры",
-          "ko": "프로세서",
-          "ar": "المعالجات"
-        },
-        "value": ""
-      },
-      {
-        "id": "osArch",
-        "type": "label",
-        "label": {
-          "en": "OS Architecture",
-          "nl": "OS Architectuur",
-          "pl": "Architektura systemu operacyjnego",
-          "da": "OS-arkitektur",
-          "de": "Betriebssystemarchitektur",
-          "es": "Arquitectura del SO",
-          "fr": "Architecture OS",
-          "it": "Architettura OS",
-          "no": "OS-arkitektur",
-          "sv": "OS-arkitektur",
-          "ru": "Архитектура ОС",
-          "ko": "운영 체제 아키텍처",
-          "ar": "بنية نظام التشغيل"
-        },
-        "value": ""
-      },
-      {
-        "id": "osName",
-        "type": "label",
-        "label": {
-          "en": "OS Name",
-          "nl": "OS Naam",
-          "pl": "Nazwa systemu operacyjnego",
-          "da": "OS-navn",
-          "de": "Betriebssystemname",
-          "es": "Nombre del SO",
-          "fr": "Nom du système d'exploitation",
-          "it": "Nome del sistema operativo",
-          "no": "OS-navn",
-          "sv": "OS-namn",
-          "ru": "Имя ОС",
-          "ko": "운영 체제 이름",
-          "ar": "اسم نظام التشغيل"
-        },
-        "value": ""
-      },
-      {
-        "id": "osVersion",
-        "type": "label",
-        "label": {
-          "en": "OS Version",
-          "nl": "OS Versie",
-          "pl": "Wersja systemu operacyjnego",
-          "da": "OS-version",
-          "de": "Betriebssystemversion",
-          "es": "Versión del SO",
-          "fr": "Version de l'OS",
-          "it": "Versione del sistema operativo",
-          "no": "OS-versjon",
-          "sv": "OS-version",
-          "ru": "Версия ОС",
-          "ko": "운영 체제 버전",
-          "ar": "إصدار نظام التشغيل"
-        },
-        "value": ""
-      }
-    ]
-  },
-  {
-    "type": "group",
-    "label": {
-      "en": "Connection settings",
-      "nl": "Verbinding instellingen",
-      "pl": "Ustawienia połączenia",
-      "da": "Forbindelsesindstillinger",
-      "de": "Verbindungseinstellungen",
-      "es": "Ajustes de conexión",
-      "fr": "Paramètres de connexion",
-      "it": "Impostazioni di connessione",
-      "no": "Tilkoblingsinnstillinger",
-      "sv": "Anslutningsinställningar",
-      "ru": "Настройки подключения",
-      "ko": "연결 설정",
-      "ar": "إعدادات الاتصال"
+        "children": [
+            {
+                "id": "host",
+                "type": "text",
+                "label": {
+                    "en": "URL or IP address",
+                    "nl": "URL of IP adres",
+                    "pl": "URL adresu IP",
+                    "da": "URL eller IP-adresse",
+                    "de": "URL oder IP-Adresse",
+                    "es": "URL o dirección IP",
+                    "fr": "URL ou adresse IP",
+                    "it": "URL o indirizzo IP",
+                    "no": "URL eller IP-adresse",
+                    "sv": "URL eller IP-adress",
+                    "ru": "URL или IP-адрес",
+                    "ko": "URL 또는 IP 주소",
+                    "ar": "عنوان URL أو IP"
+                },
+                "value": ""
+            },
+            {
+                "id": "port",
+                "type": "number",
+                "label": {
+                    "en": "Port",
+                    "nl": "Poort",
+                    "pl": "Port",
+                    "da": "Port",
+                    "de": "Port",
+                    "es": "Puerto",
+                    "fr": "Port",
+                    "it": "Porta",
+                    "no": "Port",
+                    "sv": "Port",
+                    "ru": "Порт",
+                    "ko": "포트",
+                    "ar": "المنفذ"
+                },
+                "hint": {
+                    "en": "Default is 22.",
+                    "nl": "Standaard is 22.",
+                    "pl": "Domyślny to 22.",
+                    "da": "Standard er 22.",
+                    "de": "Standard ist 22.",
+                    "es": "El valor predeterminado es 22.",
+                    "fr": "La valeur par défaut est 22.",
+                    "it": "Il valore predefinito è 22.",
+                    "no": "Standard er 22.",
+                    "sv": "Standard är 22.",
+                    "ru": "По умолчанию 22.",
+                    "ko": "기본값은 22입니다.",
+                    "ar": "الافتراضي هو 22."
+                },
+                "value": 22
+            },
+            {
+                "id": "username",
+                "type": "text",
+                "label": {
+                    "en": "Username",
+                    "nl": "Gebruikersnaam",
+                    "pl": "Nazwa użytkownika",
+                    "da": "Brugernavn",
+                    "de": "Benutzername",
+                    "es": "Nombre de usuario",
+                    "fr": "Nom d'utilisateur",
+                    "it": "Nome utente",
+                    "no": "Brukernavn",
+                    "sv": "Användarnamn",
+                    "ru": "Имя пользователя",
+                    "ko": "사용자 이름",
+                    "ar": "اسم المستخدم"
+                },
+                "hint": {
+                    "en": "Default is pi.",
+                    "nl": "Standaard is pi.",
+                    "pl": "Domyślna to pi",
+                    "da": "Standard er pi.",
+                    "de": "Standard ist pi.",
+                    "es": "El valor predeterminado es pi.",
+                    "fr": "La valeur par défaut est pi.",
+                    "it": "Il valore predefinito è pi.",
+                    "no": "Standard er pi.",
+                    "sv": "Standard är pi.",
+                    "ru": "По умолчанию pi.",
+                    "ko": "기본값은 pi입니다.",
+                    "ar": "الافتراضي هو pi."
+                },
+                "value": ""
+            },
+            {
+                "id": "password",
+                "type": "password",
+                "label": {
+                    "en": "Password",
+                    "nl": "Wachtwoord",
+                    "pl": "Hasło",
+                    "da": "Adgangskode",
+                    "de": "Passwort",
+                    "es": "Contraseña",
+                    "fr": "Mot de passe",
+                    "it": "Password",
+                    "no": "Passord",
+                    "sv": "Lösenord",
+                    "ru": "Пароль",
+                    "ko": "비밀번호",
+                    "ar": "كلمة المرور"
+                },
+                "hint": {
+                    "en": "Leave empty to log in with the SSH key.",
+                    "nl": "Laat leeg om in te loggen met de SSH-sleutel.",
+                    "pl": "Pozostaw puste, aby logować się kluczem SSH.",
+                    "da": "Lad feltet være tomt for at logge ind med SSH-nøglen.",
+                    "de": "Leer lassen, um dich mit dem SSH-Schlüssel anzumelden.",
+                    "es": "Déjalo vacío para iniciar sesión con la clave SSH.",
+                    "fr": "Laissez vide pour vous connecter avec la clé SSH.",
+                    "it": "Lascia vuoto per accedere con la chiave SSH.",
+                    "no": "La stå tomt for å logge inn med SSH-nøkkelen.",
+                    "sv": "Lämna tomt för att logga in med SSH-nyckeln.",
+                    "ru": "Оставьте пустым, чтобы входить с SSH-ключом.",
+                    "ko": "SSH 키로 로그인하려면 비워 두세요.",
+                    "ar": "اتركها فارغة لتسجيل الدخول بمفتاح SSH."
+                },
+                "value": ""
+            }
+        ]
     },
-    "children": [
-      {
-        "id": "host",
-        "type": "text",
+    {
+        "type": "group",
         "label": {
-          "en": "URL or IP address",
-          "nl": "URL of IP adres",
-          "pl": "URL adresu IP",
-          "da": "URL eller IP-adresse",
-          "de": "URL oder IP-Adresse",
-          "es": "URL o dirección IP",
-          "fr": "URL ou adresse IP",
-          "it": "URL o indirizzo IP",
-          "no": "URL eller IP-adresse",
-          "sv": "URL eller IP-adress",
-          "ru": "URL или IP-адрес",
-          "ko": "URL 또는 IP 주소",
-          "ar": "عنوان URL أو IP"
+            "en": "Monitoring settings",
+            "nl": "Monitoring instellingen",
+            "pl": "Ustawienia monitorowania",
+            "da": "Overvågningsindstillinger",
+            "de": "Überwachungseinstellungen",
+            "es": "Configuración de monitoreo",
+            "fr": "Paramètres de surveillance",
+            "it": "Impostazioni di monitoraggio",
+            "no": "Overvåkingsinnstillinger",
+            "sv": "Övervakningsinställningar",
+            "ru": "Настройки мониторинга",
+            "ko": "모니터링 설정",
+            "ar": "إعدادات المراقبة"
         },
-        "value": ""
-      },
-      {
-        "id": "port",
-        "type": "number",
-        "label": {
-          "en": "Port",
-          "nl": "Poort",
-          "pl": "Port",
-          "da": "Port",
-          "de": "Port",
-          "es": "Puerto",
-          "fr": "Port",
-          "it": "Porta",
-          "no": "Port",
-          "sv": "Port",
-          "ru": "Порт",
-          "ko": "포트",
-          "ar": "المنفذ"
-        },
-        "hint": {
-          "en": "Default is 22.",
-          "nl": "Standaard is 22.",
-          "pl": "Domyślny to 22.",
-          "da": "Standard er 22.",
-          "de": "Standard ist 22.",
-          "es": "El valor predeterminado es 22.",
-          "fr": "La valeur par défaut est 22.",
-          "it": "Il valore predefinito è 22.",
-          "no": "Standard er 22.",
-          "sv": "Standard är 22.",
-          "ru": "По умолчанию 22.",
-          "ko": "기본값은 22입니다.",
-          "ar": "الافتراضي هو 22."
-        },
-        "value": 22
-      },
-      {
-        "id": "username",
-        "type": "text",
-        "label": {
-          "en": "Username",
-          "nl": "Gebruikersnaam",
-          "pl": "Nazwa użytkownika",
-          "da": "Brugernavn",
-          "de": "Benutzername",
-          "es": "Nombre de usuario",
-          "fr": "Nom d'utilisateur",
-          "it": "Nome utente",
-          "no": "Brukernavn",
-          "sv": "Användarnamn",
-          "ru": "Имя пользователя",
-          "ko": "사용자 이름",
-          "ar": "اسم المستخدم"
-        },
-        "hint": {
-          "en": "Default is pi.",
-          "nl": "Standaard is pi.",
-          "pl": "Domyślna to pi",
-          "da": "Standard er pi.",
-          "de": "Standard ist pi.",
-          "es": "El valor predeterminado es pi.",
-          "fr": "La valeur par défaut est pi.",
-          "it": "Il valore predefinito è pi.",
-          "no": "Standard er pi.",
-          "sv": "Standard är pi.",
-          "ru": "По умолчанию pi.",
-          "ko": "기본값은 pi입니다.",
-          "ar": "الافتراضي هو pi."
-        },
-        "value": ""
-      },
-      {
-        "id": "password",
-        "type": "password",
-        "label": {
-          "en": "Password",
-          "nl": "Wachtwoord",
-          "pl": "Hasło",
-          "da": "Adgangskode",
-          "de": "Passwort",
-          "es": "Contraseña",
-          "fr": "Mot de passe",
-          "it": "Password",
-          "no": "Passord",
-          "sv": "Lösenord",
-          "ru": "Пароль",
-          "ko": "비밀번호",
-          "ar": "كلمة المرور"
-        },
-        "hint": {
-          "en": "Leave empty to log in with the SSH key.",
-          "nl": "Laat leeg om in te loggen met de SSH-sleutel.",
-          "pl": "Pozostaw puste, aby logować się kluczem SSH.",
-          "da": "Lad feltet være tomt for at logge ind med SSH-nøglen.",
-          "de": "Leer lassen, um dich mit dem SSH-Schlüssel anzumelden.",
-          "es": "Déjalo vacío para iniciar sesión con la clave SSH.",
-          "fr": "Laissez vide pour vous connecter avec la clé SSH.",
-          "it": "Lascia vuoto per accedere con la chiave SSH.",
-          "no": "La stå tomt for å logge inn med SSH-nøkkelen.",
-          "sv": "Lämna tomt för att logga in med SSH-nyckeln.",
-          "ru": "Оставьте пустым, чтобы входить с SSH-ключом.",
-          "ko": "SSH 키로 로그인하려면 비워 두세요.",
-          "ar": "اتركها فارغة لتسجيل الدخول بمفتاح SSH."
-        },
-        "value": ""
-      }
-    ]
-  },
-  {
-    "type": "group",
-    "label": {
-      "en": "Monitoring settings",
-      "nl": "Monitoring instellingen",
-      "pl": "Ustawienia monitorowania",
-      "da": "Overvågningsindstillinger",
-      "de": "Überwachungseinstellungen",
-      "es": "Configuración de monitoreo",
-      "fr": "Paramètres de surveillance",
-      "it": "Impostazioni di monitoraggio",
-      "no": "Overvåkingsinnstillinger",
-      "sv": "Övervakningsinställningar",
-      "ru": "Настройки мониторинга",
-      "ko": "모니터링 설정",
-      "ar": "إعدادات المراقبة"
-    },
-    "children": [
-      {
-        "id": "pollingIntervalSlow",
-        "type": "number",
-        "label": {
-          "en": "Status update interval (s)",
-          "nl": "Status update interval (s)",
-          "pl": "Interwał aktualizacji statusu (s)",
-          "da": "Statusopdateringsinterval (s)",
-          "de": "Statusaktualisierungsintervall (s)",
-          "es": "Intervalo de actualización de estado (s)",
-          "fr": "Intervalle de mise à jour de l'état (s)",
-          "it": "Intervallo di aggiornamento dello stato (s)",
-          "no": "Statusoppdateringsintervall (s)",
-          "sv": "Statusuppdateringsintervall (s)",
-          "ru": "Интервал обновления статуса (с)",
-          "ko": "상태 업데이트 간격 (초)",
-          "ar": "الفاصل الزمني لتحديث الحالة (ث)"
-        },
-        "hint": {
-          "en": "A lower value provides faster updates in Homey.",
-          "nl": "Een lagere waarde geeft snellere updates in Homey.",
-          "pl": "Niższa wartość zapewnia szybsze aktualizacje w Homey.",
-          "da": "En lavere værdi giver hurtigere opdateringer i Homey.",
-          "de": "Ein niedrigerer Wert führt zu schnelleren Updates in Homey.",
-          "es": "Un valor más bajo proporciona actualizaciones más rápidas en Homey.",
-          "fr": "Une valeur plus basse permet des mises à jour plus rapides dans Homey.",
-          "it": "Un valore più basso fornisce aggiornamenti più rapidi in Homey.",
-          "no": "En lavere verdi gir raskere oppdateringer i Homey.",
-          "sv": "Ett lägre värde ger snabbare uppdateringar i Homey.",
-          "ru": "Нижнее значение обеспечивает более быстрые обновления в Homey.",
-          "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다.",
-          "ar": "القيمة الأقل توفر تحديثات أسرع في Homey."
-        },
-        "min": 5,
-        "max": 60,
-        "step": 1,
-        "value": 10
-      },
-      {
-        "id": "pollingInterval",
-        "type": "number",
-        "label": {
-          "en": "GPIO status update interval (s)",
-          "nl": "GPIO status update interval (s)",
-          "pl": "Interwał aktualizacji statusu GPIO (s)",
-          "da": "GPIO-statusopdateringsinterval (s)",
-          "de": "GPIO-Statusaktualisierungsintervall (s)",
-          "es": "Intervalo de actualización del estado GPIO (s)",
-          "fr": "Intervalle de mise à jour de l'état GPIO (s)",
-          "it": "Intervallo di aggiornamento dello stato GPIO (s)",
-          "no": "GPIO-statusoppdateringsintervall (s)",
-          "sv": "GPIO-statusuppdateringsintervall (s)",
-          "ru": "Интервал обновления статуса GPIO (с)",
-          "ko": "GPIO 상태 업데이트 간격 (초)",
-          "ar": "الفاصل الزمني لتحديث حالة GPIO ‏(ث)"
-        },
-        "hint": {
-          "en": "A lower value provides faster updates in Homey. Set to 0 to disable GPIO status polling.",
-          "nl": "Een lagere waarde geeft snellere updates in Homey. Zet op 0 om GPIO status polling uit te zetten.",
-          "pl": "Niższa wartość zapewnia szybsze aktualizacje w Homey. Ustaw na 0, aby wyłączyć sondowanie stanu GPIO.",
-          "da": "En lavere værdi giver hurtigere opdateringer i Homey. Indstil til 0 for at deaktivere GPIO-statuspolling.",
-          "de": "Ein niedrigerer Wert führt zu schnelleren Updates in Homey. Stellen Sie auf 0 ein, um die GPIO-Statusabfrage zu deaktivieren.",
-          "es": "Un valor más bajo proporciona actualizaciones más rápidas en Homey. Ajusta a 0 para deshabilitar la sondeo del estado GPIO.",
-          "fr": "Une valeur plus basse permet des mises à jour plus rapides dans Homey. Réglez sur 0 pour désactiver le sondage de l'état GPIO.",
-          "it": "Un valore più basso fornisce aggiornamenti più rapidi in Homey. Imposta a 0 per disabilitare il polling dello stato GPIO.",
-          "no": "En lavere verdi gir raskere oppdateringer i Homey. Sett til 0 for å deaktivere GPIO-statuspolling.",
-          "sv": "Ett lägre värde ger snabbare uppdateringar i Homey. Ställ in på 0 för att inaktivera GPIO-statuspolling.",
-          "ru": "Нижнее значение обеспечивает более быстрые обновления в Homey. Установите значение 0, чтобы отключить опрос состояния GPIO.",
-          "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다. GPIO 상태 폴링을 비활성화하려면 0으로 설정하십시오.",
-          "ar": "القيمة الأقل توفر تحديثات أسرع في Homey. اضبطها على 0 لتعطيل متابعة حالة GPIO."
-        },
-        "min": 0,
-        "max": 5,
-        "step": 1,
-        "value": 5
-      }
-    ]
-  }
+        "children": [
+            {
+                "id": "pollingIntervalSlow",
+                "type": "number",
+                "label": {
+                    "en": "Status update interval (s)",
+                    "nl": "Status update interval (s)",
+                    "pl": "Interwał aktualizacji statusu (s)",
+                    "da": "Statusopdateringsinterval (s)",
+                    "de": "Statusaktualisierungsintervall (s)",
+                    "es": "Intervalo de actualización de estado (s)",
+                    "fr": "Intervalle de mise à jour de l'état (s)",
+                    "it": "Intervallo di aggiornamento dello stato (s)",
+                    "no": "Statusoppdateringsintervall (s)",
+                    "sv": "Statusuppdateringsintervall (s)",
+                    "ru": "Интервал обновления статуса (с)",
+                    "ko": "상태 업데이트 간격 (초)",
+                    "ar": "الفاصل الزمني لتحديث الحالة (ث)"
+                },
+                "hint": {
+                    "en": "A lower value provides faster updates in Homey.",
+                    "nl": "Een lagere waarde geeft snellere updates in Homey.",
+                    "pl": "Niższa wartość zapewnia szybsze aktualizacje w Homey.",
+                    "da": "En lavere værdi giver hurtigere opdateringer i Homey.",
+                    "de": "Ein niedrigerer Wert führt zu schnelleren Updates in Homey.",
+                    "es": "Un valor más bajo proporciona actualizaciones más rápidas en Homey.",
+                    "fr": "Une valeur plus basse permet des mises à jour plus rapides dans Homey.",
+                    "it": "Un valore più basso fornisce aggiornamenti più rapidi in Homey.",
+                    "no": "En lavere verdi gir raskere oppdateringer i Homey.",
+                    "sv": "Ett lägre värde ger snabbare uppdateringar i Homey.",
+                    "ru": "Нижнее значение обеспечивает более быстрые обновления в Homey.",
+                    "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다.",
+                    "ar": "القيمة الأقل توفر تحديثات أسرع في Homey."
+                },
+                "min": 5,
+                "max": 60,
+                "step": 1,
+                "value": 10
+            },
+            {
+                "id": "pollingInterval",
+                "type": "number",
+                "label": {
+                    "en": "GPIO status update interval (s)",
+                    "nl": "GPIO status update interval (s)",
+                    "pl": "Interwał aktualizacji statusu GPIO (s)",
+                    "da": "GPIO-statusopdateringsinterval (s)",
+                    "de": "GPIO-Statusaktualisierungsintervall (s)",
+                    "es": "Intervalo de actualización del estado GPIO (s)",
+                    "fr": "Intervalle de mise à jour de l'état GPIO (s)",
+                    "it": "Intervallo di aggiornamento dello stato GPIO (s)",
+                    "no": "GPIO-statusoppdateringsintervall (s)",
+                    "sv": "GPIO-statusuppdateringsintervall (s)",
+                    "ru": "Интервал обновления статуса GPIO (с)",
+                    "ko": "GPIO 상태 업데이트 간격 (초)",
+                    "ar": "الفاصل الزمني لتحديث حالة GPIO ‏(ث)"
+                },
+                "hint": {
+                    "en": "A lower value provides faster updates in Homey. Set to 0 to disable GPIO status polling.",
+                    "nl": "Een lagere waarde geeft snellere updates in Homey. Zet op 0 om GPIO status polling uit te zetten.",
+                    "pl": "Niższa wartość zapewnia szybsze aktualizacje w Homey. Ustaw na 0, aby wyłączyć sondowanie stanu GPIO.",
+                    "da": "En lavere værdi giver hurtigere opdateringer i Homey. Indstil til 0 for at deaktivere GPIO-statuspolling.",
+                    "de": "Ein niedrigerer Wert führt zu schnelleren Updates in Homey. Stellen Sie auf 0 ein, um die GPIO-Statusabfrage zu deaktivieren.",
+                    "es": "Un valor más bajo proporciona actualizaciones más rápidas en Homey. Ajusta a 0 para deshabilitar la sondeo del estado GPIO.",
+                    "fr": "Une valeur plus basse permet des mises à jour plus rapides dans Homey. Réglez sur 0 pour désactiver le sondage de l'état GPIO.",
+                    "it": "Un valore più basso fornisce aggiornamenti più rapidi in Homey. Imposta a 0 per disabilitare il polling dello stato GPIO.",
+                    "no": "En lavere verdi gir raskere oppdateringer i Homey. Sett til 0 for å deaktivere GPIO-statuspolling.",
+                    "sv": "Ett lägre värde ger snabbare uppdateringar i Homey. Ställ in på 0 för att inaktivera GPIO-statuspolling.",
+                    "ru": "Нижнее значение обеспечивает более быстрые обновления в Homey. Установите значение 0, чтобы отключить опрос состояния GPIO.",
+                    "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다. GPIO 상태 폴링을 비활성화하려면 0으로 설정하십시오.",
+                    "ar": "القيمة الأقل توفر تحديثات أسرع في Homey. اضبطها على 0 لتعطيل متابعة حالة GPIO."
+                },
+                "min": 0,
+                "max": 5,
+                "step": 1,
+                "value": 5
+            }
+        ]
+    }
 ]

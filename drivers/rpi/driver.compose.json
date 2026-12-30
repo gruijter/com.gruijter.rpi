@@ -68,7 +68,9 @@
     "alarm_heat",
     "alarm_reboot",
     "meter_updates",
-    "button.update_os"
+    "button.update_os",
+    "sudo_access",
+    "docker_access"
   ],
   "capabilitiesOptions": {
     "measure_temperature.gpu": {

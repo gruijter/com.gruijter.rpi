@@ -76,6 +76,9 @@ const capabilities = [
   'alarm_reboot',
   'meter_updates',
   'button.update_os',
+  // Hidden: these select the devices of the flow cards that need sudo or Docker
+  'sudo_access',
+  'docker_access',
 ];
 
 class RPiDriver extends Driver {
@@ -86,7 +89,7 @@ class RPiDriver extends Driver {
   }
 
   getCapabilityList({
-    model, hasFan, hasFanPct, hasGpio, hasGpuTemp, hasThrottled, hasApt,
+    model, hasFan, hasFanPct, hasGpio, hasGpuTemp, hasThrottled, hasApt, hasSudo, hasDocker,
   }) {
     const isRaspberryPi = !!model && model.toLowerCase().includes('raspberry pi');
     return capabilities.filter((cap) => {
@@ -95,7 +98,10 @@ class RPiDriver extends Driver {
       if (cap === 'measure_temperature.gpu') return hasGpuTemp !== false;
       if (/^(onoff|button)\.gpio/.test(cap)) return isRaspberryPi && hasGpio !== false;
       if (['alarm_undervoltage', 'alarm_heat'].includes(cap)) return hasThrottled === true;
-      if (['alarm_reboot', 'meter_updates', 'button.update_os'].includes(cap)) return hasApt === true;
+      if (cap === 'alarm_reboot') return hasApt === true;
+      if (['meter_updates', 'button.update_os'].includes(cap)) return hasApt === true && hasSudo !== false;
+      if (cap === 'sudo_access') return hasSudo !== false;
+      if (cap === 'docker_access') return hasDocker !== false;
       return true;
     });
   }
@@ -114,6 +120,18 @@ class RPiDriver extends Driver {
       detected.has_gpio = !!method;
     }
     return detected;
+  }
+
+  describeAccess(access) {
+    if (!access) return { store: {}, settings: {} };
+    const getText = (isOn) => this.homey.__(`access.${isOn ? 'on' : 'off'}`);
+    return {
+      store: { has_sudo: access.sudo, has_docker: access.docker === true },
+      settings: {
+        sudo_access: getText(access.sudo),
+        docker_access: access.docker === null ? this.homey.__('access.notInstalled') : getText(access.docker),
+      },
+    };
   }
 
   async tryDetect(rpi, sysInfo) {
@@ -151,14 +169,17 @@ class RPiDriver extends Driver {
           warnings.push(this.homey.__('errors.passwordStored'));
         }
       }
-      if (!await rpi.hasRootAccess()) warnings.push(this.homey.__('errors.noSudo'));
+      const access = await rpi.getAccess();
+      const { store, settings } = this.describeAccess(access);
+      if (access?.sudo === false) warnings.push(this.homey.__('errors.noSudo'));
       // '' clears what a replaced system had
       const info = Object.fromEntries(Object.entries(sysInfo).map(([key, value]) => [key, value ? String(value) : '']));
       return {
         rpi,
         sysInfo,
+        store,
         settings: {
-          ...info, host, port, username, privateKey, password: privateKey ? '' : password,
+          ...info, ...settings, host, port, username, privateKey, password: privateKey ? '' : password,
         },
         warning: warnings.join(' ') || null,
       };
@@ -178,8 +199,10 @@ class RPiDriver extends Driver {
       try {
         const login = await this.connect(data);
         rpi = login.rpi;
-        const { sysInfo, settings, warning } = login;
-        const detected = await this.tryDetect(rpi, sysInfo);
+        const {
+          sysInfo, store, settings, warning,
+        } = login;
+        const detected = { ...await this.tryDetect(rpi, sysInfo), ...store };
         discovered = [{
           name: `${sysInfo.hostName}`,
           data: {
@@ -193,6 +216,8 @@ class RPiDriver extends Driver {
             hasGpuTemp: detected.has_gpu_temp,
             hasThrottled: detected.has_throttled,
             hasApt: detected.has_apt,
+            hasSudo: detected.has_sudo,
+            hasDocker: detected.has_docker,
           }),
           store: { ...detected, hostKey: rpi.hostKey },
           settings,
@@ -218,9 +243,9 @@ class RPiDriver extends Driver {
     session.setHandler('manual_login', async (data) => {
       try {
         const {
-          rpi, sysInfo, settings, warning,
+          rpi, sysInfo, store, settings, warning,
         } = await this.connect(data, device);
-        const detected = await this.tryDetect(rpi, sysInfo);
+        const detected = { ...await this.tryDetect(rpi, sysInfo), ...store };
         await rpi.disconnect();
         await device.setLogin(settings, rpi.hostKey, detected);
         return { done: true, warning };

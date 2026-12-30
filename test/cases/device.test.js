@@ -406,3 +406,24 @@ test('the alarm for low voltage stays on until ten minutes without a dip, also o
   assert.deepStrictEqual(await poll(restarted, 0, false), [true, false]);
   assert.deepStrictEqual(await poll(restarted, 10, false), [false, false]);
 });
+
+test('service flows are still read on a device without Docker, whose container card does not exist', async () => {
+  const getCard = (id) => {
+    const card = {
+      registerRunListener: () => card,
+      registerArgumentAutocompleteListener: () => card,
+      getArgumentValues: async ({ hasDocker }) => {
+        if (id === 'container_stopped' && !hasDocker) throw Error('Not Found');
+        return [{ id: { name: id } }];
+      },
+    };
+    return card;
+  };
+  const app = Object.assign(new RPiApp(), {
+    log: quiet, error: quiet, homey: { flow: { getDeviceTriggerCard: getCard, getConditionCard: getCard, getActionCard: getCard } },
+  });
+  await app.onInit();
+  const getWatched = (hasDocker) => app.getWatched({ hasDocker, hasCapability: () => hasDocker });
+  assert.deepStrictEqual(await getWatched(false), { containers: [], services: ['service_stopped'] });
+  assert.deepStrictEqual(await getWatched(true), { containers: ['container_stopped'], services: ['service_stopped'] });
+});

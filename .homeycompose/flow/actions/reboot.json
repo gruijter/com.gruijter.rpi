@@ -19,7 +19,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=rpi"
+      "filter": "driver_id=rpi&capabilities=sudo_access"
     }
   ]
 }

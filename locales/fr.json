@@ -29,7 +29,7 @@
     "inUse": "Cette adresse appartient à un autre RPi dans Homey.",
     "repair": "Connexion impossible ; choisissez Réparer pour cet appareil et reconnectez-vous.",
     "passwordStored": "Le RPi n'accepte pas de clé SSH ; votre mot de passe est donc enregistré dans Homey.",
-    "noSudo": "Le redémarrage, la mise à jour et certaines autres actions ne fonctionneront pas, car sudo demande un mot de passe à cet utilisateur.",
+    "noSudo": "Le redémarrage et la mise à jour sont désactivés ; désactivez 'Admin Password' sur votre RPi pour les utiliser.",
     "keyInstallFailed": "Le RPi n'accepte pas de nouvelle clé SSH.",
     "invalidName": "Ce nom n'est pas valide.",
     "notReady": "Le RPi n'est pas encore connecté.",
@@ -37,5 +37,10 @@
     "gpioNoOutput": "Le GPIO __io__ n'est pas configuré en sortie.",
     "noDocker": "Docker ne répond pas.",
     "serviceUnknown": "L'état de ce service est inconnu."
+  },
+  "access": {
+    "on": "Activé",
+    "off": "Désactivé",
+    "notInstalled": "Non installé"
   }
 }

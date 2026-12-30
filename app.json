@@ -217,7 +217,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=docker_access"
           },
           {
             "name": "id",
@@ -887,7 +887,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=meter_updates"
           }
         ],
         "tokens": [
@@ -1515,7 +1515,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=docker_access"
           },
           {
             "name": "id",
@@ -1805,7 +1805,7 @@
               "ar": "الأمر"
             },
             "placeholder": {
-              "en": "sudo who -u"
+              "en": "who -u"
             }
           }
         ],
@@ -1869,7 +1869,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=docker_access"
           }
         ],
         "tokens": [
@@ -1932,7 +1932,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=sudo_access"
           }
         ],
         "id": "poweroff"
@@ -1958,7 +1958,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=sudo_access"
           }
         ],
         "id": "reboot"
@@ -1999,7 +1999,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=docker_access"
           },
           {
             "name": "id",
@@ -2072,7 +2072,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=sudo_access"
           },
           {
             "name": "id",
@@ -2239,7 +2239,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=docker_access"
           },
           {
             "name": "id",
@@ -2312,7 +2312,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=docker_access"
           },
           {
             "name": "id",
@@ -2385,7 +2385,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=rpi"
+            "filter": "driver_id=rpi&capabilities=button.update_os"
           }
         ],
         "id": "update"
@@ -2463,7 +2463,9 @@
         "alarm_heat",
         "alarm_reboot",
         "meter_updates",
-        "button.update_os"
+        "button.update_os",
+        "sudo_access",
+        "docker_access"
       ],
       "capabilitiesOptions": {
         "measure_temperature.gpu": {
@@ -3446,6 +3448,76 @@
                 "ar": "إصدار نظام التشغيل"
               },
               "value": ""
+            },
+            {
+              "id": "sudo_access",
+              "type": "label",
+              "label": {
+                "en": "Restart and update",
+                "nl": "Herstarten en updaten",
+                "de": "Neustart und Update",
+                "fr": "Redémarrage et mise à jour",
+                "es": "Reinicio y actualización",
+                "it": "Riavvio e aggiornamento",
+                "da": "Genstart og opdatering",
+                "sv": "Omstart och uppdatering",
+                "no": "Omstart og oppdatering",
+                "pl": "Restart i aktualizacja",
+                "ru": "Перезагрузка и обновление",
+                "ko": "재시작 및 업데이트",
+                "ar": "إعادة التشغيل والتحديث"
+              },
+              "hint": {
+                "en": "If off: turn off 'Admin Password' in raspi-config on your RPi, under System.",
+                "nl": "Bij Uit: zet op je RPi in raspi-config, onder System, 'Admin Password' uit.",
+                "de": "Bei Aus: Schalte auf deinem RPi in raspi-config unter System 'Admin Password' aus.",
+                "fr": "Si désactivé : désactivez 'Admin Password' dans raspi-config sur votre RPi, sous System.",
+                "es": "Si está desactivado: desactiva 'Admin Password' en raspi-config en tu RPi, en System.",
+                "it": "Se disattivato: disattiva 'Admin Password' in raspi-config sul tuo RPi, sotto System.",
+                "da": "Hvis fra: slå 'Admin Password' fra i raspi-config på din RPi under System.",
+                "sv": "Om av: stäng av 'Admin Password' i raspi-config på din RPi, under System.",
+                "no": "Hvis av: slå av 'Admin Password' i raspi-config på RPi-en, under System.",
+                "pl": "Jeśli wyłączone: wyłącz 'Admin Password' w raspi-config na RPi, w menu System.",
+                "ru": "Если выключено: отключите 'Admin Password' в raspi-config на RPi, в меню System.",
+                "ko": "꺼져 있으면 RPi의 raspi-config에서 System 메뉴의 'Admin Password'를 끄세요.",
+                "ar": "إذا كان متوقفًا: أوقف 'Admin Password' في raspi-config على جهاز RPi ضمن System."
+              },
+              "value": ""
+            },
+            {
+              "id": "docker_access",
+              "type": "label",
+              "label": {
+                "en": "Docker",
+                "nl": "Docker",
+                "de": "Docker",
+                "fr": "Docker",
+                "es": "Docker",
+                "it": "Docker",
+                "da": "Docker",
+                "sv": "Docker",
+                "no": "Docker",
+                "pl": "Docker",
+                "ru": "Docker",
+                "ko": "Docker",
+                "ar": "Docker"
+              },
+              "hint": {
+                "en": "If off: add your user to the docker group on your RPi.",
+                "nl": "Bij Uit: voeg je gebruiker op je RPi toe aan de docker-groep.",
+                "de": "Bei Aus: Füge deinen Benutzer auf deinem RPi der Gruppe docker hinzu.",
+                "fr": "Si désactivé : ajoutez votre utilisateur au groupe docker sur votre RPi.",
+                "es": "Si está desactivado: añade tu usuario al grupo docker en tu RPi.",
+                "it": "Se disattivato: aggiungi il tuo utente al gruppo docker sul tuo RPi.",
+                "da": "Hvis fra: føj din bruger til gruppen docker på din RPi.",
+                "sv": "Om av: lägg till din användare i gruppen docker på din RPi.",
+                "no": "Hvis av: legg brukeren din til i gruppen docker på RPi-en.",
+                "pl": "Jeśli wyłączone: dodaj swojego użytkownika do grupy docker na RPi.",
+                "ru": "Если выключено: добавьте пользователя в группу docker на RPi.",
+                "ko": "꺼져 있으면 RPi에서 사용자를 docker 그룹에 추가하세요.",
+                "ar": "إذا كان متوقفًا: أضف المستخدم إلى مجموعة docker على جهاز RPi."
+              },
+              "value": ""
             }
           ]
         },
@@ -3797,6 +3869,28 @@
         "ko": "전압이 다시 정상입니다"
       },
       "icon": "./assets/alarm_undervoltage.svg"
+    },
+    "docker_access": {
+      "type": "boolean",
+      "title": {
+        "en": "Docker",
+        "nl": "Docker",
+        "de": "Docker",
+        "fr": "Docker",
+        "es": "Docker",
+        "it": "Docker",
+        "da": "Docker",
+        "sv": "Docker",
+        "no": "Docker",
+        "pl": "Docker",
+        "ru": "Docker",
+        "ko": "Docker",
+        "ar": "Docker"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "uiComponent": null
     },
     "meter_cpu_scaling": {
       "type": "number",
@@ -4163,6 +4257,28 @@
       "setable": false,
       "insights": true,
       "icon": "./assets/meter_users.svg"
+    },
+    "sudo_access": {
+      "type": "boolean",
+      "title": {
+        "en": "Restart and update",
+        "nl": "Herstarten en updaten",
+        "de": "Neustart und Update",
+        "fr": "Redémarrage et mise à jour",
+        "es": "Reinicio y actualización",
+        "it": "Riavvio e aggiornamento",
+        "da": "Genstart og opdatering",
+        "sv": "Omstart och uppdatering",
+        "no": "Omstart og oppdatering",
+        "pl": "Restart i aktualizacja",
+        "ru": "Перезагрузка и обновление",
+        "ko": "재시작 및 업데이트",
+        "ar": "إعادة التشغيل والتحديث"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "uiComponent": null
     },
     "uptime": {
       "type": "string",

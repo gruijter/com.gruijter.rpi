@@ -130,6 +130,8 @@ class RPiDevice extends Device {
         hasGpuTemp: this.getStoreValue('has_gpu_temp'),
         hasThrottled: this.getStoreValue('has_throttled'),
         hasApt: this.getStoreValue('has_apt'),
+        hasSudo: this.getStoreValue('has_sudo'),
+        hasDocker: this.getStoreValue('has_docker'),
       });
       const caps = this.getCapabilities();
       const maxIndex = Math.max(correctCaps.length, caps.length);
@@ -293,6 +295,7 @@ class RPiDevice extends Device {
         const sysInfo = await this.rpi.getSysInfo();
         await this.updateSysInfo(sysInfo);
         await this.detectGpio();
+        await this.detectAccess();
         this.lastHourlyPollTm = now;
         if (this.restarting) {
           this.busy = false;
@@ -389,6 +392,17 @@ class RPiDevice extends Device {
     if (this.getStoreValue('has_gpio') === !!method) return;
     this.log(`GPIO of ${this.getName()}: ${method || 'not available'}`);
     await this.setStoreValue('has_gpio', !!method);
+    this.restartDevice(1000).catch((err) => this.error(err));
+  }
+
+  async detectAccess() {
+    const { store, settings } = this.driver.describeAccess(await this.rpi.getAccess());
+    const current = this.getSettings();
+    if (Object.entries(settings).some(([key, value]) => current[key] !== value)) await this.setSettings(settings);
+    const changed = Object.entries(store).filter(([key, value]) => this.getStoreValue(key) !== value);
+    if (!changed.length) return;
+    this.log(`Access of ${this.getName()}:`, store);
+    for (const [key, value] of changed) await this.setStoreValue(key, value);
     this.restartDevice(1000).catch((err) => this.error(err));
   }
 

@@ -105,7 +105,9 @@ class MyApp extends Homey.App {
     this.triggerStopped = (device, type, name) => this._stopped[type].trigger(device, {}, { name }).catch((err) => this.error(err));
     this.getWatched = async (device) => {
       const getTargets = async (card) => [...new Set((await card.getArgumentValues(device)).filter(({ id }) => id).map(getTarget))];
-      return { containers: await getTargets(this._stopped.container), services: await getTargets(this._stopped.service) };
+      // Homey throws for a card that the filter hides for this device
+      const hasDocker = device.hasCapability('docker_access');
+      return { containers: hasDocker ? await getTargets(this._stopped.container) : [], services: await getTargets(this._stopped.service) };
     };
 
     this.homey.flow.getConditionCard('rpi_is_online').registerRunListener(({ device }) => device.isOnline());

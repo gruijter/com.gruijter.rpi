@@ -440,3 +440,63 @@ test('the update button exists only on a system with apt, and the manifest has t
   await driver.onInit();
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(__dirname, '../../drivers/rpi/driver.compose.json'), 'utf8')).capabilities, driver.ds.capabilities);
 });
+
+const ADMIN = ['meter_updates', 'button.update_os', 'sudo_access'];
+
+test('functions that need sudo are not paired when sudo asks for a password', async () => {
+  const pair = ({ address }) => (async () => {
+    const driver = createDriver();
+    await driver.onInit();
+    driver.detect = async () => ({ has_apt: true });
+    const handlers = {};
+    await driver.onPair({ setHandler: (name, handler) => Object.assign(handlers, { [name]: handler }) });
+    await handlers.manual_login({ ...address, password: 'secret' });
+    const [{ capabilities, store, settings }] = await handlers.list_devices();
+    return [ADMIN.filter((cap) => capabilities.includes(cap)), store.has_sudo, settings.sudo_access];
+  })();
+  await withServer(async (server) => assert.deepStrictEqual(await pair(server), [ADMIN, true, 'access.on']));
+  await withServer(async (server) => assert.deepStrictEqual(await pair(server), [[], false, 'access.off']), { sudo: false });
+});
+
+test('functions disappear and come back when the access changes, and an unclear answer changes nothing', async () => {
+  const driver = createDriver();
+  const settings = {};
+  const store = { has_apt: true };
+  const device = createRealDevice(driver, settings, store, []);
+  let restarts = 0;
+  device.restartDevice = async () => {
+    restarts += 1;
+  };
+  const check = async (access) => {
+    device.rpi = { getAccess: async () => access };
+    await device.detectAccess();
+    const capabilities = driver.getCapabilityList({ hasApt: store.has_apt, hasSudo: store.has_sudo, hasDocker: store.has_docker });
+    return [ADMIN.every((cap) => capabilities.includes(cap)), capabilities.includes('docker_access'), settings.sudo_access, settings.docker_access, restarts];
+  };
+  assert.deepStrictEqual(await check(null), [true, true, undefined, undefined, 0]);
+  assert.deepStrictEqual(await check({ sudo: false, docker: null }), [false, false, 'access.off', 'access.notInstalled', 1]);
+  assert.deepStrictEqual(await check({ sudo: false, docker: false }), [false, false, 'access.off', 'access.off', 1]);
+  assert.deepStrictEqual(await check(null), [false, false, 'access.off', 'access.off', 1]);
+  assert.deepStrictEqual(await check({ sudo: true, docker: true }), [true, true, 'access.on', 'access.on', 2]);
+  assert.deepStrictEqual(await check({ sudo: true, docker: true }), [true, true, 'access.on', 'access.on', 2]);
+  assert.ok(driver.getCapabilityList({ hasApt: true, hasSudo: false }).includes('alarm_reboot'));
+});
+
+test('flow cards that need sudo or Docker are only for devices that have it', () => {
+  const { flow } = JSON.parse(fs.readFileSync(path.join(__dirname, '../../app.json'), 'utf8'));
+  const filters = Object.fromEntries(Object.values(flow).flat().map(({ id, args }) => [id, args.find(({ type }) => type === 'device').filter.split('capabilities=')[1]])
+    .filter(([, capability]) => capability));
+  assert.deepStrictEqual(filters, {
+    container_stopped: 'docker_access',
+    meter_updates_changed: 'meter_updates',
+    container_is_running: 'docker_access',
+    list_containers: 'docker_access',
+    poweroff: 'sudo_access',
+    reboot: 'sudo_access',
+    restart_container: 'docker_access',
+    restart_service: 'sudo_access',
+    start_container: 'docker_access',
+    stop_container: 'docker_access',
+    update: 'button.update_os',
+  });
+});

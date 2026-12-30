@@ -1,0 +1,22 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Restart and update",
+    "nl": "Herstarten en updaten",
+    "de": "Neustart und Update",
+    "fr": "Redémarrage et mise à jour",
+    "es": "Reinicio y actualización",
+    "it": "Riavvio e aggiornamento",
+    "da": "Genstart og opdatering",
+    "sv": "Omstart och uppdatering",
+    "no": "Omstart og oppdatering",
+    "pl": "Restart i aktualizacja",
+    "ru": "Перезагрузка и обновление",
+    "ko": "재시작 및 업데이트",
+    "ar": "إعادة التشغيل والتحديث"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": null
+}

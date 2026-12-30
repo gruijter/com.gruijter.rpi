@@ -363,3 +363,21 @@ test('voltage and heat are read at every poll, not once a minute', async () => {
   rpi.outputs.throttled = '';
   assert.strictEqual((await rpi.getStats()).undervoltage, null);
 });
+
+test('access to sudo and Docker, with a new login when the user was just added to the docker group', async () => {
+  const getAccess = async (answer) => {
+    const rpi = new FakeRPi(answer === null ? {} : { '{ [ "$(id -u)" = 0 ]': answer });
+    let logins = 0;
+    rpi.connect = async () => {
+      logins += 1;
+    };
+    return [await rpi.getAccess(), logins];
+  };
+  assert.deepStrictEqual(await getAccess(''), [{ sudo: false, docker: null }, 0]);
+  assert.deepStrictEqual(await getAccess('ROOT'), [{ sudo: true, docker: null }, 0]);
+  assert.deepStrictEqual(await getAccess('ROOT\nDOCKER'), [{ sudo: true, docker: true }, 0]);
+  assert.deepStrictEqual(await getAccess('DOCKER'), [{ sudo: false, docker: false }, 0]);
+  assert.deepStrictEqual(await getAccess('DOCKER\nDOCKER_ACCESS'), [{ sudo: false, docker: true }, 0]);
+  assert.deepStrictEqual(await getAccess('DOCKER\nDOCKER_ACCESS\nNEW_GROUP'), [{ sudo: false, docker: true }, 1]);
+  assert.deepStrictEqual(await getAccess(null), [null, 0]);
+});

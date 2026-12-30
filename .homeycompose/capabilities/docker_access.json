@@ -1,0 +1,22 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Docker",
+    "nl": "Docker",
+    "de": "Docker",
+    "fr": "Docker",
+    "es": "Docker",
+    "it": "Docker",
+    "da": "Docker",
+    "sv": "Docker",
+    "no": "Docker",
+    "pl": "Docker",
+    "ru": "Docker",
+    "ko": "Docker",
+    "ar": "Docker"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": null
+}

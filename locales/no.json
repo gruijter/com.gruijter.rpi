@@ -29,7 +29,7 @@
     "inUse": "Denne adressen tilhører en annen RPi i Homey.",
     "repair": "Innlogging mislyktes; velg Reparer for denne enheten og logg inn på nytt.",
     "passwordStored": "RPi-en godtar ikke en SSH-nøkkel, så passordet ditt lagres i Homey.",
-    "noSudo": "Omstart, oppdatering og noen andre handlinger fungerer ikke, fordi sudo ber denne brukeren om et passord.",
+    "noSudo": "Omstart og oppdatering er av; slå av 'Admin Password' på RPi-en for å bruke dem.",
     "keyInstallFailed": "RPi-en godtar ikke en ny SSH-nøkkel.",
     "invalidName": "Dette navnet er ikke gyldig.",
     "notReady": "RPi-en er ikke tilkoblet ennå.",
@@ -37,5 +37,10 @@
     "gpioNoOutput": "GPIO __io__ er ikke satt som utgang.",
     "noDocker": "Docker svarer ikke.",
     "serviceUnknown": "Statusen til denne tjenesten er ukjent."
+  },
+  "access": {
+    "on": "På",
+    "off": "Av",
+    "notInstalled": "Ikke installert"
   }
 }
