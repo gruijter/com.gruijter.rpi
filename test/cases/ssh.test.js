@@ -18,9 +18,13 @@ const [hostKey, otherHostKey, userKey] = [generate(), generate(), generate()];
 const encryptedKey = generate({ cipher: 'aes256-ctr', rounds: 4, passphrase: 'phrase' });
 const quiet = () => {};
 
-const withServer = async (action, { acceptKeys = true, key = hostKey } = {}) => {
+const withServer = async (action, { acceptKeys = true, key = hostKey, sudo = true } = {}) => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'rpi-'));
   const keysFile = path.join(home, '.ssh/authorized_keys');
+  const sudoLog = path.join(home, 'sudo.log');
+  // Never runs the command: the tests would restart this computer
+  fs.mkdirSync(path.join(home, 'bin'));
+  fs.writeFileSync(path.join(home, 'bin/sudo'), `#!/bin/sh\necho "$*" >> ${sudoLog}\n${sudo ? '' : 'echo "sudo: a password is required" >&2; exit 1'}\n`, { mode: 0o755 });
   const passwords = [];
   const readKeys = () => (fs.existsSync(keysFile) ? fs.readFileSync(keysFile, 'utf8').split('\n').filter(Boolean) : []);
   const isAllowed = (data) => acceptKeys && readKeys().some((line) => utils.parseKey(line).getPublicSSH().equals(data));
@@ -28,8 +32,9 @@ const withServer = async (action, { acceptKeys = true, key = hostKey } = {}) => 
     client.on('error', quiet);
     client.on('session', (acceptSession) => acceptSession().on('exec', (acceptExec, reject, { command }) => {
       const stream = acceptExec();
-      execFile('sh', ['-c', command], { env: { PATH: process.env.PATH, HOME: home } }, (error, stdout) => {
+      execFile('sh', ['-c', command], { env: { PATH: `${path.join(home, 'bin')}:${process.env.PATH}`, HOME: home } }, (error, stdout, stderr) => {
         stream.write(stdout);
+        stream.stderr.write(stderr);
         stream.exit(error ? 1 : 0);
         stream.end();
       });
@@ -50,7 +55,7 @@ const withServer = async (action, { acceptKeys = true, key = hostKey } = {}) => 
   const tags = () => readKeys().map((line) => line.split(' ').slice(2).join(' '));
   try {
     await action({
-      address: { host: '127.0.0.1', port: server.address().port, username: 'pi' }, keysFile, passwords, writeKeys, tags,
+      address: { host: '127.0.0.1', port: server.address().port, username: 'pi' }, keysFile, passwords, writeKeys, tags, sudoLog,
     });
   } finally {
     server.close();
@@ -117,6 +122,7 @@ test('wrong login, and another system on the same address', async () => {
     await connect({ ...address, password: 'secret', hostKey: identity });
     await assert.rejects(connect({ ...address, password: 'wrong' }), { code: 'authFailed' });
     await assert.rejects(connect({ ...address, privateKey: 'nonsense' }), { code: 'invalidKey' });
+    await assert.rejects(connect({ ...address, privateKey: userKey.public }), { code: 'invalidKey' });
     await assert.rejects(connect({ ...address }), { code: 'authFailed' });
   });
   await withServer(async ({ address, passwords }) => {
@@ -316,6 +322,113 @@ test('pair and repair use the same view, and all languages have the same texts',
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
   assert.strictEqual(read('drivers/rpi/pair/local_login.html'), read('drivers/rpi/repair/repair_local_login.html'));
   const list = (object, prefix = '') => Object.entries(object).flatMap(([key, value]) => (typeof value === 'object' ? list(value, `${prefix}${key}.`) : `${prefix}${key}`)).sort();
-  const expected = list(JSON.parse(read('locales/en.json')));
+  const en = JSON.parse(read('locales/en.json'));
+  const expected = list(en);
+  const source = ['drivers/rpi/device.js', 'drivers/rpi/driver.js', 'lib/rpi_ssh.js'].map(read).join('\n');
+  const codes = [...source.matchAll(/(?:sshError|getError)\('(\w+)'/g)].map(([, code]) => code);
+  assert.deepStrictEqual(codes.filter((code) => !en.errors[code]), []);
   for (const file of fs.readdirSync(path.join(root, 'locales'))) assert.deepStrictEqual(list(JSON.parse(read(`locales/${file}`))), expected, file);
+});
+
+test('a user without sudo rights gets a warning at pairing and a clear error later', () => withServer(async ({ address }) => {
+  const { warning } = await login(createDriver(), { ...address, password: 'secret' });
+  assert.strictEqual(warning, 'errors.noSudo');
+  const rpi = new RPI({ ...address, password: 'secret' }, quiet);
+  try {
+    await assert.rejects(rpi.reboot(), { code: 'noSudo' });
+    await assert.rejects(rpi.update(), { code: 'noSudo' });
+    await assert.rejects(rpi.restartService('ssh'), { code: 'noSudo' });
+  } finally {
+    await rpi.disconnect();
+  }
+}, { sudo: false }));
+
+test('a reboot does not stop a command that is still running', () => withServer(async ({ address, sudoLog }) => {
+  const rpi = new RPI({ ...address, password: 'secret' }, quiet);
+  await rpi.connect();
+  const running = rpi.execute('sleep 1; echo done');
+  assert.strictEqual(await rpi.reboot(), true);
+  assert.match(fs.readFileSync(sudoLog, 'utf8'), /^systemctl reboot$/m);
+  assert.strictEqual(await running, 'done');
+  await rpi.disconnect();
+}));
+
+test('a repair onto other hardware clears the old model and checks GPIO again', () => withServer(async ({ address }) => {
+  const driver = createDriver();
+  await driver.onInit();
+  driver.connect = async () => ({
+    rpi: {
+      hostKey: 'new',
+      getStats: async () => ({
+        cpuFanSpeed: 1, cpuFanPwm: null, gpuTemp: null, undervoltage: null, rebootRequired: true,
+      }),
+      getGPIOStates: async () => ({ method: null }),
+      disconnect: quiet,
+    },
+    sysInfo: { model: 'Raspberry Pi 5' },
+    settings: { serial: 'new' },
+    warning: null,
+  });
+  const store = { has_gpio: true };
+  const device = createRealDevice(driver, { ...address, serial: 'old' }, store, []);
+  Object.assign(device, { lastGpio: { 5: {} }, running: { service: { ssh: true } }, restartDevice: async () => {} });
+  const handlers = {};
+  await driver.onRepair({ setHandler: (name, handler) => Object.assign(handlers, { [name]: handler }) }, device);
+  await handlers.manual_login({});
+  assert.deepStrictEqual(store, {
+    has_gpio: false, hostKey: 'new', has_fan: true, has_fan_pct: false, has_gpu_temp: false, has_throttled: false, has_apt: true,
+  });
+  assert.deepStrictEqual([device.lastGpio, device.running], [undefined, undefined]);
+}));
+
+test('system info that a system does not give is stored as empty, so a repair clears the old value', () => withServer(async ({ address }) => {
+  const { getSysInfo } = RPI.prototype;
+  RPI.prototype.getSysInfo = async () => ({
+    hostName: 'pc', serial: 'abc', model: null, processors: 4,
+  });
+  try {
+    const { model, processors } = await login(createDriver(), { ...address, password: 'secret' });
+    assert.deepStrictEqual([model, processors], ['', '4']);
+  } finally {
+    RPI.prototype.getSysInfo = getSysInfo;
+  }
+}));
+
+test('a login that is still busy when the address changes does not store the old host key', () => withServer(async ({ address }) => {
+  const driver = createDriver();
+  await driver.onInit();
+  const store = {};
+  const device = createRealDevice(driver, { ...address, password: 'secret', pollingIntervalSlow: 10 }, store, driver.getCapabilityList({}));
+  device.unsetStoreValue = async (key) => delete store[key];
+  const delays = [];
+  device.restartDevice = async (delay) => delays.push(delay);
+  device.rpi = new RPI({}, quiet);
+  device.rpi.connect = async () => {
+    await RPI.prototype.connect.call(device.rpi);
+    await device.onSettings({ changedKeys: ['host'] });
+  };
+  try {
+    await device.onInit();
+    assert.ok(device.rpi.hostKey);
+    assert.deepStrictEqual([store.hostKey, delays], [undefined, [3000]]);
+  } finally {
+    await device.rpi.disconnect();
+  }
+}));
+
+test('two sessions that start in the same second are told apart', () => {
+  const rpi = new RPI({}, quiet);
+  const line = (tty, isActive) => `pi       ${tty}        10.0.0.18        2024-08-06T10:52:20+02:00 ${isActive ? '  still logged in' : '- 2024-08-06T11:06:24+02:00  (00:14)'}`;
+  const poll = (...lines) => {
+    const { newUsers, goneUsers } = rpi.findLogsDelta(rpi.parseLastLogin(lines.join('\n')));
+    return [newUsers.map(({ tty }) => tty), goneUsers.map(({ tty }) => tty)];
+  };
+  poll(line('pts/0', true));
+  assert.deepStrictEqual(poll(line('pts/1', true), line('pts/0', true)), [['pts/1'], []]);
+  assert.deepStrictEqual(poll(line('pts/1', true), line('pts/0', false)), [[], ['pts/0']]);
+});
+
+test('long user and host names are read in full', () => {
+  const [log] = new RPI({}, quiet).parseLastLogin('homeassistant pts/0        a-very-long-host-name.example.lan 2024-08-06T10:52:20+02:00   still logged in');
+  assert.deepStrictEqual([log.user, log.tty, log.host], ['homeassistant', 'pts/0', 'a-very-long-host-name.example.lan']);
 });

@@ -1,12 +1,12 @@
 {
   "pair": {
     "title": "Conectar un Raspberry Pi",
-    "text": "Esta aplicación está destinada a ser utilizada con RPi en Raspberry OS. Otro hardware o distribuciones de Linux pueden funcionar parcialmente también. SSH debe estar habilitado y necesitas usar credenciales con suficientes derechos.",
+    "text": "Activa SSH en tu RPi e inicia sesión aquí.",
     "host": "Dirección IP o URL",
     "port": "Puerto SSH",
     "username": "Nombre de usuario",
     "password": "Contraseña",
-    "incomplete": "¡Se deben ingresar la IP o URL, el nombre de usuario y la contraseña!",
+    "incomplete": "Introduce una dirección, un nombre de usuario y una contraseña o clave SSH.",
     "continue": "CONTINUAR",
     "passwordHint": "Se usa una vez y no se guarda; después la aplicación usa su propia clave SSH.",
     "key": "Clave SSH (opcional)"
@@ -17,7 +17,8 @@
     "data_error": "No se pudieron cargar los datos del dispositivo existente. Por favor, inténtelo de nuevo."
   },
   "device": {
-    "connectionError": "Error de conexión, reiniciando ahora"
+    "connectionError": "Error de conexión, reiniciando ahora",
+    "migrating": "Actualizando el dispositivo, espera un momento."
   },
   "errors": {
     "connectionError": "No se puede conectar con la RPi.",
@@ -27,6 +28,14 @@
     "hostKeyChanged": "Esta RPi tiene una nueva identidad; elige Reparar si la has reinstalado o reemplazado.",
     "inUse": "Esta dirección pertenece a otra RPi en Homey.",
     "repair": "No se puede iniciar sesión; elige Reparar en este dispositivo e inicia sesión de nuevo.",
-    "passwordStored": "La RPi no acepta una clave SSH, por lo que tu contraseña se guarda en Homey."
+    "passwordStored": "La RPi no acepta una clave SSH, por lo que tu contraseña se guarda en Homey.",
+    "noSudo": "Reiniciar, actualizar y algunas otras acciones no funcionarán, porque sudo pide una contraseña a este usuario.",
+    "keyInstallFailed": "La RPi no acepta una nueva clave SSH.",
+    "invalidName": "Este nombre no es válido.",
+    "notReady": "La RPi aún no está conectada.",
+    "gpioUnknown": "El estado del GPIO __io__ es desconocido.",
+    "gpioNoOutput": "El GPIO __io__ no está configurado como salida.",
+    "noDocker": "Docker no responde.",
+    "serviceUnknown": "El estado de este servicio es desconocido."
   }
 }

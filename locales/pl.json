@@ -1,12 +1,12 @@
 {
 	"pair": {
 		"title": "Połącz Raspberry Pi",
-		"text": "Ta aplikacja jest przeznaczona do użycia z RPi na Raspberry OS. Inny sprzęt lub dystrybucje Linuksa mogą również częściowo działać. SSH musi być włączone i musisz używać danych logowania z wystarczającymi uprawnieniami.",
+		"text": "Włącz SSH na swoim RPi i zaloguj się tutaj.",
 		"host": "Adres IP lub URL",
 		"port": "Port SSH",
 		"username": "Nazwa użytkownika",
 		"password": "Hasło",
-		"incomplete": "IP lub adres URL, nazwa użytkownika i hasło muszą zostać wprowadzone!",
+		"incomplete": "Podaj adres, nazwę użytkownika oraz hasło lub klucz SSH.",
 		"continue": "KONTYNUUJ",
 		"passwordHint": "Używane raz i niezapisywane; potem aplikacja używa własnego klucza SSH.",
 		"key": "Klucz SSH (opcjonalnie)"
@@ -17,7 +17,8 @@
 		"data_error": "Nie można załadować istniejących danych urządzenia. Spróbuj ponownie."
 	},
 	"device": {
-		"connectionError": "Błąd połączenia, ponowne uruchomienie"
+		"connectionError": "Błąd połączenia, ponowne uruchomienie",
+		"migrating": "Trwa aktualizacja urządzenia, proszę czekać."
 	},
 	"errors": {
 		"connectionError": "Nie można połączyć się z RPi.",
@@ -27,6 +28,14 @@
 		"hostKeyChanged": "To RPi ma nową tożsamość; wybierz Napraw, jeśli je przeinstalowano lub wymieniono.",
 		"inUse": "Ten adres należy do innego RPi w Homey.",
 		"repair": "Nie można się zalogować; wybierz Napraw dla tego urządzenia i zaloguj się ponownie.",
-		"passwordStored": "RPi nie akceptuje klucza SSH, dlatego hasło jest zapisywane w Homey."
+		"passwordStored": "RPi nie akceptuje klucza SSH, dlatego hasło jest zapisywane w Homey.",
+		"noSudo": "Ponowne uruchamianie, aktualizacja i niektóre inne działania nie będą działać, ponieważ sudo wymaga hasła od tego użytkownika.",
+		"keyInstallFailed": "RPi nie akceptuje nowego klucza SSH.",
+		"invalidName": "Ta nazwa jest nieprawidłowa.",
+		"notReady": "RPi nie jest jeszcze połączone.",
+		"gpioUnknown": "Stan GPIO __io__ jest nieznany.",
+		"gpioNoOutput": "GPIO __io__ nie jest ustawione jako wyjście.",
+		"noDocker": "Docker nie odpowiada.",
+		"serviceUnknown": "Stan tej usługi jest nieznany."
 	}
 }

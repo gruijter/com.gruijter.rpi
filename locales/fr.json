@@ -1,12 +1,12 @@
 {
   "pair": {
     "title": "Connecter un Raspberry Pi",
-    "text": "Cette application est destinée à être utilisée avec des RPi sous Raspberry OS. D'autres matériels ou distributions Linux peuvent également fonctionner partiellement. SSH doit être activé, et vous devez utiliser des identifiants avec suffisamment de droits.",
+    "text": "Activez SSH sur votre RPi et connectez-vous ici.",
     "host": "Adresse IP ou URL",
     "port": "Port SSH",
     "username": "Nom d'utilisateur",
     "password": "Mot de passe",
-    "incomplete": "L'adresse IP ou l'URL, le nom d'utilisateur et le mot de passe doivent être renseignés !",
+    "incomplete": "Saisissez une adresse, un nom d'utilisateur et un mot de passe ou une clé SSH.",
     "continue": "CONTINUER",
     "passwordHint": "Utilisé une seule fois et non enregistré ; l'application utilise ensuite sa propre clé SSH.",
     "key": "Clé SSH (facultatif)"
@@ -17,7 +17,8 @@
     "data_error": "Impossible de charger les données de l'appareil existant. Veuillez réessayer."
   },
   "device": {
-    "connectionError": "Erreur de connexion, redémarrage maintenant"
+    "connectionError": "Erreur de connexion, redémarrage maintenant",
+    "migrating": "Mise à jour de l'appareil, veuillez patienter."
   },
   "errors": {
     "connectionError": "Connexion au RPi impossible.",
@@ -27,6 +28,14 @@
     "hostKeyChanged": "Ce RPi a une nouvelle identité ; choisissez Réparer si vous l'avez réinstallé ou remplacé.",
     "inUse": "Cette adresse appartient à un autre RPi dans Homey.",
     "repair": "Connexion impossible ; choisissez Réparer pour cet appareil et reconnectez-vous.",
-    "passwordStored": "Le RPi n'accepte pas de clé SSH ; votre mot de passe est donc enregistré dans Homey."
+    "passwordStored": "Le RPi n'accepte pas de clé SSH ; votre mot de passe est donc enregistré dans Homey.",
+    "noSudo": "Le redémarrage, la mise à jour et certaines autres actions ne fonctionneront pas, car sudo demande un mot de passe à cet utilisateur.",
+    "keyInstallFailed": "Le RPi n'accepte pas de nouvelle clé SSH.",
+    "invalidName": "Ce nom n'est pas valide.",
+    "notReady": "Le RPi n'est pas encore connecté.",
+    "gpioUnknown": "L'état du GPIO __io__ est inconnu.",
+    "gpioNoOutput": "Le GPIO __io__ n'est pas configuré en sortie.",
+    "noDocker": "Docker ne répond pas.",
+    "serviceUnknown": "L'état de ce service est inconnu."
   }
 }

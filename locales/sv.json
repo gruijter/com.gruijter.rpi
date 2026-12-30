@@ -1,12 +1,12 @@
 {
   "pair": {
     "title": "Anslut en Raspberry Pi",
-    "text": "Den här appen är avsedd att användas med RPi:er på Raspberry OS. Annan hårdvara eller Linux-distributioner kan delvis fungera också. SSH måste vara aktiverat, och du behöver använda inloggningsuppgifter med tillräckliga rättigheter.",
+    "text": "Slå på SSH på din RPi och logga in här.",
     "host": "IP-adress eller URL",
     "port": "SSH-port",
     "username": "Användarnamn",
     "password": "Lösenord",
-    "incomplete": "IP eller URL, användarnamn och lösenord måste anges!",
+    "incomplete": "Ange en adress, ett användarnamn och ett lösenord eller en SSH-nyckel.",
     "continue": "Fortsätt",
     "passwordHint": "Används en gång och sparas inte; därefter använder appen sin egen SSH-nyckel.",
     "key": "SSH-nyckel (valfri)"
@@ -17,7 +17,8 @@
     "data_error": "Kunde inte ladda befintlig enhetsdata. Vänligen försök igen."
   },
   "device": {
-    "connectionError": "Anslutningsfel, startar om nu"
+    "connectionError": "Anslutningsfel, startar om nu",
+    "migrating": "Enheten uppdateras, vänta."
   },
   "errors": {
     "connectionError": "Det går inte att ansluta till RPi:n.",
@@ -27,6 +28,14 @@
     "hostKeyChanged": "RPi:n har en ny identitet; välj Reparera om du har installerat om eller bytt ut den.",
     "inUse": "Den här adressen tillhör en annan RPi i Homey.",
     "repair": "Inloggningen misslyckades; välj Reparera för den här enheten och logga in igen.",
-    "passwordStored": "RPi:n accepterar inte en SSH-nyckel, så ditt lösenord sparas i Homey."
+    "passwordStored": "RPi:n accepterar inte en SSH-nyckel, så ditt lösenord sparas i Homey.",
+    "noSudo": "Omstart, uppdatering och vissa andra åtgärder fungerar inte, eftersom sudo ber den här användaren om ett lösenord.",
+    "keyInstallFailed": "RPi:n accepterar inte en ny SSH-nyckel.",
+    "invalidName": "Namnet är inte giltigt.",
+    "notReady": "RPi:n är inte ansluten än.",
+    "gpioUnknown": "Läget för GPIO __io__ är okänt.",
+    "gpioNoOutput": "GPIO __io__ är inte inställd som utgång.",
+    "noDocker": "Docker svarar inte.",
+    "serviceUnknown": "Statusen för den här tjänsten är okänd."
   }
 }

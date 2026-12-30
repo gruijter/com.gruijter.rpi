@@ -1,12 +1,12 @@
 {
   "pair": {
     "title": "Collega un Raspberry Pi",
-    "text": "Questa app è pensata per essere utilizzata con RPi su Raspberry OS. Anche altre hardware o distribuzioni Linux potrebbero funzionare parzialmente. SSH deve essere attivato e devi usare credenziali con diritti sufficienti.",
+    "text": "Attiva SSH sul tuo RPi e accedi qui.",
     "host": "Indirizzo IP o URL",
     "port": "Porta SSH",
     "username": "Nome utente",
     "password": "Password",
-    "incomplete": "Devi inserire IP o URL, nome utente e password!",
+    "incomplete": "Inserisci un indirizzo, un nome utente e una password o chiave SSH.",
     "continue": "CONTINUA",
     "passwordHint": "Usata una sola volta e non salvata; poi l'app usa la propria chiave SSH.",
     "key": "Chiave SSH (facoltativa)"
@@ -17,7 +17,8 @@
     "data_error": "Impossibile caricare i dati del dispositivo esistente. Riprova."
   },
   "device": {
-    "connectionError": "Errore di connessione, riavviando ora"
+    "connectionError": "Errore di connessione, riavviando ora",
+    "migrating": "Aggiornamento del dispositivo, attendi."
   },
   "errors": {
     "connectionError": "Impossibile connettersi al RPi.",
@@ -27,6 +28,14 @@
     "hostKeyChanged": "Questo RPi ha una nuova identità; scegli Ripara se lo hai reinstallato o sostituito.",
     "inUse": "Questo indirizzo appartiene a un altro RPi in Homey.",
     "repair": "Accesso non riuscito; scegli Ripara per questo dispositivo e accedi di nuovo.",
-    "passwordStored": "Il RPi non accetta una chiave SSH, quindi la password viene salvata in Homey."
+    "passwordStored": "Il RPi non accetta una chiave SSH, quindi la password viene salvata in Homey.",
+    "noSudo": "Riavvio, aggiornamento e alcune altre azioni non funzioneranno, perché sudo chiede una password a questo utente.",
+    "keyInstallFailed": "Il RPi non accetta una nuova chiave SSH.",
+    "invalidName": "Questo nome non è valido.",
+    "notReady": "Il RPi non è ancora connesso.",
+    "gpioUnknown": "Lo stato del GPIO __io__ è sconosciuto.",
+    "gpioNoOutput": "Il GPIO __io__ non è impostato come uscita.",
+    "noDocker": "Docker non risponde.",
+    "serviceUnknown": "Lo stato di questo servizio è sconosciuto."
   }
 }

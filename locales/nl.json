@@ -1,12 +1,12 @@
 {
   "pair": {
     "title": "Verbind een Raspberry Pi",
-    "text": "Deze app is bedoeld voor gebruik met RPi's op Raspberry OS. Andere hardware of Linux-distributies kunnen ook gedeeltelijk werken. SSH moet ingeschakeld zijn en je moet inloggen met voldoende rechten.",
+    "text": "Zet SSH aan op je RPi en log hier in.",
     "host": "IP-adres of URL",
     "port": "SSH-poort",
     "username": "Gebruikersnaam",
     "password": "Wachtwoord",
-    "incomplete": "IP of URL, gebruikersnaam en wachtwoord moeten ingevuld worden!",
+    "incomplete": "Vul een adres, een gebruikersnaam en een wachtwoord of SSH-sleutel in.",
     "continue": "DOORGAAN",
     "passwordHint": "Wordt één keer gebruikt en niet opgeslagen; daarna gebruikt de app een eigen SSH-sleutel.",
     "key": "SSH-sleutel (optioneel)"
@@ -17,7 +17,8 @@
     "data_error": "Kon bestaande apparaatgegevens niet laden. Probeer het opnieuw."
   },
   "device": {
-    "connectionError": "Verbindingsfout, opnieuw opstarten"
+    "connectionError": "Verbindingsfout, opnieuw opstarten",
+    "migrating": "Het apparaat wordt bijgewerkt, even geduld."
   },
   "errors": {
     "connectionError": "Kan geen verbinding maken met de RPi.",
@@ -27,6 +28,14 @@
     "hostKeyChanged": "Deze RPi heeft een nieuwe identiteit; kies Repareren als je hem opnieuw hebt geïnstalleerd of vervangen.",
     "inUse": "Dit adres hoort bij een andere RPi in Homey.",
     "repair": "Inloggen lukt niet; kies Repareren bij dit apparaat en log opnieuw in.",
-    "passwordStored": "De RPi accepteert geen SSH-sleutel, daarom wordt je wachtwoord in Homey opgeslagen."
+    "passwordStored": "De RPi accepteert geen SSH-sleutel, daarom wordt je wachtwoord in Homey opgeslagen.",
+    "noSudo": "Herstarten, updaten en sommige andere acties werken niet, omdat sudo deze gebruiker om een wachtwoord vraagt.",
+    "keyInstallFailed": "De RPi accepteert geen nieuwe SSH-sleutel.",
+    "invalidName": "Deze naam is niet geldig.",
+    "notReady": "De RPi is nog niet verbonden.",
+    "gpioUnknown": "De stand van GPIO __io__ is onbekend.",
+    "gpioNoOutput": "GPIO __io__ is niet ingesteld als uitgang.",
+    "noDocker": "Docker antwoordt niet.",
+    "serviceUnknown": "De status van deze service is onbekend."
   }
 }

@@ -233,7 +233,7 @@ test('Docker containers, also one that is stopped and has no ports', async () =>
   ];
   const widths = rows[0].map((_, i) => Math.max(...rows.map((row) => row[i].length)) + 3);
   const output = rows.map((row) => row.map((cell, i) => cell.padEnd(widths[i])).join('').trimEnd()).join('\n');
-  const [first, second] = await new FakeRPi({ '$(command -v sudo) docker ps -a': output }).getContainers();
+  const [first, second] = await new FakeRPi({ 'if [ -w /var/run/docker.sock ]; then docker ps -a; else $(command -v sudo) docker ps -a; fi': output }).getContainers();
   assert.deepStrictEqual(Object.keys(first), rows[0]);
   assert.deepStrictEqual(Object.values(first), rows[1]);
   assert.deepStrictEqual(Object.values(second), rows[2]);
@@ -301,10 +301,56 @@ test('the number of updates is unknown when the package lists are old', async ()
 test('list of services and number of updates', async () => {
   const rpi = new FakeRPi({
     'LC_ALL=C systemctl list-units': 'ssh.service   loaded    active   running OpenBSD Secure Shell server\ngone.service  not-found inactive dead    gone.service',
-    'LC_ALL=C; export LC_ALL;': 'Inst bash [5.2.15-2+b2] (5.2.15-2+b13 Debian:12)\nConf bash (5.2.15-2+b13 Debian:12)\nInst base-files [1] (2)',
+    'LC_ALL=C; export LC_ALL;': 'Inst bash [5.2.15-2+b2] (5.2.15-2+b13 Debian:12)\nConf bash (5.2.15-2+b13 Debian:12)\nInst linux-image-6.12.25 (1:6.12.25-1 Debian:12)\nInst base-files [1] (2)',
   });
   assert.deepStrictEqual(await rpi.getServices(), [{ name: 'ssh', description: 'OpenBSD Secure Shell server' }]);
   assert.strictEqual(await rpi.getUpdates({ refresh: true }), 2);
   await rpi.getUpdates({ refresh: false });
   assert.deepStrictEqual(rpi.commands.slice(1).map((command) => command.includes('apt-get -qq update')), [true, false]);
+});
+
+test('no answer about one service is unknown, not stopped', async () => {
+  const { services } = await new FakeRPi({}).poll({ services: ['ssh'] });
+  assert.strictEqual(services, null);
+});
+
+test('an error of vcgencmd is not a temperature', async () => {
+  for (const gpuTemp of ["Can't open device file: /dev/vcio\nTry creating a device file with: sudo mknod /dev/vcio c 100 0", 'error=1 error_msg="Command not registered"', '']) {
+    assert.strictEqual((await new FakeRPi({ ...rpi4, gpuTemp }).getStats()).gpuTemp, null);
+  }
+});
+
+test('an update includes new kernels and never asks about a changed config file', async () => {
+  const rpi = new FakeRPi({ 'LC_ALL=C': '' });
+  await rpi.update();
+  await rpi.getUpdates({ refresh: false });
+  assert.match(rpi.commands[0], /apt-get upgrade -y --with-new-pkgs -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold/);
+  assert.match(rpi.commands[1], /-s upgrade --with-new-pkgs/);
+});
+
+test('container actions use the Docker socket when allowed, and refuse a name with a command in it', async () => {
+  const rpi = new FakeRPi({ 'LC_ALL=C': '' });
+  await rpi.stopContainer(' my_app.1-db ');
+  assert.ok(rpi.commands[0].includes('if [ -w /var/run/docker.sock ]; then docker stop my_app.1-db; else $(command -v sudo) docker stop my_app.1-db; fi'));
+  for (const action of ['stopContainer', 'startContainer', 'restartContainer']) {
+    for (const id of ['x; reboot', '$(reboot)', '-f', '', 'x\nreboot']) await assert.rejects(rpi[action](id), { code: 'invalidName' });
+  }
+  assert.strictEqual(rpi.commands.length, 1);
+});
+
+test('only a refusal by sudo is reported as missing rights', async () => {
+  const rpi = new FakeRPi({});
+  const run = (message) => {
+    rpi.execute = async () => {
+      throw Error(message);
+    };
+    return rpi.executeAsRoot('true');
+  };
+  for (const text of [
+    'sudo: a password is required', 'sudo: a terminal is required to read the password; either use the -S option',
+    'sudo: interactive authentication is required', 'pi is not in the sudoers file.',
+  ]) {
+    await assert.rejects(run(text), { code: 'noSudo' });
+  }
+  await assert.rejects(run('E: Could not get lock'), (error) => error.code === undefined && /lock/.test(error.message));
 });

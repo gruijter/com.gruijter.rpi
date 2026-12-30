@@ -115,6 +115,13 @@ class RPiDriver extends Driver {
     return detected;
   }
 
+  async tryDetect(rpi, sysInfo) {
+    return this.detect(rpi, sysInfo).catch((error) => {
+      this.error(error);
+      return {};
+    });
+  }
+
   async connect(data, device) {
     const { host, username, password } = data;
     const port = Number(data.port) || 22;
@@ -123,7 +130,7 @@ class RPiDriver extends Driver {
     const rpi = new RPI({
       host, port, username, ...login,
     }, this.log.bind(this));
-    let warning = null;
+    const warnings = [];
     try {
       await rpi.connect();
       const sysInfo = await rpi.getSysInfo();
@@ -140,17 +147,19 @@ class RPiDriver extends Driver {
           if (error.code !== 'keyInstallFailed' || data.privateKey) throw error;
           this.error(error);
           privateKey = '';
-          warning = this.homey.__('errors.passwordStored');
+          warnings.push(this.homey.__('errors.passwordStored'));
         }
       }
-      const info = Object.fromEntries(Object.entries(sysInfo).filter(([, value]) => value).map(([key, value]) => [key, String(value)]));
+      if (!await rpi.hasRootAccess()) warnings.push(this.homey.__('errors.noSudo'));
+      // '' clears what a replaced system had
+      const info = Object.fromEntries(Object.entries(sysInfo).map(([key, value]) => [key, value ? String(value) : '']));
       return {
         rpi,
         sysInfo,
         settings: {
           ...info, host, port, username, privateKey, password: privateKey ? '' : password,
         },
-        warning,
+        warning: warnings.join(' ') || null,
       };
     } catch (error) {
       await rpi.disconnect();
@@ -169,10 +178,7 @@ class RPiDriver extends Driver {
         const login = await this.connect(data);
         rpi = login.rpi;
         const { sysInfo, settings, warning } = login;
-        const detected = await this.detect(rpi, sysInfo).catch((error) => {
-          this.error(error);
-          return {};
-        });
+        const detected = await this.tryDetect(rpi, sysInfo);
         discovered = [{
           name: `${sysInfo.hostName}`,
           data: {
@@ -210,9 +216,12 @@ class RPiDriver extends Driver {
 
     session.setHandler('manual_login', async (data) => {
       try {
-        const { rpi, settings, warning } = await this.connect(data, device);
+        const {
+          rpi, sysInfo, settings, warning,
+        } = await this.connect(data, device);
+        const detected = await this.tryDetect(rpi, sysInfo);
         await rpi.disconnect();
-        await device.setLogin(settings, rpi.hostKey);
+        await device.setLogin(settings, rpi.hostKey, detected);
         return { done: true, warning };
       } catch (error) {
         this.error(error);

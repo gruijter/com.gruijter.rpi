@@ -1,12 +1,12 @@
 {
   "pair": {
     "title": "Forbind en Raspberry Pi",
-    "text": "Denne app er beregnet til brug med RPi'er på Raspberry OS. Andet hardware eller Linux-distributioner kan også delvist fungere. SSH skal være aktiveret, og du skal bruge legitimationsoplysninger med tilstrækkelige rettigheder.",
+    "text": "Slå SSH til på din RPi, og log ind her.",
     "host": "IP-adresse eller URL",
     "port": "SSH-port",
     "username": "Brugernavn",
     "password": "Adgangskode",
-    "incomplete": "IP eller URL, brugernavn og adgangskode skal indtastes!",
+    "incomplete": "Indtast en adresse, et brugernavn og en adgangskode eller SSH-nøgle.",
     "continue": "Fortsæt",
     "passwordHint": "Bruges én gang og gemmes ikke; derefter bruger appen sin egen SSH-nøgle.",
     "key": "SSH-nøgle (valgfri)"
@@ -17,7 +17,8 @@
     "data_error": "Kunne ikke indlæse eksisterende enhedsdata. Prøv venligst igen."
   },
   "device": {
-    "connectionError": "Forbindelsesfejl, genstarter nu"
+    "connectionError": "Forbindelsesfejl, genstarter nu",
+    "migrating": "Enheden opdateres, vent venligst."
   },
   "errors": {
     "connectionError": "Kan ikke oprette forbindelse til RPi'en.",
@@ -27,6 +28,14 @@
     "hostKeyChanged": "RPi'en har en ny identitet; vælg Reparer, hvis du har geninstalleret eller udskiftet den.",
     "inUse": "Denne adresse tilhører en anden RPi i Homey.",
     "repair": "Login mislykkedes; vælg Reparer for denne enhed, og log ind igen.",
-    "passwordStored": "RPi'en accepterer ikke en SSH-nøgle, så din adgangskode gemmes i Homey."
+    "passwordStored": "RPi'en accepterer ikke en SSH-nøgle, så din adgangskode gemmes i Homey.",
+    "noSudo": "Genstart, opdatering og nogle andre handlinger virker ikke, fordi sudo beder denne bruger om en adgangskode.",
+    "keyInstallFailed": "RPi'en accepterer ikke en ny SSH-nøgle.",
+    "invalidName": "Dette navn er ikke gyldigt.",
+    "notReady": "RPi'en er ikke forbundet endnu.",
+    "gpioUnknown": "Tilstanden for GPIO __io__ er ukendt.",
+    "gpioNoOutput": "GPIO __io__ er ikke indstillet som udgang.",
+    "noDocker": "Docker svarer ikke.",
+    "serviceUnknown": "Status for denne tjeneste er ukendt."
   }
 }

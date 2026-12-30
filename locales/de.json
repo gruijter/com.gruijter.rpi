@@ -1,12 +1,12 @@
 {
   "pair": {
     "title": "Raspberry Pi verbinden",
-    "text": "Diese App ist für die Verwendung mit RPi's auf Raspberry OS gedacht. Andere Hardware oder Linux-Distributionen könnten auch teilweise funktionieren. SSH muss aktiviert sein, und du musst Anmeldedaten mit ausreichenden Rechten verwenden.",
+    "text": "Aktiviere SSH auf deinem RPi und melde dich hier an.",
     "host": "IP-Adresse oder URL",
     "port": "SSH-Port",
     "username": "Benutzername",
     "password": "Passwort",
-    "incomplete": "IP oder URL, Benutzername und Passwort müssen eingegeben werden!",
+    "incomplete": "Gib eine Adresse, einen Benutzernamen und ein Passwort oder einen SSH-Schlüssel ein.",
     "continue": "WEITER",
     "passwordHint": "Wird einmal verwendet und nicht gespeichert; danach nutzt die App ihren eigenen SSH-Schlüssel.",
     "key": "SSH-Schlüssel (optional)"
@@ -17,7 +17,8 @@
     "data_error": "Vorhandene Gerätedaten konnten nicht geladen werden. Bitte versuchen Sie es erneut."
   },
   "device": {
-    "connectionError": "Verbindungsfehler, wird jetzt neu gestartet"
+    "connectionError": "Verbindungsfehler, wird jetzt neu gestartet",
+    "migrating": "Das Gerät wird aktualisiert, bitte warten."
   },
   "errors": {
     "connectionError": "Keine Verbindung zum RPi möglich.",
@@ -27,6 +28,14 @@
     "hostKeyChanged": "Dieser RPi hat eine neue Identität; wähle Reparieren, falls du ihn neu installiert oder ersetzt hast.",
     "inUse": "Diese Adresse gehört zu einem anderen RPi in Homey.",
     "repair": "Anmeldung fehlgeschlagen; wähle Reparieren für dieses Gerät und melde dich erneut an.",
-    "passwordStored": "Der RPi akzeptiert keinen SSH-Schlüssel, daher wird dein Passwort in Homey gespeichert."
+    "passwordStored": "Der RPi akzeptiert keinen SSH-Schlüssel, daher wird dein Passwort in Homey gespeichert.",
+    "noSudo": "Neustarts, Updates und einige andere Aktionen funktionieren nicht, weil sudo diesen Benutzer nach einem Passwort fragt.",
+    "keyInstallFailed": "Der RPi akzeptiert keinen neuen SSH-Schlüssel.",
+    "invalidName": "Dieser Name ist ungültig.",
+    "notReady": "Der RPi ist noch nicht verbunden.",
+    "gpioUnknown": "Der Zustand von GPIO __io__ ist unbekannt.",
+    "gpioNoOutput": "GPIO __io__ ist nicht als Ausgang eingestellt.",
+    "noDocker": "Docker antwortet nicht.",
+    "serviceUnknown": "Der Status dieses Dienstes ist unbekannt."
   }
 }

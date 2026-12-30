@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 require('../helpers');
+const en = require('../../locales/en.json');
 const RPiApp = require('../../app');
 const RPiDevice = require('../../drivers/rpi/device');
 
@@ -38,6 +39,7 @@ const createDevice = (rpi = {}) => {
       values[capability] = value;
     },
     homey: {
+      __: (key, tags = {}) => (en.errors[key.replace('errors.', '')] || key).replace(/__(\w+)__/g, (match, tag) => tags[tag]),
       app: {
         triggerGpioHigh: trigger('high'),
         triggerGpioLow: trigger('low'),
@@ -77,7 +79,7 @@ test('only a GPIO that is an output can be set', async () => {
       return { states: { [set.io]: output(set.high) } };
     },
   });
-  await assert.rejects(device.setGpioOutput({ io: 5, high: true }, 'test'), /GPIO5/);
+  await assert.rejects(device.setGpioOutput({ io: 5, high: true }, 'test'), /GPIO 5 is not/);
   assert.strictEqual(await device.setGpioOutput({ io: 6, high: false }, 'test'), true);
   assert.deepStrictEqual(sent, [{ io: 6, high: false }]);
   assert.strictEqual(device.values['onoff.gpio6'], false);
@@ -286,4 +288,65 @@ test('every flow card of the manifest that needs code has a listener', async () 
   const device = { getContainers: async () => [{ 'CONTAINER ID': 'b1a0', NAMES: 'qbittorrent' }, { 'CONTAINER ID': '41a6', NAMES: 'portainer' }] };
   const search = async (query) => (await listeners.stop_container.autocomplete(query, { device })).map(({ name }) => name);
   assert.deepStrictEqual([await search('PORT'), await search('b1'), await search('')], [['portainer'], ['qbittorrent'], ['qbittorrent', 'portainer']]);
+});
+
+test('a poll that was busy while a GPIO was set does not bring back the old state', async () => {
+  let finishPoll;
+  const device = createDevice({
+    getSysInfo: async () => ({}),
+    poll: () => new Promise((resolve) => {
+      finishPoll = resolve;
+    }),
+    setGPIOState: async ({ io, high }) => ({ states: { [io]: output(high) } }),
+  });
+  Object.assign(device, {
+    watchDogCounter: 5, lastPollFastTm: 0, lastPollSlowTm: Date.now(), lastHourlyPollTm: Date.now(), lastGpio: { 5: output(false), 6: input(false) },
+  });
+  const poll = async (states, during = async () => {}) => {
+    device.lastPollFastTm = 0;
+    const polling = device.doPoll();
+    await new Promise(setImmediate);
+    await during();
+    finishPoll({ gpio: { states, method: 'pinctrl' } });
+    await polling;
+  };
+  await poll({ 5: output(false), 6: input(true) }, () => device.setGpioOutput({ io: 5, high: true }, 'test'));
+  assert.deepStrictEqual(device.triggers, [['high', 5], ['high', 6]]);
+  assert.strictEqual(device.values['onoff.gpio5'], true);
+  await poll({ 5: output(false), 6: input(true) });
+  assert.deepStrictEqual(device.triggers.at(-1), ['low', 5]);
+});
+
+test('errors are shown in the language of the user, output of a command stays as it is', async () => {
+  const fail = (error) => async () => {
+    throw error;
+  };
+  const device = createDevice({
+    reboot: fail(Object.assign(Error('sudo: ...'), { code: 'noSudo' })),
+    execute: fail(Error('ls: no such file')),
+    poweroff: fail(Object.assign(Error('raw'), { code: 'unknownCode' })),
+    poll: async () => ({ containers: null, services: null }),
+  });
+  await assert.rejects(device.reboot({}, 'test'), { message: en.errors.noSudo });
+  await assert.rejects(device.executeCommand({ command: 'ls x' }, 'test'), { message: 'ls: no such file' });
+  await assert.rejects(device.poweroff({}, 'test'), { message: 'raw' });
+  await assert.rejects(device.containerIsRunning('db'), { message: en.errors.noDocker });
+  await assert.rejects(device.serviceIsRunning('ssh'), { message: en.errors.serviceUnknown });
+  device.rpi = null;
+  await assert.rejects(device.getServices(), { message: en.errors.notReady });
+});
+
+test('the response of a command is plain text', async () => {
+  const device = createDevice({ execute: async () => 'one "1"\ntwo' });
+  assert.deepStrictEqual(await device.executeCommand({ command: 'x' }, 'test'), { response: 'one "1"\ntwo' });
+});
+
+test('flow tokens of a login hold no internal key', async () => {
+  const device = createDevice({ findLogsDelta: () => ({ newUsers: [{ key: '1', user: 'ann' }], goneUsers: [] }) });
+  let tokens;
+  device.homey.app.triggerUserLogin = (target, values) => {
+    tokens = values;
+  };
+  await device.updateLogTrigger([]);
+  assert.deepStrictEqual(tokens, { user: 'ann' });
 });

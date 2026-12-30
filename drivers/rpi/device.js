@@ -43,6 +43,9 @@ const LOGIN_ERRORS = ['authFailed', 'invalidKey', 'hostKeyChanged'];
 
 class RPiDevice extends Device {
 
+  gpioSetCount = 0;
+  gpioSets = {};
+
   async onInit() {
     this.initRun = (this.initRun || 0) + 1;
     const run = this.initRun;
@@ -129,7 +132,7 @@ class RPiDevice extends Device {
         const currentCaps = this.getCapabilities();
         const newCap = correctCaps[index];
         if (currentCaps[index] !== newCap) {
-          this.setUnavailable('Device is migrating. Please wait!').catch((err) => this.error(err));
+          this.setUnavailable(this.homey.__('device.migrating')).catch((err) => this.error(err));
           capsChanged = true;
           for (let i = index; i < currentCaps.length; i += 1) {
             this.log(`removing capability ${currentCaps[i]} for ${this.getName()}`);
@@ -165,13 +168,14 @@ class RPiDevice extends Device {
 
   async onSettings({ changedKeys }) {
     this.log(`${this.getName()} settings where changed`, changedKeys);
+    this.initRun = (this.initRun || 0) + 1; // a login that is still busy may not store its host key
     if (changedKeys.includes('host') || changedKeys.includes('port')) await this.unsetStoreValue('hostKey');
     this.restartDevice(3 * 1000).catch((err) => this.error(err));
   }
 
-  async setLogin(settings, hostKey) {
+  async setLogin(settings, hostKey, detected = {}) {
     const {
-      host, port, username, privateKey,
+      host, port, username, privateKey, serial,
     } = this.getSettings();
     if (privateKey && !this.oldLogin) {
       this.oldLogin = {
@@ -180,6 +184,11 @@ class RPiDevice extends Device {
     }
     await this.setSettings(settings);
     await this.setStoreValue('hostKey', hostKey);
+    for (const [key, value] of Object.entries(detected)) await this.setStoreValue(key, value);
+    if (settings.serial !== serial) {
+      this.lastGpio = undefined;
+      this.running = undefined;
+    }
     this.initRun += 1;
     if (this.skipWait) this.skipWait();
     else this.restartDevice(1000).catch((err) => this.error(err));
@@ -287,6 +296,7 @@ class RPiDevice extends Device {
       }
       const watch = doSlowPoll && (now - (this.lastWatchTm || 0)) >= WATCH_INTERVAL ? await this.getWatched() : null;
       if (watch) this.lastWatchTm = now;
+      const { gpioSetCount } = this;
       const {
         stats, gpio, containers, services,
       } = await this.rpi.poll({
@@ -298,7 +308,7 @@ class RPiDevice extends Device {
           this.log(`Active GPIO polling method: '${gpio.method}'.`);
           this.gpioMethodLogged = true;
         }
-        await this.updateGpioState(gpio.states);
+        await this.updateGpioState(gpio.states, gpioSetCount);
       }
       if (stats) {
         await this.updateDeviceState(stats);
@@ -427,8 +437,10 @@ class RPiDevice extends Device {
     this.settings = { ...this.settings, ...newSysInfo };
   }
 
-  async updateGpioState(gpio) {
+  // setCount: value of gpioSetCount before the states were read; a GPIO that was set since then is skipped
+  async updateGpioState(states, setCount = 0) {
     try {
+      const gpio = Object.fromEntries(Object.entries(states).filter(([io]) => !(this.gpioSets?.[io] > setCount)));
       const capabilityStates = {};
       for (const [key, value] of Object.entries(gpio)) {
         if (Number(key) < 16) {
@@ -518,11 +530,12 @@ class RPiDevice extends Device {
   async updateLogTrigger(newLogs) {
     try {
       const { newUsers, goneUsers } = await this.rpi.findLogsDelta(newLogs);
-      newUsers.forEach((user) => {
+      const getTokens = ({ key, ...tokens }) => tokens;
+      newUsers.map(getTokens).forEach((user) => {
         this.log('user login:', user);
         this.homey.app.triggerUserLogin(this, user);
       });
-      goneUsers.forEach((user) => {
+      goneUsers.map(getTokens).forEach((user) => {
         this.log('user logout:', user);
         this.homey.app.triggerUserLogout(this, user);
       });
@@ -531,177 +544,152 @@ class RPiDevice extends Device {
     }
   }
 
-  async refreshGpio() {
-    if (!this.rpi) throw Error('Rpi not ready');
-    if (this.lastGpio && this.isGpioPolled()) return;
-    const { states } = await this.rpi.getGPIOStates();
-    await this.updateGpioState(states);
+  getError(key, tags) {
+    return Error(this.homey.__(`errors.${key}`, tags));
   }
 
-  async gpioIsHigh(args) {
-    await this.refreshGpio();
-    if (!this.lastGpio || !this.lastGpio[args.io]) throw Error('GPIO state unkown');
-    return this.lastGpio[args.io].level;
+  translateError(error) {
+    const key = `errors.${error.code}`;
+    const text = error.code && this.homey.__(key);
+    return text && text !== key ? Error(text) : error;
+  }
+
+  async attempt(action) {
+    try {
+      if (!this.rpi) throw this.getError('notReady');
+      return await action();
+    } catch (error) {
+      this.error(this.getName(), error.message);
+      throw this.translateError(error);
+    }
+  }
+
+  async refreshGpio() {
+    if (this.lastGpio && this.isGpioPolled()) return;
+    const { gpioSetCount } = this;
+    const { states } = await this.rpi.getGPIOStates();
+    await this.updateGpioState(states, gpioSetCount);
+  }
+
+  async applyGpioSet(io, states) {
+    this.gpioSetCount += 1;
+    this.gpioSets[io] = this.gpioSetCount;
+    await this.updateGpioState(states, this.gpioSetCount);
+  }
+
+  async gpioIsHigh({ io }) {
+    return this.attempt(async () => {
+      await this.refreshGpio();
+      if (!this.lastGpio?.[io]) throw this.getError('gpioUnknown', { io });
+      return this.lastGpio[io].level;
+    });
   }
 
   async executeCommand(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
+    return this.attempt(async () => {
       this.log(`${this.getName()} Executing ${args.command} by ${source}`);
-      const resp = await this.rpi.execute(args.command);
-      const tokens = { response: JSON.stringify(resp) };
-      return tokens;
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+      return { response: await this.rpi.execute(args.command) };
+    });
   }
 
   async setGpioOutput(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
+    return this.attempt(async () => {
+      const { io } = args;
       await this.refreshGpio();
-      if (this.lastGpio?.[args.io]?.func !== 'OUTPUT') throw Error(`GPIO${args.io} is not set as OUTPUT`);
-      this.log(`${this.getName()} Setting GPIO${args.io} to ${args.high} by ${source}`);
+      if (this.lastGpio?.[io]?.func !== 'OUTPUT') throw this.getError('gpioNoOutput', { io });
+      this.log(`${this.getName()} Setting GPIO${io} to ${args.high} by ${source}`);
       const { states } = await this.rpi.setGPIOState(args);
-      await this.updateGpioState(states);
+      await this.applyGpioSet(io, states);
       return true;
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+    });
   }
 
   async setGpioFunction(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
+    return this.attempt(async () => {
       this.log(`${this.getName()} Setting GPIO${args.io} to OUTPUT ${args.output} by ${source}`);
       const { states } = await this.rpi.setGPIOFunction(args);
-      await this.updateGpioState(states);
+      await this.applyGpioSet(args.io, states);
       return true;
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+    });
   }
 
   async update(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
+    return this.attempt(async () => {
       this.log(`${this.getName()} update command sent by ${source}`);
       await Promise.resolve(this.updateCheck).catch(() => null);
       await this.rpi.update();
       this.checkUpdates({ force: true }).catch((err) => this.error(err));
       return true;
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+    });
   }
 
   async reboot(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
+    return this.attempt(async () => {
       this.log(`${this.getName()} reboot command sent by ${source}`);
-      await this.rpi.reboot();
-      return true;
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+      return this.rpi.reboot();
+    });
   }
 
   async poweroff(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
+    return this.attempt(async () => {
       this.log(`${this.getName()} poweroff command sent by ${source}`);
-      await this.rpi.poweroff();
-      return true;
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+      return this.rpi.poweroff();
+    });
   }
 
   async containerIsRunning(name) {
-    if (!this.rpi) throw Error('Rpi not ready');
-    const { containers } = await this.rpi.poll({ containers: true });
-    if (!containers) throw Error('Docker does not answer');
-    return this.isRunning(containers, name);
+    return this.attempt(async () => {
+      const { containers } = await this.rpi.poll({ containers: true });
+      if (!containers) throw this.getError('noDocker');
+      return this.isRunning(containers, name);
+    });
   }
 
   async serviceIsRunning(name) {
-    if (!this.rpi) throw Error('Rpi not ready');
-    const { services } = await this.rpi.poll({ services: [name] });
-    if (!services) throw Error('The state of the service is unknown');
-    return services[name] === true;
+    return this.attempt(async () => {
+      const { services } = await this.rpi.poll({ services: [name] });
+      if (!services) throw this.getError('serviceUnknown');
+      return services[name] === true;
+    });
   }
 
   async getServices() {
-    if (!this.rpi) throw Error('Rpi not ready');
-    return this.rpi.getServices();
+    return this.attempt(() => this.rpi.getServices());
   }
 
   async restartService(name, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
+    return this.attempt(async () => {
       this.log(`${this.getName()} restart service ${name} from ${source}`);
-      return await this.rpi.restartService(name);
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+      return this.rpi.restartService(name);
+    });
   }
 
   async getContainers(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
+    return this.attempt(async () => {
       if (source === 'flow') this.log(`${this.getName()} listing Docker containers by ${source}`);
-      const containers = await this.rpi.getContainers();
-      return Promise.resolve(containers);
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+      return this.rpi.getContainers();
+    });
+  }
+
+  async runContainerAction(action, { id }, source) {
+    return this.attempt(async () => {
+      const targetId = typeof id === 'object' ? (id.name || id.description) : id;
+      this.log(`${this.getName()} ${action} ${targetId} from ${source}`);
+      await this.rpi[action](targetId);
+      return true;
+    });
   }
 
   async stopContainer(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
-      const targetId = typeof args.id === 'object' ? (args.id.name || args.id.description) : args.id;
-      this.log(`${this.getName()} stop Docker container ${targetId} from ${source}`);
-      await this.rpi.stopContainer(targetId);
-      return Promise.resolve(true);
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+    return this.runContainerAction('stopContainer', args, source);
   }
 
   async startContainer(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
-      const targetId = typeof args.id === 'object' ? (args.id.name || args.id.description) : args.id;
-      this.log(`${this.getName()} start Docker container ${targetId} from ${source}`);
-      await this.rpi.startContainer(targetId);
-      return Promise.resolve(true);
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+    return this.runContainerAction('startContainer', args, source);
   }
 
   async restartContainer(args, source) {
-    try {
-      if (!this.rpi) throw Error('Rpi not ready');
-      const targetId = typeof args.id === 'object' ? (args.id.name || args.id.description) : args.id;
-      this.log(`${this.getName()} restart Docker container ${targetId} from ${source}`);
-      await this.rpi.restartContainer(targetId);
-      return Promise.resolve(true);
-    } catch (error) {
-      this.error(`${this.getName()}`, error && error.message);
-      return Promise.reject(error);
-    }
+    return this.runContainerAction('restartContainer', args, source);
   }
 
   async registerListeners() {
