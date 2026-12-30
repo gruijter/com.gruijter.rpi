@@ -1,4 +1,7 @@
 {
+  "3.0.0": {
+    "en": "Added alarms for low voltage, heat and required restart. Added flow cards for online/offline, containers and services. Added available updates and an update button. Safer login with its own SSH key. Reduced RPi load. Fixed GPIO, Docker and user flows. Functions that need admin rights are hidden when not allowed. The response of a command is now plain text, so check your flows. Added Arabic. Minor other fixes and improvements."
+  },
   "2.2.0": {
     "en": "Added fan speed monitoring. Added more non-rpi monitoring support. Reduced RPi load. Fixed flow cards. Improved edge case stability."
   },
