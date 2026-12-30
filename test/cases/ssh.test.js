@@ -1,4 +1,4 @@
-/* eslint-disable max-classes-per-file, homey-app/global-timers */
+/* eslint-disable homey-app/global-timers */
 
 'use strict';
 
@@ -8,16 +8,8 @@ const { execFile } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const Module = require('module');
 const { Server, utils } = require('ssh2');
-
-const load = Module._load;
-Module._load = function loadWithoutHomey(name, ...args) {
-  if (name === 'homey') return { Driver: class {}, Device: class {} };
-  return load.call(this, name, ...args);
-};
-
-const RPI = require('../../lib/rpi_ssh');
+const { RPI } = require('../helpers');
 const RPiDriver = require('../../drivers/rpi/driver');
 const RPiDevice = require('../../drivers/rpi/device');
 
