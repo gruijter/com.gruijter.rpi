@@ -354,3 +354,12 @@ test('only a refusal by sudo is reported as missing rights', async () => {
   }
   await assert.rejects(run('E: Could not get lock'), (error) => error.code === undefined && /lock/.test(error.message));
 });
+
+test('voltage and heat are read at every poll, not once a minute', async () => {
+  const rpi = new FakeRPi({ ...rpi4, throttled: 'throttled=0x50000' });
+  assert.strictEqual((await rpi.getStats()).undervoltage, false);
+  rpi.outputs.throttled = 'throttled=0x50005';
+  assert.strictEqual((await rpi.getStats()).undervoltage, true);
+  rpi.outputs.throttled = '';
+  assert.strictEqual((await rpi.getStats()).undervoltage, null);
+});

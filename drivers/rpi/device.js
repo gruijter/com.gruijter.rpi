@@ -40,12 +40,16 @@ const WATCH_INTERVAL = 55 * 1000;
 const UPDATE_CHECK_INTERVAL = 24 * 60 * 60 * 1000;
 const UPDATE_CHECK_RETRY = 60 * 60 * 1000;
 const UPDATE_START_TIME = 5 * 1000;
+// A weak power supply gives short dips again and again: keep that one alarm, not a new one for each dip
+const UNDERVOLTAGE_HOLD_TIME = 10 * 60 * 1000;
+const HEAT_HOLD_TIME = 60 * 1000;
 const LOGIN_ERRORS = ['authFailed', 'invalidKey', 'hostKeyChanged'];
 
 class RPiDevice extends Device {
 
   gpioSetCount = 0;
   gpioSets = {};
+  alarmTimes = {};
 
   async onInit() {
     this.initRun = (this.initRun || 0) + 1;
@@ -471,6 +475,15 @@ class RPiDevice extends Device {
     }
   }
 
+  holdAlarm(capability, isOn, holdTime) {
+    if (isOn === null || isOn === undefined || !this.hasCapability(capability)) return undefined;
+    const now = Date.now();
+    const wasOnBeforeStart = !(capability in this.alarmTimes) && this.getCapabilityValue(capability) === true;
+    if (isOn || wasOnBeforeStart) this.alarmTimes[capability] = now;
+    else this.alarmTimes[capability] ??= -Infinity;
+    return now - this.alarmTimes[capability] < holdTime;
+  }
+
   async updateDeviceState(stats) {
     try {
       const speeds = this.calculateSpeed(stats, this.lastStats);
@@ -498,8 +511,8 @@ class RPiDevice extends Device {
         'meter_processes.active': stats.totalProcesses,
         'meter_processes.running': stats.runningProcesses,
         uptime: stats.uptime,
-        alarm_undervoltage: stats.undervoltage ?? undefined,
-        alarm_heat: stats.overheated ?? undefined,
+        alarm_undervoltage: this.holdAlarm('alarm_undervoltage', stats.undervoltage, UNDERVOLTAGE_HOLD_TIME),
+        alarm_heat: this.holdAlarm('alarm_heat', stats.overheated, HEAT_HOLD_TIME),
         alarm_reboot: stats.rebootRequired ?? undefined,
         meter_users: stats.users,
         'meter_download_speed.eth0': speeds.dseth,

@@ -35,6 +35,7 @@ const createDevice = (rpi = {}) => {
       device.restarts += 1;
     },
     hasCapability: () => true,
+    getCapabilityValue: (capability) => values[capability],
     setCapabilityValue: async (capability, value) => {
       values[capability] = value;
     },
@@ -380,4 +381,28 @@ test('the update button shows an error at the start, does not wait for the end, 
   finish.resolve();
   await new Promise(setImmediate);
   assert.deepStrictEqual([device.updating, device.values.meter_updates], [null, 0]);
+});
+
+test('the alarm for low voltage stays on until ten minutes without a dip, also over a restart of the app', async ({ mock }) => {
+  mock.timers.enable({ apis: ['Date'], now: 1e12 });
+  const poll = async (device, minutes, undervoltage, overheated = false) => {
+    mock.timers.tick(minutes * 60000);
+    device.missingSince = {};
+    await device.updateDeviceState({ undervoltage, overheated });
+    return [device.values.alarm_undervoltage, device.values.alarm_heat];
+  };
+  const device = createDevice();
+  assert.deepStrictEqual(await poll(device, 0, false), [false, false]);
+  assert.deepStrictEqual(await poll(device, 1, true, true), [true, true]);
+  assert.deepStrictEqual(await poll(device, 0.5, false), [true, true]);
+  assert.deepStrictEqual(await poll(device, 0.5, false), [true, false]);
+  assert.deepStrictEqual(await poll(device, 8, true), [true, false]);
+  assert.deepStrictEqual(await poll(device, 9.9, false), [true, false]);
+  assert.deepStrictEqual(await poll(device, 0, null, null), [true, false]);
+  assert.deepStrictEqual(await poll(device, 0.1, false), [false, false]);
+
+  const restarted = createDevice();
+  restarted.values.alarm_undervoltage = true;
+  assert.deepStrictEqual(await poll(restarted, 0, false), [true, false]);
+  assert.deepStrictEqual(await poll(restarted, 10, false), [false, false]);
 });
