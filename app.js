@@ -29,13 +29,12 @@ class MyApp extends Homey.App {
   }
 
   registerFlowListeners() {
-    // autocomplete helper
     const autoComplete = async (query, args) => {
       try {
         const containerList = await args.device.getContainers(args, 'autocomplete');
         const results = containerList
           .map((container) => ({ description: container['CONTAINER ID'], name: container.NAMES }))
-          .filter((result) => { // filter for query on ID and Name
+          .filter((result) => {
             const nameFound = result.name.toLowerCase().indexOf(query.toLowerCase()) > -1;
             const idFound = result.description.indexOf(query.toLowerCase()) > -1;
             return idFound || nameFound;
@@ -47,13 +46,11 @@ class MyApp extends Homey.App {
       }
     };
 
-    // trigger cards
     this._userLogin = this.homey.flow.getDeviceTriggerCard('user_login');
     this._userLogin.registerRunListener((args, state) => true);
     this.triggerUserLogin = (device, tokens, state) => {
       this._userLogin
         .trigger(device, tokens, state)
-        // .then(console.log(device.getName(), tokens, state))
         .catch((err) => this.error(err));
     };
     this._userLogout = this.homey.flow.getDeviceTriggerCard('user_logout');
@@ -61,19 +58,14 @@ class MyApp extends Homey.App {
     this.triggerUserLogout = (device, tokens, state) => {
       this._userLogout
         .trigger(device, tokens, state)
-        // .then(console.log(device.getName(), tokens, state))
         .catch((err) => this.error(err));
     };
 
     this._gpioHigh = this.homey.flow.getDeviceTriggerCard('gpio_high');
     this._gpioHigh.registerRunListener((args, state) => args.io === state.io);
-    //   {
-    //   return (args.io === state.io) && (args.device === state.device);
-    // });
     this.triggerGpioHigh = (device, tokens, state) => {
       this._gpioHigh
         .trigger(device, tokens, state)
-        // .then(console.log(device.getName(), tokens, state))
         .catch((err) => this.error(err));
     };
     this._gpioLow = this.homey.flow.getDeviceTriggerCard('gpio_low');
@@ -81,15 +73,12 @@ class MyApp extends Homey.App {
     this.triggerGpioLow = (device, tokens, state) => {
       this._gpioLow
         .trigger(device, tokens, state)
-        // .then(console.log(device.getName(), tokens, state))
         .catch((err) => this.error(err));
     };
 
-    // condition cards
     const gpioIsHigh = this.homey.flow.getConditionCard('gpio_is_high');
     gpioIsHigh.registerRunListener((args) => args.device.gpioIsHigh(args));
 
-    // action cards
     const poweroff = this.homey.flow.getActionCard('poweroff');
     poweroff
       .registerRunListener((args) => args.device.poweroff(args, 'flow'));

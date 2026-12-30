@@ -26,7 +26,6 @@ const [hostKey, otherHostKey, userKey] = [generate(), generate(), generate()];
 const encryptedKey = generate({ cipher: 'aes256-ctr', rounds: 4, passphrase: 'phrase' });
 const quiet = () => {};
 
-/** Runs `action({ address, keysFile, passwords, logins })` against a server that runs commands in a temporary home and reads the keys there. */
 const withServer = async (action, { acceptKeys = true, key = hostKey } = {}) => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'rpi-'));
   const keysFile = path.join(home, '.ssh/authorized_keys');
@@ -179,7 +178,6 @@ const waitFor = async (check) => {
   }
 };
 
-/** A device with real code and fake Homey storage. */
 const createRealDevice = (driver, settings, store, capabilities) => {
   const changes = [];
   const device = Object.assign(new RPiDevice(), {
@@ -229,7 +227,6 @@ test('a new device does not migrate, a repair works at once and removes the old 
   driver.getDevices = () => [device];
   await driver.onRepair(session, device);
   assert.strictEqual((await handlers.getSettings()).host, address.host);
-  // As if the old key was not cleaned up during the repair itself
   driver.homey.cloud.getHomeyId = async () => 'cccccccccccccccc';
   assert.deepStrictEqual(await handlers.manual_login({ ...address, password: 'secret' }), { done: true, warning: null });
   await waitFor(() => tags().length === 1 && device.rpi.privateKey === device.getSettings().privateKey);

@@ -80,17 +80,6 @@ class RPiDriver extends Driver {
     this.log('RPi driver has been initialized');
   }
 
-  // // MAC discovery related stuff
-  // async discover() {
-  //   const discoveryStrategy = this.getDiscoveryStrategy();
-  //   const discoveryResults = await discoveryStrategy.getDiscoveryResults();
-  //   console.dir(discoveryResults, { depth: null });
-  // }
-
-  /**
-   * @param {object} info - Model and what was detected; an unknown (null) part keeps its capabilities.
-   * @returns {string[]} The capabilities for this system, in tile order.
-   */
   getCapabilityList({
     model, hasFan, hasFanPct, hasGpio, hasGpuTemp,
   }) {
@@ -104,7 +93,6 @@ class RPiDriver extends Driver {
     });
   }
 
-  /** Detects at pairing what the first poll would, so a new device does not migrate. */
   async detect(rpi, { model }) {
     const stats = await rpi.getStats();
     const detected = {
@@ -119,13 +107,6 @@ class RPiDriver extends Driver {
     return detected;
   }
 
-  /**
-   * Logs in with what the user entered. A password or passphrase is used once: the system gets a key.
-   * Only if the system refuses keys the password is kept.
-   * @param {object} data - host, port, username, password and privateKey.
-   * @param {Device} [device] - The device to repair.
-   * @returns {Promise<{rpi: RPI, sysInfo: object, settings: object, warning: string|null}>} A connected system, and the settings for the next logins.
-   */
   async connect(data, device) {
     const { host, username, password } = data;
     const port = Number(data.port) || 22;
@@ -144,7 +125,6 @@ class RPiDriver extends Driver {
         const tagPrefix = RPI.getKeyTagPrefix(await this.homey.cloud.getHomeyId());
         try {
           privateKey = await rpi.installKey(tagPrefix);
-          // Left by the previous login of this device or by a pairing that was not completed
           const inUse = this.getDevices().filter((d) => d !== device).map((d) => RPI.getKeyTag(d.getSettings().privateKey)).filter(Boolean);
           await rpi.removeKeys(tagPrefix, [...inUse, RPI.getKeyTag(privateKey)]).catch(this.error);
         } catch (error) {
@@ -230,10 +210,6 @@ class RPiDriver extends Driver {
     });
   }
 
-  /**
-   * @param {Error} error
-   * @returns {string} Message in the language of the user.
-   */
   translateError(error) {
     const key = `errors.${error.code || 'commandFailed'}`;
     const text = this.homey.__(key);

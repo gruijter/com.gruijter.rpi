@@ -1,7 +1,6 @@
 <script>
 	const field = (id) => document.getElementById(id);
 
-	// Only a repair has settings
 	Homey.showLoadingOverlay();
 	Homey.emit('getSettings').then((settings) => {
 		const view = settings ? 'repair' : 'pair';
