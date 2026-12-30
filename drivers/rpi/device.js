@@ -26,9 +26,13 @@ const RPI = require('../../lib/rpi_ssh');
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
+const LOGIN_ERRORS = ['authFailed', 'invalidKey', 'hostKeyChanged'];
+
 class RPiDevice extends Device {
 
   async onInit() {
+    this.initRun = (this.initRun || 0) + 1;
+    const run = this.initRun;
     try {
       // this.setUnavailable('Waiting for connection').catch(() => null);
       await this.destroyListeners();
@@ -42,18 +46,32 @@ class RPiDevice extends Device {
       this.gpioMethodLogged = false;
       this.settings = { ...this.getSettings() };
       await this.migrate().catch((err) => this.error(err));
-      if (this.rpi) await this.rpi.connect();
-      if (!this.rpi) this.rpi = new RPI(this.settings, this.log.bind(this));
+      if (run !== this.initRun) return; // A repair already started a new run
+      await this.registerListeners();
+      const options = { ...this.settings, hostKey: this.getStoreValue('hostKey') };
+      if (!this.rpi) this.rpi = new RPI(options, this.log.bind(this));
+      this.rpi.setOptions(options);
+      await this.rpi.connect();
+      if (run !== this.initRun) return;
+      if (this.rpi.hostKey !== this.getStoreValue('hostKey')) await this.setStoreValue('hostKey', this.rpi.hostKey);
+      this.removeOldKey().catch((err) => this.error(err));
       // start polling device for info
       const pollingInterval = this.settings.pollingInterval ? this.settings.pollingInterval : this.settings.pollingIntervalSlow; // minimum 1 second, maximum 5 seconds
       this.startPolling(pollingInterval).catch((err) => this.error(err));
-      await this.registerListeners();
       this.log(`${this.getName()} has been initialized`);
     } catch (error) {
       this.error(error);
-      // this.setUnavailable(error).catch(() => null);
-      this.restartDevice(60 * 1000).catch((err) => this.error(err));
+      if (run !== this.initRun) return;
+      this.retryLater(error);
     }
+  }
+
+  retryLater(error) {
+    let key = 'device.connectionError';
+    if (error.code === 'hostKeyChanged') key = 'errors.hostKeyChanged';
+    else if (LOGIN_ERRORS.includes(error.code)) key = 'errors.repair';
+    this.setUnavailable(this.homey.__(key)).catch(() => null);
+    this.restartDevice(60 * 1000).catch((err) => this.error(err));
   }
 
   async migrate() {
@@ -66,19 +84,13 @@ class RPiDevice extends Device {
       const sym = Object.getOwnPropertySymbols(this).find((s) => String(s) === 'Symbol(state)');
       const state = (sym && this[sym]) || {};
       let capsChanged = false;
-      let correctCaps = [...this.driver.ds.capabilities];
-      if (this.getStoreValue('has_fan') === false) {
-        correctCaps = correctCaps.filter((cap) => cap !== 'meter_fan_speed' && cap !== 'meter_fan_speed_pct');
-      }
-      const isRaspberryPi = this.settings.model && this.settings.model.toLowerCase().includes('raspberry pi');
-      if (!isRaspberryPi) {
-        correctCaps = correctCaps.filter((cap) => !cap.startsWith('onoff.gpio') && !cap.startsWith('button.gpio'));
-      } else if (this.getStoreValue('has_gpio') === false) {
-        correctCaps = correctCaps.filter((cap) => !cap.startsWith('onoff.gpio') && !cap.startsWith('button.gpio'));
-      }
-      if (this.getStoreValue('has_gpu_temp') === false) {
-        correctCaps = correctCaps.filter((cap) => cap !== 'measure_temperature.gpu');
-      }
+      const correctCaps = this.driver.getCapabilityList({
+        model: this.settings.model,
+        hasFan: this.getStoreValue('has_fan'),
+        hasFanPct: this.getStoreValue('has_fan_pct'),
+        hasGpio: this.getStoreValue('has_gpio'),
+        hasGpuTemp: this.getStoreValue('has_gpu_temp'),
+      });
       const caps = this.getCapabilities();
       const maxIndex = Math.max(correctCaps.length, caps.length);
       for (let index = 0; index < maxIndex; index += 1) {
@@ -124,52 +136,66 @@ class RPiDevice extends Device {
     this.log(`${this.getName()} has been added`);
   }
 
-  async onSettings({ oldSettings, newSettings, changedKeys }) {
-    // Create a copy to avoid modifying the actual settings object before logging.
-    const settingsToLog = { ...newSettings };
-
-    // Obfuscate sensitive data for logging.
-    if (settingsToLog.privateKey && typeof settingsToLog.privateKey === 'string') {
-      // Only show the header of the private key.
-      settingsToLog.privateKey = `${settingsToLog.privateKey.substring(0, 29)}...`;
-    }
-    if (settingsToLog.password) {
-      settingsToLog.password = '********';
-    }
-    this.log(`${this.getName()} settings where changed`, settingsToLog);
+  async onSettings({ changedKeys }) {
+    this.log(`${this.getName()} settings where changed`, changedKeys);
+    if (changedKeys.includes('host') || changedKeys.includes('port')) await this.unsetStoreValue('hostKey');
     this.restartDevice(3 * 1000).catch((err) => this.error(err));
   }
 
-  async onDeleted() {
-    this.log(`Device deleted: ${this.getName()}. Attempting to clean up SSH key on the remote host.`);
-    await this.stopPolling(); // Stop any ongoing operations
-
-    try {
-      // Create a temporary RPI instance with the device's settings to connect one last time.
-      const rpi = new RPI(this.getSettings(), this.log.bind(this));
-      await rpi.connect();
-
-      // The command to remove the specific key associated with this app.
-      const cleanupCommand = "sed -i '/com.gruijter.rpi/d' ~/.ssh/authorized_keys ; if [ -d /etc/dropbear ]; then sed -i '/com.gruijter.rpi/d' /etc/dropbear/authorized_keys; fi";
-      this.log(`Executing cleanup command on ${this.getSetting('host')}: ${cleanupCommand}`);
-      await rpi.execute(cleanupCommand);
-
-      await rpi.disconnect();
-      this.log('Successfully removed public key from the remote host.');
-    } catch (error) {
-      // It's common for this to fail if the RPi is offline.
-      // We log it but don't throw, as we don't want to prevent the device from being deleted in Homey.
-      this.error(`Could not clean up public key on ${this.getSetting('host')}. This is not critical and may happen if the device was offline. Error: ${error.message}`);
+  /** Stores the login after a repair and uses it at once. */
+  async setLogin(settings, hostKey) {
+    const {
+      host, port, username, privateKey,
+    } = this.getSettings();
+    // Keeps the login that is replaced, to remove its key once the new login works
+    if (privateKey && !this.oldLogin) {
+      this.oldLogin = {
+        host, port, username, privateKey, hostKey: this.getStoreValue('hostKey'),
+      };
     }
+    await this.setSettings(settings); // Does not call onSettings
+    await this.setStoreValue('hostKey', hostKey);
+    this.initRun += 1;
+    if (this.skipWait) this.skipWait();
+    else this.restartDevice(1000).catch((err) => this.error(err));
+  }
 
+  async removeOldKey() {
+    const { oldLogin } = this;
+    if (!oldLogin) return;
+    this.oldLogin = null;
+    if (oldLogin.privateKey === this.getSettings().privateKey) return;
+    await this.removeKey(oldLogin);
+  }
+
+  /** Removes the key of a login from the system; a key of the user stays. */
+  async removeKey(login) {
+    const rpi = new RPI(login, this.log.bind(this));
+    try {
+      await rpi.connect();
+      await rpi.removeKey(login.privateKey);
+    } catch (error) {
+      this.log(`The SSH key was not removed from ${login.host}: ${error.message}`);
+    } finally {
+      await rpi.disconnect();
+    }
+  }
+
+  async onDeleted() {
+    this.unloaded = true;
+    await this.stopPolling();
+    const settings = this.getSettings();
+    if (settings.privateKey) await this.removeKey({ ...settings, hostKey: this.getStoreValue('hostKey') });
     await this.destroyListeners();
-    this.log('Device cleanup complete.', this.getName());
+    this.log('Device deleted', this.getName());
   }
 
   async startPolling(interval) {
     this.homey.clearInterval(this.intervalIdPoll);
     this.log(`start polling ${this.getName()} @${interval} seconds interval`);
     await this.doPoll().catch((err) => this.error(err));
+    if (this.unloaded || this.restarting) return;
+    this.homey.clearInterval(this.intervalIdPoll);
     this.intervalIdPoll = this.homey.setInterval(() => {
       this.doPoll().catch((err) => this.error(err));
     }, 1000); // interval * 1000); > try every second
@@ -184,12 +210,16 @@ class RPiDevice extends Device {
     try {
       if (this.restarting) return;
       this.restarting = true;
+      const skipped = new Promise((resolve) => {
+        this.skipWait = resolve;
+      });
       await this.stopPolling();
       // this.destroyListeners();
       const dly = delay || 2000;
       this.log(`Device will restart in ${dly / 1000} seconds`);
       // await this.setUnavailable('Device is restarting. Wait a few minutes!');
-      await setTimeoutPromise(dly);
+      await Promise.race([setTimeoutPromise(dly), skipped]);
+      this.skipWait = null;
       if (this.unloaded) {
         this.log('Device was uninitialized during restart delay. Aborting restart.');
         return;
@@ -256,6 +286,8 @@ class RPiDevice extends Device {
       this.watchDogCounter -= 1;
       this.busy = false;
       this.error('Poll error', error.message);
+      // Not every second: that can get Homey banned
+      if (LOGIN_ERRORS.includes(error.code) && !this.restarting) this.retryLater(error);
     }
   }
 
@@ -383,7 +415,11 @@ class RPiDevice extends Device {
         }
       }
 
-      if (stats.cpuFanPwm !== null && stats.cpuFanPwm !== undefined) {
+      const hasFanPct = stats.cpuFanPwm !== null && stats.cpuFanPwm !== undefined;
+      if (this.getStoreValue('has_fan_pct') !== hasFanPct) {
+        await this.setStoreValue('has_fan_pct', hasFanPct).catch((err) => this.error(err));
+      }
+      if (hasFanPct) {
         if (!this.hasCapability('meter_fan_speed_pct')) {
           this.log(`Adding meter_fan_speed_pct capability dynamically for ${this.getName()}`);
           await this.addCapability('meter_fan_speed_pct').catch((err) => this.error(err));

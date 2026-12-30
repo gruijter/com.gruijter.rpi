@@ -7,7 +7,9 @@
 		"username": "Username",
 		"password": "Password",
 		"incomplete": "IP or URL, username and password must be entered!",
-		"continue": "CONTINUE"
+		"continue": "CONTINUE",
+		"passwordHint": "Used once and not stored; after that the app uses its own SSH key.",
+		"key": "SSH key (optional)"
 	},
 	"repair": {
 		"title": "Repair Raspberry Pi",
@@ -16,5 +18,15 @@
 	},
 	"device": {
 		"connectionError": "Connection error, restarting now"
+	},
+	"errors": {
+		"connectionError": "Can't connect to the RPi.",
+		"authFailed": "Wrong username or password.",
+		"commandFailed": "The RPi could not do this.",
+		"invalidKey": "Invalid SSH key or passphrase.",
+		"hostKeyChanged": "This RPi has a new identity; choose Repair if you reinstalled or replaced it.",
+		"inUse": "This address belongs to another RPi in Homey.",
+		"repair": "Can't log in; choose Repair for this device and log in again.",
+		"passwordStored": "The RPi does not accept an SSH key, so your password is stored in Homey."
 	}
 }

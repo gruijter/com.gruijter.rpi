@@ -7,7 +7,9 @@
     "username": "Brukernavn",
     "password": "Passord",
     "incomplete": "IP eller URL, brukernavn og passord må fylles ut!",
-    "continue": "FREMSKRIDT"
+    "continue": "FREMSKRIDT",
+    "passwordHint": "Brukes én gang og lagres ikke; deretter bruker appen sin egen SSH-nøkkel.",
+    "key": "SSH-nøkkel (valgfri)"
   },
   "repair": {
     "title": "Reparer Raspberry Pi",
@@ -16,5 +18,15 @@
   },
   "device": {
     "connectionError": "Tilkoblingsfeil, starter på nytt nå"
+  },
+  "errors": {
+    "connectionError": "Kan ikke koble til RPi-en.",
+    "authFailed": "Feil brukernavn eller passord.",
+    "commandFailed": "RPi-en kunne ikke gjøre dette.",
+    "invalidKey": "Ugyldig SSH-nøkkel eller passordfrase.",
+    "hostKeyChanged": "RPi-en har en ny identitet; velg Reparer hvis du har installert den på nytt eller byttet den.",
+    "inUse": "Denne adressen tilhører en annen RPi i Homey.",
+    "repair": "Innlogging mislyktes; velg Reparer for denne enheten og logg inn på nytt.",
+    "passwordStored": "RPi-en godtar ikke en SSH-nøkkel, så passordet ditt lagres i Homey."
   }
 }

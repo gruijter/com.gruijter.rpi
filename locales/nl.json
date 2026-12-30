@@ -7,7 +7,9 @@
     "username": "Gebruikersnaam",
     "password": "Wachtwoord",
     "incomplete": "IP of URL, gebruikersnaam en wachtwoord moeten ingevuld worden!",
-    "continue": "DOORGAAN"
+    "continue": "DOORGAAN",
+    "passwordHint": "Wordt één keer gebruikt en niet opgeslagen; daarna gebruikt de app een eigen SSH-sleutel.",
+    "key": "SSH-sleutel (optioneel)"
   },
   "repair": {
     "title": "Repareer Raspberry Pi",
@@ -16,5 +18,15 @@
   },
   "device": {
     "connectionError": "Verbindingsfout, opnieuw opstarten"
+  },
+  "errors": {
+    "connectionError": "Kan geen verbinding maken met de RPi.",
+    "authFailed": "Verkeerde gebruikersnaam of wachtwoord.",
+    "commandFailed": "De RPi kon dit niet uitvoeren.",
+    "invalidKey": "Ongeldige SSH-sleutel of wachtwoordzin.",
+    "hostKeyChanged": "Deze RPi heeft een nieuwe identiteit; kies Repareren als je hem opnieuw hebt geïnstalleerd of vervangen.",
+    "inUse": "Dit adres hoort bij een andere RPi in Homey.",
+    "repair": "Inloggen lukt niet; kies Repareren bij dit apparaat en log opnieuw in.",
+    "passwordStored": "De RPi accepteert geen SSH-sleutel, daarom wordt je wachtwoord in Homey opgeslagen."
   }
 }

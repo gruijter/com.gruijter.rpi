@@ -7,7 +7,9 @@
     "username": "Brugernavn",
     "password": "Adgangskode",
     "incomplete": "IP eller URL, brugernavn og adgangskode skal indtastes!",
-    "continue": "Fortsæt"
+    "continue": "Fortsæt",
+    "passwordHint": "Bruges én gang og gemmes ikke; derefter bruger appen sin egen SSH-nøgle.",
+    "key": "SSH-nøgle (valgfri)"
   },
   "repair": {
     "title": "Reparer Raspberry Pi",
@@ -16,5 +18,15 @@
   },
   "device": {
     "connectionError": "Forbindelsesfejl, genstarter nu"
+  },
+  "errors": {
+    "connectionError": "Kan ikke oprette forbindelse til RPi'en.",
+    "authFailed": "Forkert brugernavn eller adgangskode.",
+    "commandFailed": "RPi'en kunne ikke udføre dette.",
+    "invalidKey": "Ugyldig SSH-nøgle eller adgangssætning.",
+    "hostKeyChanged": "RPi'en har en ny identitet; vælg Reparer, hvis du har geninstalleret eller udskiftet den.",
+    "inUse": "Denne adresse tilhører en anden RPi i Homey.",
+    "repair": "Login mislykkedes; vælg Reparer for denne enhed, og log ind igen.",
+    "passwordStored": "RPi'en accepterer ikke en SSH-nøgle, så din adgangskode gemmes i Homey."
   }
 }

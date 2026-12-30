@@ -7,7 +7,9 @@
 		"username": "Nazwa użytkownika",
 		"password": "Hasło",
 		"incomplete": "IP lub adres URL, nazwa użytkownika i hasło muszą zostać wprowadzone!",
-		"continue": "KONTYNUUJ"
+		"continue": "KONTYNUUJ",
+		"passwordHint": "Używane raz i niezapisywane; potem aplikacja używa własnego klucza SSH.",
+		"key": "Klucz SSH (opcjonalnie)"
 	},
 	"repair": {
 		"title": "Napraw Raspberry Pi",
@@ -16,5 +18,15 @@
 	},
 	"device": {
 		"connectionError": "Błąd połączenia, ponowne uruchomienie"
+	},
+	"errors": {
+		"connectionError": "Nie można połączyć się z RPi.",
+		"authFailed": "Błędna nazwa użytkownika lub hasło.",
+		"commandFailed": "RPi nie mogło tego wykonać.",
+		"invalidKey": "Nieprawidłowy klucz SSH lub hasło klucza.",
+		"hostKeyChanged": "To RPi ma nową tożsamość; wybierz Napraw, jeśli je przeinstalowano lub wymieniono.",
+		"inUse": "Ten adres należy do innego RPi w Homey.",
+		"repair": "Nie można się zalogować; wybierz Napraw dla tego urządzenia i zaloguj się ponownie.",
+		"passwordStored": "RPi nie akceptuje klucza SSH, dlatego hasło jest zapisywane w Homey."
 	}
 }
