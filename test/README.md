@@ -8,4 +8,4 @@
 | `cases/device.test.js` | GPIO, user and container flows, network speeds, flow card listeners |
 | `cases/ssh.test.js` | Login, keys, pairing, repair, deleting, login and logout log, views and languages (local SSH server) |
 
-`lib/test.js` is a manual check against a real RPi.
+`manual.js` is a manual check against a real RPi.

@@ -21,7 +21,7 @@ along with com.gruijter.rpi. If not, see <http://www.gnu.org/licenses/>.
 
 'use strict';
 
-const RPI = require('./rpi_ssh');
+const RPI = require('../lib/rpi_ssh');
 
 const CONNECTION_SETTINGS = {
   host: '192.168.0.XX',
@@ -54,7 +54,7 @@ async function main() {
   console.log('Starting RPi SSH Library Test Suite...');
 
   if (CONNECTION_SETTINGS.host === '192.168.0.XX' || CONNECTION_SETTINGS.password === 'your_password') {
-    console.error('\nERROR: Please configure your connection settings in test.js before running.');
+    console.error('\nERROR: Please configure your connection settings in test/manual.js before running.');
     return;
   }
 
