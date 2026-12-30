@@ -11,7 +11,8 @@
     "no": "Omstart",
     "sv": "Starta om",
     "ru": "Перезагрузка",
-    "ko": "재부팅"
+    "ko": "재부팅",
+    "ar": "إعادة التشغيل"
   },
   "highlight": true,
   "args": [

@@ -11,7 +11,8 @@
     "no": "Stop container",
     "sv": "Stoppa behållare",
     "ru": "Остановить контейнер",
-    "ko": "컨테이너 중지"
+    "ko": "컨테이너 중지",
+    "ar": "إيقاف الحاوية"
   },
   "titleFormatted": {
     "en": "Stop container [[id]]",
@@ -25,7 +26,8 @@
     "no": "Stop container [[id]]",
     "sv": "Stoppa behållare [[id]]",
     "ru": "Остановить контейнер [[id]]",
-    "ko": "컨테이너 중지 [[id]]"
+    "ko": "컨테이너 중지 [[id]]",
+    "ar": "إيقاف الحاوية [[id]]"
   },
   "highlight": true,
   "args": [
@@ -48,7 +50,8 @@
         "sv": "ID",
         "pl": "ID",
         "ru": "ИД",
-        "ko": "아이디"
+        "ko": "아이디",
+        "ar": "ID"
       },
       "placeholder": {
         "en": "VPNserver",
@@ -61,7 +64,8 @@
         "sv": "VPNserver",
         "pl": "SerwerVPN",
         "ru": "VPN-сервер",
-        "ko": "VPN 서버"
+        "ko": "VPN 서버",
+        "ar": "VPNserver"
       }
     }
   ]

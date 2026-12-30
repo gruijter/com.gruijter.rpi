@@ -11,7 +11,8 @@
     "no": "Aktive prosesser endret",
     "sv": "Aktiva processer ändrade",
     "ru": "Активные процессы изменились",
-    "ko": "활성 프로세스 변경됨"
+    "ko": "활성 프로세스 변경됨",
+    "ar": "تغيّر عدد العمليات النشطة"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "Antall prosesser",
         "sv": "Antal processer",
         "ru": "Количество процессов",
-        "ko": "프로세스 수"
+        "ko": "프로세스 수",
+        "ar": "عدد العمليات"
       },
       "example": 3
     }

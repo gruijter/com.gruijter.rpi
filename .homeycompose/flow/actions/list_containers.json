@@ -11,7 +11,8 @@
     "no": "Liste containere (JSON)",
     "sv": "Lista containrar (JSON)",
     "ru": "Список контейнеров (JSON)",
-    "ko": "컨테이너 목록 (JSON)"
+    "ko": "컨테이너 목록 (JSON)",
+    "ar": "سرد الحاويات (JSON)"
   },
   "hint": {
     "en": "Get a list and status of all Docker containers in JSON format.",
@@ -25,7 +26,8 @@
     "no": "Få en liste og status for alle Docker-containere i JSON-format.",
     "sv": "Få en lista och status för alla Docker-containrar i JSON-format.",
     "ru": "Получите список и статус всех контейнеров Docker в формате JSON.",
-    "ko": "JSON 형식으로 모든 Docker 컨테이너의 목록과 상태를 가져옵니다."
+    "ko": "JSON 형식으로 모든 Docker 컨테이너의 목록과 상태를 가져옵니다.",
+    "ar": "احصل على قائمة بجميع حاويات Docker وحالتها بتنسيق JSON."
   },
   "highlight": true,
   "args": [
@@ -50,7 +52,8 @@
         "no": "Containere",
         "sv": "Containrar",
         "ru": "Контейнеры",
-        "ko": "컨테이너"
+        "ko": "컨테이너",
+        "ar": "الحاويات"
       },
       "type": "string",
       "example": "[{'CONTAINER ID':'b1a043344f3d','IMAGE':'VPNserver:latest','COMMAND':'/init','CREATED':'3 weeks ago','STATUS':'Up About an hour','PORTS':'0.0.0.0:1234->1234','NAMES':'VPNserver'}]"

@@ -11,7 +11,8 @@
     "no": "CPU-bruken (%) har endret seg",
     "sv": "CPU-användningen (%) har ändrats",
     "ru": "Использование ЦП (%) изменилось",
-    "ko": "CPU 사용량 (%)이 변경되었습니다"
+    "ko": "CPU 사용량 (%)이 변경되었습니다",
+    "ar": "تغيّر استخدام CPU ‏(%)"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "CPU brukt (%)",
         "sv": "CPU använd (%)",
         "ru": "Использование ЦП (%)",
-        "ko": "CPU 사용 (%)"
+        "ko": "CPU 사용 (%)",
+        "ar": "استخدام CPU ‏(%)"
       },
       "example": 50
     }

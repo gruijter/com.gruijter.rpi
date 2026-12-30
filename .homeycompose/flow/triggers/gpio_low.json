@@ -12,7 +12,8 @@
     "no": "GPIO ble lav",
     "sv": "GPIO blev lågt",
     "ru": "GPIO стал низким",
-    "ko": "GPIO가 낮아졌습니다"
+    "ko": "GPIO가 낮아졌습니다",
+    "ar": "أصبح GPIO منخفضًا"
   },
   "titleFormatted": {
     "en": "GPIO[[io]] turned low",
@@ -26,7 +27,8 @@
     "no": "GPIO[[io]] ble lav",
     "sv": "GPIO[[io]] blev lågt",
     "ru": "GPIO[[io]] стал низким",
-    "ko": "GPIO[[io]]가 낮아졌습니다"
+    "ko": "GPIO[[io]]가 낮아졌습니다",
+    "ar": "أصبح GPIO[[io]] منخفضًا"
   },
   "hint": {
     "en": "GPIO 0-53"
@@ -51,7 +53,8 @@
         "sv": "GPIO",
         "pl": "GPIO",
         "ru": "GPIO",
-        "ko": "GPIO"
+        "ko": "GPIO",
+        "ar": "GPIO"
       },
       "value": 0,
       "min": 0,

@@ -11,7 +11,8 @@
     "sv": "RPi",
     "pl": "RPi",
     "ru": "RPi",
-    "ko": "RPi"
+    "ko": "RPi",
+    "ar": "RPi"
   },
   "class": "other",
   "capabilities": [
@@ -78,7 +79,8 @@
         "sv": "GPU Temp",
         "pl": "Temperatura GPU",
         "ru": "Температура GPU",
-        "ko": "GPU 온도"
+        "ko": "GPU 온도",
+        "ar": "حرارة GPU"
       }
     },
     "measure_temperature.cpu": {
@@ -94,7 +96,8 @@
         "sv": "CPU Temp",
         "pl": "Temperatura CPU",
         "ru": "Температура CPU",
-        "ko": "CPU 온도"
+        "ko": "CPU 온도",
+        "ar": "حرارة CPU"
       }
     },
     "meter_processes.running": {
@@ -110,7 +113,8 @@
         "sv": "Aktiva processer",
         "pl": "Uruchomione procesy",
         "ru": "Запущенные процессы",
-        "ko": "실행 중인 프로세스"
+        "ko": "실행 중인 프로세스",
+        "ar": "العمليات قيد التشغيل"
       }
     },
     "meter_download_speed.eth0": {
@@ -126,7 +130,8 @@
         "sv": "ETH nedladdningshastighet",
         "pl": "Prędkość pobierania ETH",
         "ru": "Скорость загрузки ETH",
-        "ko": "ETH 다운로드 속도"
+        "ko": "ETH 다운로드 속도",
+        "ar": "سرعة تنزيل ETH"
       }
     },
     "meter_upload_speed.eth0": {
@@ -142,7 +147,8 @@
         "sv": "ETH uppladdningshastighet",
         "pl": "Prędkość wysyłania ETH",
         "ru": "Скорость загрузки ETH",
-        "ko": "ETH 업로드 속도"
+        "ko": "ETH 업로드 속도",
+        "ar": "سرعة رفع ETH"
       }
     },
     "meter_download_speed.wlan0": {
@@ -158,7 +164,8 @@
         "sv": "WLAN nedladdningshastighet",
         "pl": "Prędkość pobierania WLAN",
         "ru": "Скорость загрузки WLAN",
-        "ko": "WLAN 다운로드 속도"
+        "ko": "WLAN 다운로드 속도",
+        "ar": "سرعة تنزيل WLAN"
       }
     },
     "meter_upload_speed.wlan0": {
@@ -174,7 +181,8 @@
         "sv": "WLAN uppladdningshastighet",
         "pl": "Prędkość wysyłania WLAN",
         "ru": "Скорость загрузки WLAN",
-        "ko": "WLAN 업로드 속도"
+        "ko": "WLAN 업로드 속도",
+        "ar": "سرعة رفع WLAN"
       }
     },
     "onoff.gpio0": {
@@ -189,7 +197,8 @@
         "sv": "GPIO 00",
         "pl": "GPIO 00",
         "ru": "GPIO 00",
-        "ko": "GPIO 00"
+        "ko": "GPIO 00",
+        "ar": "GPIO 00"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -206,7 +215,8 @@
         "sv": "GPIO 01",
         "pl": "GPIO 01",
         "ru": "GPIO 01",
-        "ko": "GPIO 01"
+        "ko": "GPIO 01",
+        "ar": "GPIO 01"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -223,7 +233,8 @@
         "sv": "GPIO 02",
         "pl": "GPIO 02",
         "ru": "GPIO 02",
-        "ko": "GPIO 02"
+        "ko": "GPIO 02",
+        "ar": "GPIO 02"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -240,7 +251,8 @@
         "sv": "GPIO 03",
         "pl": "GPIO 03",
         "ru": "GPIO 03",
-        "ko": "GPIO 03"
+        "ko": "GPIO 03",
+        "ar": "GPIO 03"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -257,7 +269,8 @@
         "sv": "GPIO 04",
         "pl": "GPIO 04",
         "ru": "GPIO 04",
-        "ko": "GPIO 04"
+        "ko": "GPIO 04",
+        "ar": "GPIO 04"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -274,7 +287,8 @@
         "sv": "GPIO 05",
         "pl": "GPIO 05",
         "ru": "GPIO 05",
-        "ko": "GPIO 05"
+        "ko": "GPIO 05",
+        "ar": "GPIO 05"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -291,7 +305,8 @@
         "sv": "GPIO 06",
         "pl": "GPIO 06",
         "ru": "GPIO 06",
-        "ko": "GPIO 06"
+        "ko": "GPIO 06",
+        "ar": "GPIO 06"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -308,7 +323,8 @@
         "sv": "GPIO 07",
         "pl": "GPIO 07",
         "ru": "GPIO 07",
-        "ko": "GPIO 07"
+        "ko": "GPIO 07",
+        "ar": "GPIO 07"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -325,7 +341,8 @@
         "sv": "GPIO 08",
         "pl": "GPIO 08",
         "ru": "GPIO 08",
-        "ko": "GPIO 08"
+        "ko": "GPIO 08",
+        "ar": "GPIO 08"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -342,7 +359,8 @@
         "sv": "GPIO 09",
         "pl": "GPIO 09",
         "ru": "GPIO 09",
-        "ko": "GPIO 09"
+        "ko": "GPIO 09",
+        "ar": "GPIO 09"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -359,7 +377,8 @@
         "sv": "GPIO 10",
         "pl": "GPIO 10",
         "ru": "GPIO 10",
-        "ko": "GPIO 10"
+        "ko": "GPIO 10",
+        "ar": "GPIO 10"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -376,7 +395,8 @@
         "sv": "GPIO 11",
         "pl": "GPIO 11",
         "ru": "GPIO 11",
-        "ko": "GPIO 11"
+        "ko": "GPIO 11",
+        "ar": "GPIO 11"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -393,7 +413,8 @@
         "sv": "GPIO 12",
         "pl": "GPIO 12",
         "ru": "GPIO 12",
-        "ko": "GPIO 12"
+        "ko": "GPIO 12",
+        "ar": "GPIO 12"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -410,7 +431,8 @@
         "sv": "GPIO 13",
         "pl": "GPIO 13",
         "ru": "GPIO 13",
-        "ko": "GPIO 13"
+        "ko": "GPIO 13",
+        "ar": "GPIO 13"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -427,7 +449,8 @@
         "sv": "GPIO 14",
         "pl": "GPIO 14",
         "ru": "GPIO 14",
-        "ko": "GPIO 14"
+        "ko": "GPIO 14",
+        "ar": "GPIO 14"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -444,7 +467,8 @@
         "sv": "GPIO 15",
         "pl": "GPIO 15",
         "ru": "GPIO 15",
-        "ko": "GPIO 15"
+        "ko": "GPIO 15",
+        "ar": "GPIO 15"
       },
       "uiComponent": "button",
       "uiQuickAction": false
@@ -461,7 +485,8 @@
         "sv": "GPIO 00 är UTTAG",
         "pl": "GPIO 00 to WYJŚCIE",
         "ru": "GPIO 00 является ВЫХОДОМ",
-        "ko": "GPIO 00은 출력입니다"
+        "ko": "GPIO 00은 출력입니다",
+        "ar": "GPIO 00 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -480,7 +505,8 @@
         "sv": "GPIO 01 är UTTAG",
         "pl": "GPIO 01 to WYJŚCIE",
         "ru": "GPIO 01 является ВЫХОДОМ",
-        "ko": "GPIO 01은 출력입니다"
+        "ko": "GPIO 01은 출력입니다",
+        "ar": "GPIO 01 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -499,7 +525,8 @@
         "sv": "GPIO 02 är UTTAG",
         "pl": "GPIO 02 to WYJŚCIE",
         "ru": "GPIO 02 является ВЫХОДОМ",
-        "ko": "GPIO 02은 출력입니다"
+        "ko": "GPIO 02은 출력입니다",
+        "ar": "GPIO 02 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -518,7 +545,8 @@
         "sv": "GPIO 03 är UTTAG",
         "pl": "GPIO 03 to WYJŚCIE",
         "ru": "GPIO 03 является ВЫХОДОМ",
-        "ko": "GPIO 03은 출력입니다"
+        "ko": "GPIO 03은 출력입니다",
+        "ar": "GPIO 03 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -537,7 +565,8 @@
         "sv": "GPIO 04 är UTTAG",
         "pl": "GPIO 04 to WYJŚCIE",
         "ru": "GPIO 04 является ВЫХОДОМ",
-        "ko": "GPIO 04은 출력입니다"
+        "ko": "GPIO 04은 출력입니다",
+        "ar": "GPIO 04 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -556,7 +585,8 @@
         "sv": "GPIO 05 är UTTAG",
         "pl": "GPIO 05 to WYJŚCIE",
         "ru": "GPIO 05 является ВЫХОДОМ",
-        "ko": "GPIO 05은 출력입니다"
+        "ko": "GPIO 05은 출력입니다",
+        "ar": "GPIO 05 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -575,7 +605,8 @@
         "sv": "GPIO 06 är UTTAG",
         "pl": "GPIO 06 to WYJŚCIE",
         "ru": "GPIO 06 является ВЫХОДОМ",
-        "ko": "GPIO 06은 출력입니다"
+        "ko": "GPIO 06은 출력입니다",
+        "ar": "GPIO 06 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -594,7 +625,8 @@
         "sv": "GPIO 07 är UTTAG",
         "pl": "GPIO 07 to WYJŚCIE",
         "ru": "GPIO 07 является ВЫХОДОМ",
-        "ko": "GPIO 07은 출력입니다"
+        "ko": "GPIO 07은 출력입니다",
+        "ar": "GPIO 07 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -613,7 +645,8 @@
         "sv": "GPIO 08 är UTTAG",
         "pl": "GPIO 08 to WYJŚCIE",
         "ru": "GPIO 08 является ВЫХОДОМ",
-        "ko": "GPIO 08은 출력입니다"
+        "ko": "GPIO 08은 출력입니다",
+        "ar": "GPIO 08 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -632,7 +665,8 @@
         "sv": "GPIO 09 är UTTAG",
         "pl": "GPIO 09 to WYJŚCIE",
         "ru": "GPIO 09 является ВЫХОДОМ",
-        "ko": "GPIO 09은 출력입니다"
+        "ko": "GPIO 09은 출력입니다",
+        "ar": "GPIO 09 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -651,7 +685,8 @@
         "sv": "GPIO 10 är UTTAG",
         "pl": "GPIO 10 to WYJŚCIE",
         "ru": "GPIO 10 является ВЫХОДОМ",
-        "ko": "GPIO 10은 출력입니다"
+        "ko": "GPIO 10은 출력입니다",
+        "ar": "GPIO 10 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -670,7 +705,8 @@
         "sv": "GPIO 11 är UTTAG",
         "pl": "GPIO 11 to WYJŚCIE",
         "ru": "GPIO 11 является ВЫХОДОМ",
-        "ko": "GPIO 11은 출력입니다"
+        "ko": "GPIO 11은 출력입니다",
+        "ar": "GPIO 11 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -689,7 +725,8 @@
         "sv": "GPIO 12 är UTTAG",
         "pl": "GPIO 12 to WYJŚCIE",
         "ru": "GPIO 12 является ВЫХОДОМ",
-        "ko": "GPIO 12은 출력입니다"
+        "ko": "GPIO 12은 출력입니다",
+        "ar": "GPIO 12 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -708,7 +745,8 @@
         "sv": "GPIO 13 är UTTAG",
         "pl": "GPIO 13 to WYJŚCIE",
         "ru": "GPIO 13 является ВЫХОДОМ",
-        "ko": "GPIO 13은 출력입니다"
+        "ko": "GPIO 13은 출력입니다",
+        "ar": "GPIO 13 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -727,7 +765,8 @@
         "sv": "GPIO 14 är UTTAG",
         "pl": "GPIO 14 to WYJŚCIE",
         "ru": "GPIO 14 является ВЫХОДОМ",
-        "ko": "GPIO 14은 출력입니다"
+        "ko": "GPIO 14은 출력입니다",
+        "ar": "GPIO 14 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,
@@ -746,7 +785,8 @@
         "sv": "GPIO 15 är UTTAG",
         "pl": "GPIO 15 to WYJŚCIE",
         "ru": "GPIO 15 является ВЫХОДОМ",
-        "ko": "GPIO 15은 출력입니다"
+        "ko": "GPIO 15은 출력입니다",
+        "ar": "GPIO 15 كخرج"
       },
       "uiComponent": "button",
       "uiQuickAction": false,

@@ -11,7 +11,8 @@
     "no": "Oppdater OS (!)",
     "sv": "Uppdatera OS (!)",
     "ru": "Обновить ОС (!)",
-    "ko": "OS 업데이트 (!)"
+    "ko": "OS 업데이트 (!)",
+    "ar": "تحديث نظام التشغيل (!)"
   },
   "hint": {
     "en": "ATTENTION! This will automatically update the OS without feedback.",
@@ -25,7 +26,8 @@
     "no": "OPPMERKSOMHET! Dette vil automatisk oppdatere OS uten tilbakemelding.",
     "sv": "UPPMÄRKSAMHET! Detta kommer att automatiskt uppdatera OS utan feedback.",
     "ru": "ВНИМАНИЕ! Это автоматически обновит ОС без обратной связи.",
-    "ko": "주의! 이는 피드백 없이 OS를 자동으로 업데이트합니다."
+    "ko": "주의! 이는 피드백 없이 OS를 자동으로 업데이트합니다.",
+    "ar": "تنبيه! سيُحدَّث نظام التشغيل تلقائيًا دون أي إشعار."
   },
   "highlight": true,
   "args": [

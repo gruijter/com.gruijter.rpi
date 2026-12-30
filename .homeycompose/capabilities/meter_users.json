@@ -12,7 +12,8 @@
     "no": "Brukere",
     "sv": "Användare",
     "ru": "Пользователи",
-    "ko": "사용자"
+    "ko": "사용자",
+    "ar": "المستخدمون"
   },
   "getable": true,
   "setable": false,

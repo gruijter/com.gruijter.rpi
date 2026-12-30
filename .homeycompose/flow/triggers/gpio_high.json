@@ -12,7 +12,8 @@
     "no": "GPIO ble høy",
     "sv": "GPIO blev hög",
     "ru": "GPIO включен",
-    "ko": "GPIO가 높게 설정됨"
+    "ko": "GPIO가 높게 설정됨",
+    "ar": "أصبح GPIO مرتفعًا"
   },
   "titleFormatted": {
     "en": "GPIO[[io]] turned high",
@@ -26,7 +27,8 @@
     "no": "GPIO[[io]] ble høy",
     "sv": "GPIO[[io]] blev hög",
     "ru": "GPIO[[io]] включен",
-    "ko": "GPIO[[io]]가 높게 설정됨"
+    "ko": "GPIO[[io]]가 높게 설정됨",
+    "ar": "أصبح GPIO[[io]] مرتفعًا"
   },
   "hint": {
     "en": "GPIO 0-53"
@@ -51,7 +53,8 @@
         "sv": "GPIO",
         "pl": "GPIO",
         "ru": "GPIO",
-        "ko": "GPIO"
+        "ko": "GPIO",
+        "ar": "GPIO"
       },
       "value": 0,
       "min": 0,

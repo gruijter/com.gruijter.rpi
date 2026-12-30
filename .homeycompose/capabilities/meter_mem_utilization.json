@@ -12,7 +12,8 @@
     "no": "Brukt minne",
     "sv": "Använt minne",
     "ru": "Используемая память",
-    "ko": "사용된 메모리"
+    "ko": "사용된 메모리",
+    "ar": "استخدام الذاكرة"
   },
   "getable": true,
   "setable": false,
@@ -27,7 +28,8 @@
     "sv": "%",
     "pl": "%",
     "ru": "%",
-    "ko": "%"
+    "ko": "%",
+    "ar": "%"
   },
   "decimals": 0,
   "insights": true,

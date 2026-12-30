@@ -11,7 +11,8 @@
     "no": "CPU-skaleringen (%) har endret seg",
     "sv": "CPU-skalan (%) har ändrats",
     "ru": "Масштабирование процессора (%) изменилось",
-    "ko": "CPU 스케일링 (%)이 변경되었습니다"
+    "ko": "CPU 스케일링 (%)이 변경되었습니다",
+    "ar": "تغيّر تدرّج تردد CPU ‏(%)"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "CPU-skala (%)",
         "sv": "CPU-skala (%)",
         "ru": "Масштабирование CPU (%)",
-        "ko": "CPU 스케일링 (%)"
+        "ko": "CPU 스케일링 (%)",
+        "ar": "تدرّج تردد CPU ‏(%)"
       },
       "example": 60
     }

@@ -11,7 +11,8 @@
     "no": "Viftehastigheten (%) har endret seg",
     "sv": "Fläkthastigheten (%) har ändrats",
     "ru": "Скорость вентилятора (%) изменилась",
-    "ko": "팬 속도 (%)가 변경되었습니다"
+    "ko": "팬 속도 (%)가 변경되었습니다",
+    "ar": "تغيّرت سرعة المروحة (%)"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "Viftehastighet (%)",
         "sv": "Fläkthastighet (%)",
         "ru": "Скорость вентилятора (%)",
-        "ko": "팬 속도 (%)"
+        "ko": "팬 속도 (%)",
+        "ar": "سرعة المروحة (%)"
       },
       "example": 50
     }

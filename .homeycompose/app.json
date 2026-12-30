@@ -22,7 +22,8 @@
     "no": "Overvåk og kontroller RPi-en din",
     "sv": "Övervaka och kontrollera din RPi",
     "ru": "Мониторинг и управление вашим RPi",
-    "ko": "RPi를 모니터링하고 제어하세요"
+    "ko": "RPi를 모니터링하고 제어하세요",
+    "ar": "راقب جهاز RPi وتحكم فيه"
   },
   "tags": {
     "en": [

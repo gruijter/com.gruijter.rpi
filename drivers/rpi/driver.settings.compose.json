@@ -13,7 +13,8 @@
       "no": "RPi informasjon",
       "sv": "RPi-information",
       "ru": "Информация о RPi",
-      "ko": "RPi 정보"
+      "ko": "RPi 정보",
+      "ar": "معلومات RPi"
     },
     "children": [
       {
@@ -31,7 +32,8 @@
           "no": "Navn på nettverket",
           "sv": "Namn på nätverket",
           "ru": "Имя в сети",
-          "ko": "네트워크의 이름"
+          "ko": "네트워크의 이름",
+          "ar": "الاسم على الشبكة"
         },
         "value": ""
       },
@@ -50,7 +52,8 @@
           "no": "Modell",
           "sv": "Modell",
           "ru": "Модель",
-          "ko": "모델"
+          "ko": "모델",
+          "ar": "الطراز"
         },
         "value": ""
       },
@@ -69,7 +72,8 @@
           "no": "Revisjon",
           "sv": "Revision",
           "ru": "Ревизия",
-          "ko": "수정"
+          "ko": "수정",
+          "ar": "المراجعة"
         },
         "value": ""
       },
@@ -88,7 +92,8 @@
           "no": "S/N",
           "sv": "S/N",
           "ru": "С/Н",
-          "ko": "일련 번호"
+          "ko": "일련 번호",
+          "ar": "الرقم التسلسلي"
         },
         "value": ""
       },
@@ -107,7 +112,8 @@
           "no": "Prosessorer",
           "sv": "Processorer",
           "ru": "Процессоры",
-          "ko": "프로세서"
+          "ko": "프로세서",
+          "ar": "المعالجات"
         },
         "value": ""
       },
@@ -126,7 +132,8 @@
           "no": "OS-arkitektur",
           "sv": "OS-arkitektur",
           "ru": "Архитектура ОС",
-          "ko": "운영 체제 아키텍처"
+          "ko": "운영 체제 아키텍처",
+          "ar": "بنية نظام التشغيل"
         },
         "value": ""
       },
@@ -145,7 +152,8 @@
           "no": "OS-navn",
           "sv": "OS-namn",
           "ru": "Имя ОС",
-          "ko": "운영 체제 이름"
+          "ko": "운영 체제 이름",
+          "ar": "اسم نظام التشغيل"
         },
         "value": ""
       },
@@ -164,7 +172,8 @@
           "no": "OS-versjon",
           "sv": "OS-version",
           "ru": "Версия ОС",
-          "ko": "운영 체제 버전"
+          "ko": "운영 체제 버전",
+          "ar": "إصدار نظام التشغيل"
         },
         "value": ""
       }
@@ -184,7 +193,8 @@
       "no": "Tilkoblingsinnstillinger",
       "sv": "Anslutningsinställningar",
       "ru": "Настройки подключения",
-      "ko": "연결 설정"
+      "ko": "연결 설정",
+      "ar": "إعدادات الاتصال"
     },
     "children": [
       {
@@ -202,7 +212,8 @@
           "no": "URL eller IP-adresse",
           "sv": "URL eller IP-adress",
           "ru": "URL или IP-адрес",
-          "ko": "URL 또는 IP 주소"
+          "ko": "URL 또는 IP 주소",
+          "ar": "عنوان URL أو IP"
         },
         "value": ""
       },
@@ -221,7 +232,8 @@
           "no": "Port",
           "sv": "Port",
           "ru": "Порт",
-          "ko": "포트"
+          "ko": "포트",
+          "ar": "المنفذ"
         },
         "hint": {
           "en": "Default is 22.",
@@ -235,7 +247,8 @@
           "no": "Standard er 22.",
           "sv": "Standard är 22.",
           "ru": "По умолчанию 22.",
-          "ko": "기본값은 22입니다."
+          "ko": "기본값은 22입니다.",
+          "ar": "الافتراضي هو 22."
         },
         "value": 22
       },
@@ -254,7 +267,8 @@
           "no": "Brukernavn",
           "sv": "Användarnamn",
           "ru": "Имя пользователя",
-          "ko": "사용자 이름"
+          "ko": "사용자 이름",
+          "ar": "اسم المستخدم"
         },
         "hint": {
           "en": "Default is pi.",
@@ -268,7 +282,8 @@
           "no": "Standard er pi.",
           "sv": "Standard är pi.",
           "ru": "По умолчанию pi.",
-          "ko": "기본값은 pi입니다."
+          "ko": "기본값은 pi입니다.",
+          "ar": "الافتراضي هو pi."
         },
         "value": ""
       },
@@ -287,21 +302,23 @@
           "no": "Passord",
           "sv": "Lösenord",
           "ru": "Пароль",
-          "ko": "비밀번호"
+          "ko": "비밀번호",
+          "ar": "كلمة المرور"
         },
         "hint": {
           "en": "If provided, this password will be used instead of the SSH key. Enter your password if key-based authentication fails. Default is raspberry.",
           "nl": "Als dit is ingevuld, wordt dit wachtwoord gebruikt in plaats van de SSH-sleutel. Vul je wachtwoord in als sleutel-gebaseerde authenticatie mislukt. Standaard is raspberry.",
           "pl": "Jeśli podano, to hasło zostanie użyte zamiast klucza SSH. Wpisz hasło, jeśli uwierzytelnianie oparte na kluczach nie powiedzie się. Domyślne to raspberry.",
-        "da": "Hvis det er angivet, vil denne adgangskode blive brugt i stedet for SSH-nøglen. Indtast din adgangskode, hvis nøglebaseret godkendelse mislykkes. Standard er raspberry.",
-        "de": "Falls angegeben, wird dieses Passwort anstelle des SSH-Schlüssels verwendet. Geben Sie Ihr Passwort ein, wenn die schlüsselbasierte Authentifizierung fehlschlägt. Standard ist raspberry.",
+          "da": "Hvis det er angivet, vil denne adgangskode blive brugt i stedet for SSH-nøglen. Indtast din adgangskode, hvis nøglebaseret godkendelse mislykkes. Standard er raspberry.",
+          "de": "Falls angegeben, wird dieses Passwort anstelle des SSH-Schlüssels verwendet. Geben Sie Ihr Passwort ein, wenn die schlüsselbasierte Authentifizierung fehlschlägt. Standard ist raspberry.",
           "es": "Si se proporciona, esta contraseña se utilizará en lugar de la clave SSH. Ingrese su contraseña si falla la autenticación basada en claves. El valor predeterminado es raspberry.",
           "fr": "S'il est fourni, ce mot de passe sera utilisé à la place de la clé SSH. Saisissez votre mot de passe si l'authentification par clé échoue. La valeur par défaut est raspberry.",
           "it": "Se fornita, questa password verrà utilizzata al posto della chiave SSH. Inserisci la tua password se l'autenticazione basata su chiavi non riesce. Il valore predefinito è raspberry.",
-        "no": "Hvis oppgitt, vil dette passordet bli brukt i stedet for SSH-nøkkelen. Skriv inn passordet ditt hvis nøkkelbasert autentisering mislykkes. Standard er raspberry.",
-        "sv": "Om det anges används detta lösenord istället för SSH-nyckeln. Ange ditt lösenord om den nyckelbaserade autentiseringen misslyckas. Standard är raspberry.",
-        "ru": "Если указан, этот пароль будет использоваться вместо SSH-ключа. Введите пароль, если аутентификация по ключу не удалась. По умолчанию raspberry.",
-        "ko": "제공된 경우 이 암호가 SSH 키 대신 사용됩니다. 키 기반 인증이 실패하면 암호를 입력하십시오. 기본값은 raspberry입니다."
+          "no": "Hvis oppgitt, vil dette passordet bli brukt i stedet for SSH-nøkkelen. Skriv inn passordet ditt hvis nøkkelbasert autentisering mislykkes. Standard er raspberry.",
+          "sv": "Om det anges används detta lösenord istället för SSH-nyckeln. Ange ditt lösenord om den nyckelbaserade autentiseringen misslyckas. Standard är raspberry.",
+          "ru": "Если указан, этот пароль будет использоваться вместо SSH-ключа. Введите пароль, если аутентификация по ключу не удалась. По умолчанию raspberry.",
+          "ko": "제공된 경우 이 암호가 SSH 키 대신 사용됩니다. 키 기반 인증이 실패하면 암호를 입력하십시오. 기본값은 raspberry입니다.",
+          "ar": "إذا أُدخلت كلمة المرور هذه، فستُستخدم بدلًا من مفتاح SSH. أدخلها إذا فشل تسجيل الدخول بالمفتاح. الافتراضي هو raspberry."
         },
         "value": ""
       }
@@ -321,7 +338,8 @@
       "no": "Overvåkingsinnstillinger",
       "sv": "Övervakningsinställningar",
       "ru": "Настройки мониторинга",
-      "ko": "모니터링 설정"
+      "ko": "모니터링 설정",
+      "ar": "إعدادات المراقبة"
     },
     "children": [
       {
@@ -339,7 +357,8 @@
           "no": "Statusoppdateringsintervall (s)",
           "sv": "Statusuppdateringsintervall (s)",
           "ru": "Интервал обновления статуса (с)",
-          "ko": "상태 업데이트 간격 (초)"
+          "ko": "상태 업데이트 간격 (초)",
+          "ar": "الفاصل الزمني لتحديث الحالة (ث)"
         },
         "hint": {
           "en": "A lower value provides faster updates in Homey.",
@@ -353,7 +372,8 @@
           "no": "En lavere verdi gir raskere oppdateringer i Homey.",
           "sv": "Ett lägre värde ger snabbare uppdateringar i Homey.",
           "ru": "Нижнее значение обеспечивает более быстрые обновления в Homey.",
-          "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다."
+          "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다.",
+          "ar": "القيمة الأقل توفر تحديثات أسرع في Homey."
         },
         "min": 5,
         "max": 60,
@@ -375,7 +395,8 @@
           "no": "GPIO-statusoppdateringsintervall (s)",
           "sv": "GPIO-statusuppdateringsintervall (s)",
           "ru": "Интервал обновления статуса GPIO (с)",
-          "ko": "GPIO 상태 업데이트 간격 (초)"
+          "ko": "GPIO 상태 업데이트 간격 (초)",
+          "ar": "الفاصل الزمني لتحديث حالة GPIO ‏(ث)"
         },
         "hint": {
           "en": "A lower value provides faster updates in Homey. Set to 0 to disable GPIO status polling.",
@@ -389,7 +410,8 @@
           "no": "En lavere verdi gir raskere oppdateringer i Homey. Sett til 0 for å deaktivere GPIO-statuspolling.",
           "sv": "Ett lägre värde ger snabbare uppdateringar i Homey. Ställ in på 0 för att inaktivera GPIO-statuspolling.",
           "ru": "Нижнее значение обеспечивает более быстрые обновления в Homey. Установите значение 0, чтобы отключить опрос состояния GPIO.",
-          "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다. GPIO 상태 폴링을 비활성화하려면 0으로 설정하십시오."
+          "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다. GPIO 상태 폴링을 비활성화하려면 0으로 설정하십시오.",
+          "ar": "القيمة الأقل توفر تحديثات أسرع في Homey. اضبطها على 0 لتعطيل متابعة حالة GPIO."
         },
         "min": 0,
         "max": 5,

@@ -12,7 +12,8 @@
     "no": "CPU skalering",
     "sv": "CPU skalning",
     "ru": "Масштабирование ЦП",
-    "ko": "CPU 스케일링"
+    "ko": "CPU 스케일링",
+    "ar": "تدرّج تردد CPU"
   },
   "getable": true,
   "setable": false,
@@ -27,7 +28,8 @@
     "sv": "%",
     "pl": "%",
     "ru": "%",
-    "ko": "%"
+    "ko": "%",
+    "ar": "%"
   },
   "decimals": 0,
   "insights": true,

@@ -11,7 +11,8 @@
     "no": "Slå av (!)",
     "sv": "Stäng av (!)",
     "ru": "Выключить (!)",
-    "ko": "전원 끄기 (!)"
+    "ko": "전원 끄기 (!)",
+    "ar": "إيقاف التشغيل (!)"
   },
   "hint": {
     "en": "ATTENTION! There is no command to power on the RPi.",
@@ -25,7 +26,8 @@
     "no": "VIKTIG! Det finnes ingen kommando for å starte RPi.",
     "sv": "UPPMÄRKSAMHET! Det finns inget kommando för att slå på RPi.",
     "ru": "ВНИМАНИЕ! Нет команды для включения RPi.",
-    "ko": "주의! RPi를 켜는 명령이 없습니다."
+    "ko": "주의! RPi를 켜는 명령이 없습니다.",
+    "ar": "تنبيه! لا يوجد أمر لتشغيل RPi من جديد."
   },
   "highlight": true,
   "args": [

@@ -12,7 +12,8 @@
     "no": "CPU brukt",
     "sv": "CPU-användning",
     "ru": "Использование ЦП",
-    "ko": "사용된 CPU"
+    "ko": "사용된 CPU",
+    "ar": "استخدام CPU"
   },
   "getable": true,
   "setable": false,
@@ -27,7 +28,8 @@
     "sv": "%",
     "pl": "%",
     "ru": "%",
-    "ko": "%"
+    "ko": "%",
+    "ar": "%"
   },
   "decimals": 0,
   "insights": true,

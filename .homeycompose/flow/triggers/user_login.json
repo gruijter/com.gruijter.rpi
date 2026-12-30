@@ -11,7 +11,8 @@
     "no": "En bruker har logget inn",
     "sv": "En användare har loggat in",
     "ru": "Пользователь вошёл в систему",
-    "ko": "사용자가 로그인했습니다"
+    "ko": "사용자가 로그인했습니다",
+    "ar": "سجّل مستخدم الدخول"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "Brukernavn",
         "sv": "Användarnamn",
         "ru": "Имя пользователя",
-        "ko": "사용자 이름"
+        "ko": "사용자 이름",
+        "ar": "اسم المستخدم"
       },
       "example": "pi"
     },
@@ -56,7 +58,8 @@
         "no": "TTY",
         "sv": "TTY",
         "ru": "TTY",
-        "ko": "TTY"
+        "ko": "TTY",
+        "ar": "TTY"
       },
       "example": "pts/0"
     },
@@ -75,7 +78,8 @@
         "no": "Vert",
         "sv": "Värd",
         "ru": "Хост",
-        "ko": "호스트"
+        "ko": "호스트",
+        "ar": "المضيف"
       },
       "example": "192.168.1.46"
     },
@@ -94,7 +98,8 @@
         "no": "Innloggingstid",
         "sv": "Inloggningstid",
         "ru": "Время входа",
-        "ko": "로그인 시간"
+        "ko": "로그인 시간",
+        "ar": "وقت تسجيل الدخول"
       },
       "example": "2024-08-06T10:52:20+02:00"
     },
@@ -113,7 +118,8 @@
         "no": "Utloggingstid",
         "sv": "Utloggningstid",
         "ru": "Время выхода",
-        "ko": "로그아웃 시간"
+        "ko": "로그아웃 시간",
+        "ar": "وقت تسجيل الخروج"
       },
       "example": " "
     },
@@ -132,7 +138,8 @@
         "no": "Varighet",
         "sv": "Varaktighet",
         "ru": "Длительность",
-        "ko": "지속 시간"
+        "ko": "지속 시간",
+        "ar": "المدة"
       },
       "example": " "
     },
@@ -151,7 +158,8 @@
         "no": "Info",
         "sv": "Information",
         "ru": "Информация",
-        "ko": "정보"
+        "ko": "정보",
+        "ar": "معلومات"
       },
       "example": "still logged in"
     }

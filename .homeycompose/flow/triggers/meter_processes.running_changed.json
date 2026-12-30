@@ -11,7 +11,8 @@
     "no": "Kjørende prosesser endret",
     "sv": "Körande processer ändrade",
     "ru": "Измененные запущенные процессы",
-    "ko": "실행 중인 프로세스가 변경됨"
+    "ko": "실행 중인 프로세스가 변경됨",
+    "ar": "تغيّر عدد العمليات قيد التشغيل"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "Antall prosesser",
         "sv": "Antal processer",
         "ru": "Количество процессов",
-        "ko": "프로세스 수"
+        "ko": "프로세스 수",
+        "ar": "عدد العمليات"
       },
       "example": 3
     }

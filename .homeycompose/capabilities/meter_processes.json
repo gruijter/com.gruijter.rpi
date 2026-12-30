@@ -12,7 +12,8 @@
     "no": "Aktive prosesser",
     "sv": "Aktiva processer",
     "ru": "Активные процессы",
-    "ko": "활성 프로세스"
+    "ko": "활성 프로세스",
+    "ar": "العمليات النشطة"
   },
   "getable": true,
   "setable": false,

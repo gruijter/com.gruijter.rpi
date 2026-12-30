@@ -12,7 +12,8 @@
     "no": "Driftstid",
     "sv": "Driftstid",
     "ru": "Время работы",
-    "ko": "가동 시간"
+    "ko": "가동 시간",
+    "ar": "مدة التشغيل"
   },
   "getable": true,
   "setable": false,

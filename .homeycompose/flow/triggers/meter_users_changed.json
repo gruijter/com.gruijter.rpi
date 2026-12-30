@@ -11,7 +11,8 @@
     "no": "Antallet av brukere endret seg",
     "sv": "Antalet användare ändrades",
     "ru": "Количество пользователей изменилось",
-    "ko": "사용자 수가 변경되었습니다"
+    "ko": "사용자 수가 변경되었습니다",
+    "ar": "تغيّر عدد المستخدمين"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "Antall brukere",
         "sv": "Antal användare",
         "ru": "Количество пользователей",
-        "ko": "사용자 수"
+        "ko": "사용자 수",
+        "ar": "عدد المستخدمين"
       },
       "example": 3
     }

@@ -12,7 +12,8 @@
     "no": "Viftehastighet",
     "sv": "Fläkthastighet",
     "ru": "Скорость ventilatora",
-    "ko": "팬 속도"
+    "ko": "팬 속도",
+    "ar": "سرعة المروحة"
   },
   "getable": true,
   "setable": false,
@@ -28,7 +29,8 @@
     "no": "RPM",
     "sv": "RPM",
     "ru": "об/мин",
-    "ko": "RPM"
+    "ko": "RPM",
+    "ar": "RPM"
   },
   "decimals": 0,
   "insights": true,

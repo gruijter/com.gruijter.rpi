@@ -11,7 +11,8 @@
     "no": "Utfør en kommando",
     "sv": "Kör ett kommando",
     "ru": "Выполнить команду",
-    "ko": "명령 실행"
+    "ko": "명령 실행",
+    "ar": "تنفيذ أمر"
   },
   "titleFormatted": {
     "en": "Execute [[command]]",
@@ -25,7 +26,8 @@
     "no": "Utfør [[command]]",
     "sv": "Kör [[command]]",
     "ru": "Выполнить [[command]]",
-    "ko": "[[command]] 실행"
+    "ko": "[[command]] 실행",
+    "ar": "تنفيذ [[command]]"
   },
   "hint": {
     "en": "Execute a CLI command.",
@@ -39,7 +41,8 @@
     "no": "Utfør en CLI-kommando.",
     "sv": "Kör ett CLI-kommando.",
     "ru": "Выполните команду CLI.",
-    "ko": "CLI 명령을 실행합니다."
+    "ko": "CLI 명령을 실행합니다.",
+    "ar": "تنفيذ أمر CLI."
   },
   "highlight": true,
   "args": [
@@ -63,7 +66,8 @@
         "no": "Kommando",
         "sv": "Kommando",
         "ru": "Команда",
-        "ko": "명령어"
+        "ko": "명령어",
+        "ar": "الأمر"
       },
       "placeholder": {
         "en": "sudo who -u"
@@ -85,7 +89,8 @@
         "no": "Respons",
         "sv": "Svar",
         "ru": "Ответ",
-        "ko": "응답"
+        "ko": "응답",
+        "ar": "الاستجابة"
       },
       "type": "string",
       "example": "pi pts/1 2024-08-19 11:09 . 76414 (192.168.0.18)"

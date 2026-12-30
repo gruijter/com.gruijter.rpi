@@ -11,7 +11,8 @@
     "no": "Sett GPIO-utgang høy/lav",
     "sv": "Ställ GPIO-utgång hög/låg",
     "ru": "Установите выход GPIO в высокий/низкий",
-    "ko": "GPIO 출력을 높음/낮음으로 설정"
+    "ko": "GPIO 출력을 높음/낮음으로 설정",
+    "ar": "ضبط خرج GPIO على مرتفع/منخفض"
   },
   "titleFormatted": {
     "en": "Set GPIO[[io]] to [[high]]",
@@ -25,7 +26,8 @@
     "no": "Sett GPIO[[io]] til [[high]]",
     "sv": "Ställ GPIO[[io]] till [[high]]",
     "ru": "Установите GPIO[[io]] на [[high]]",
-    "ko": "GPIO[[io]]를 [[high]]으로 설정"
+    "ko": "GPIO[[io]]를 [[high]]으로 설정",
+    "ar": "ضبط GPIO[[io]] على [[high]]"
   },
   "highlight": true,
   "args": [
@@ -48,7 +50,8 @@
         "sv": "GPIO",
         "pl": "GPIO",
         "ru": "GPIO",
-        "ko": "GPIO"
+        "ko": "GPIO",
+        "ar": "GPIO"
       },
       "placeholder": {
         "en": "GPIO 0-53",
@@ -61,7 +64,8 @@
         "sv": "GPIO 0-53",
         "pl": "GPIO 0-53",
         "ru": "GPIO 0-53",
-        "ko": "GPIO 0-53"
+        "ko": "GPIO 0-53",
+        "ar": "GPIO 0-53"
       }
     },
     {
@@ -79,7 +83,8 @@
         "no": "Høy Lav",
         "sv": "Hög/Låg",
         "ru": "Высокий/Низкий",
-        "ko": "높음/낮음"
+        "ko": "높음/낮음",
+        "ar": "مرتفع/منخفض"
       }
     }
   ]

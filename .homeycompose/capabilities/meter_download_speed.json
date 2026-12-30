@@ -12,7 +12,8 @@
     "no": "Nedlastingshastighet",
     "sv": "Nedladdningshastighet",
     "ru": "Скорость загрузки",
-    "ko": "다운로드 속도"
+    "ko": "다운로드 속도",
+    "ar": "سرعة التنزيل"
   },
   "getable": true,
   "setable": false,
@@ -27,7 +28,8 @@
     "no": "Mbit/s",
     "sv": "Mbit/s",
     "ru": "Mbit/s",
-    "ko": "Mbit/s"
+    "ko": "Mbit/s",
+    "ar": "Mbit/s"
   },
   "decimals": 2,
   "insights": true,

@@ -11,7 +11,8 @@
     "no": "CPU-temperaturen endret seg",
     "sv": "CPU-temperaturen ändrades",
     "ru": "Температура ЦП изменилась",
-    "ko": "CPU 온도가 변경되었습니다"
+    "ko": "CPU 온도가 변경되었습니다",
+    "ar": "تغيّرت درجة حرارة CPU"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "CPU-temperatur",
         "sv": "CPU-temperatur",
         "ru": "Температура ЦП",
-        "ko": "CPU 온도"
+        "ko": "CPU 온도",
+        "ar": "درجة حرارة CPU"
       },
       "example": 50
     }

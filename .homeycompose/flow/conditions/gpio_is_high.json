@@ -12,7 +12,8 @@
     "no": "GPIO er !{{høy|lav}}",
     "sv": "GPIO är !{{hög|låg}}",
     "ru": "GPIO это !{{высокий|низкий}}",
-    "ko": "GPIO는 !{{높음|낮음}}"
+    "ko": "GPIO는 !{{높음|낮음}}",
+    "ar": "GPIO !{{مرتفع|منخفض}}"
   },
   "titleFormatted": {
     "en": "GPIO[[io]] is !{{high|low}}",
@@ -26,7 +27,8 @@
     "no": "GPIO[[io]] er !{{høy|lav}}",
     "sv": "GPIO[[io]] är !{{hög|låg}}",
     "ru": "GPIO[[io]] это !{{высокий|низкий}}",
-    "ko": "GPIO[[io]]는 !{{높음|낮음}}"
+    "ko": "GPIO[[io]]는 !{{높음|낮음}}",
+    "ar": "GPIO[[io]] !{{مرتفع|منخفض}}"
   },
   "hint": {
     "en": "GPIO 0-53",
@@ -39,7 +41,8 @@
     "sv": "GPIO 0-53",
     "pl": "GPIO 0-53",
     "ru": "GPIO 0-53",
-    "ko": "GPIO 0-53"
+    "ko": "GPIO 0-53",
+    "ar": "GPIO 0-53"
   },
   "args": [
     {
@@ -61,7 +64,8 @@
         "sv": "GPIO",
         "pl": "GPIO",
         "ru": "GPIO",
-        "ko": "GPIO"
+        "ko": "GPIO",
+        "ar": "GPIO"
       },
       "value": 0,
       "min": 0,

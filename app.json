@@ -23,7 +23,8 @@
     "no": "Overvåk og kontroller RPi-en din",
     "sv": "Övervaka och kontrollera din RPi",
     "ru": "Мониторинг и управление вашим RPi",
-    "ko": "RPi를 모니터링하고 제어하세요"
+    "ko": "RPi를 모니터링하고 제어하세요",
+    "ar": "راقب جهاز RPi وتحكم فيه"
   },
   "tags": {
     "en": [
@@ -90,7 +91,8 @@
           "no": "GPIO ble høy",
           "sv": "GPIO blev hög",
           "ru": "GPIO включен",
-          "ko": "GPIO가 높게 설정됨"
+          "ko": "GPIO가 높게 설정됨",
+          "ar": "أصبح GPIO مرتفعًا"
         },
         "titleFormatted": {
           "en": "GPIO[[io]] turned high",
@@ -104,7 +106,8 @@
           "no": "GPIO[[io]] ble høy",
           "sv": "GPIO[[io]] blev hög",
           "ru": "GPIO[[io]] включен",
-          "ko": "GPIO[[io]]가 높게 설정됨"
+          "ko": "GPIO[[io]]가 높게 설정됨",
+          "ar": "أصبح GPIO[[io]] مرتفعًا"
         },
         "hint": {
           "en": "GPIO 0-53"
@@ -129,7 +132,8 @@
               "sv": "GPIO",
               "pl": "GPIO",
               "ru": "GPIO",
-              "ko": "GPIO"
+              "ko": "GPIO",
+              "ar": "GPIO"
             },
             "value": 0,
             "min": 0,
@@ -152,7 +156,8 @@
           "no": "GPIO ble lav",
           "sv": "GPIO blev lågt",
           "ru": "GPIO стал низким",
-          "ko": "GPIO가 낮아졌습니다"
+          "ko": "GPIO가 낮아졌습니다",
+          "ar": "أصبح GPIO منخفضًا"
         },
         "titleFormatted": {
           "en": "GPIO[[io]] turned low",
@@ -166,7 +171,8 @@
           "no": "GPIO[[io]] ble lav",
           "sv": "GPIO[[io]] blev lågt",
           "ru": "GPIO[[io]] стал низким",
-          "ko": "GPIO[[io]]가 낮아졌습니다"
+          "ko": "GPIO[[io]]가 낮아졌습니다",
+          "ar": "أصبح GPIO[[io]] منخفضًا"
         },
         "hint": {
           "en": "GPIO 0-53"
@@ -191,7 +197,8 @@
               "sv": "GPIO",
               "pl": "GPIO",
               "ru": "GPIO",
-              "ko": "GPIO"
+              "ko": "GPIO",
+              "ar": "GPIO"
             },
             "value": 0,
             "min": 0,
@@ -213,7 +220,8 @@
           "no": "CPU-temperaturen endret seg",
           "sv": "CPU-temperaturen ändrades",
           "ru": "Температура ЦП изменилась",
-          "ko": "CPU 온도가 변경되었습니다"
+          "ko": "CPU 온도가 변경되었습니다",
+          "ar": "تغيّرت درجة حرارة CPU"
         },
         "highlight": true,
         "args": [
@@ -239,7 +247,8 @@
               "no": "CPU-temperatur",
               "sv": "CPU-temperatur",
               "ru": "Температура ЦП",
-              "ko": "CPU 온도"
+              "ko": "CPU 온도",
+              "ar": "درجة حرارة CPU"
             },
             "example": 50
           }
@@ -259,7 +268,8 @@
           "no": "GPU-temperaturen endret seg",
           "sv": "GPU-temperaturen ändrades",
           "ru": "Температура GPU изменилась",
-          "ko": "GPU 온도가 변경되었습니다"
+          "ko": "GPU 온도가 변경되었습니다",
+          "ar": "تغيّرت درجة حرارة GPU"
         },
         "highlight": true,
         "args": [
@@ -285,7 +295,8 @@
               "no": "GPU-temperatur",
               "sv": "GPU-temperatur",
               "ru": "Температура GPU",
-              "ko": "GPU 온도"
+              "ko": "GPU 온도",
+              "ar": "درجة حرارة GPU"
             },
             "example": 50
           }
@@ -305,7 +316,8 @@
           "no": "CPU-skaleringen (%) har endret seg",
           "sv": "CPU-skalan (%) har ändrats",
           "ru": "Масштабирование процессора (%) изменилось",
-          "ko": "CPU 스케일링 (%)이 변경되었습니다"
+          "ko": "CPU 스케일링 (%)이 변경되었습니다",
+          "ar": "تغيّر تدرّج تردد CPU ‏(%)"
         },
         "highlight": true,
         "args": [
@@ -331,7 +343,8 @@
               "no": "CPU-skala (%)",
               "sv": "CPU-skala (%)",
               "ru": "Масштабирование CPU (%)",
-              "ko": "CPU 스케일링 (%)"
+              "ko": "CPU 스케일링 (%)",
+              "ar": "تدرّج تردد CPU ‏(%)"
             },
             "example": 60
           }
@@ -351,7 +364,8 @@
           "no": "CPU-bruken (%) har endret seg",
           "sv": "CPU-användningen (%) har ändrats",
           "ru": "Использование ЦП (%) изменилось",
-          "ko": "CPU 사용량 (%)이 변경되었습니다"
+          "ko": "CPU 사용량 (%)이 변경되었습니다",
+          "ar": "تغيّر استخدام CPU ‏(%)"
         },
         "highlight": true,
         "args": [
@@ -377,7 +391,8 @@
               "no": "CPU brukt (%)",
               "sv": "CPU använd (%)",
               "ru": "Использование ЦП (%)",
-              "ko": "CPU 사용 (%)"
+              "ko": "CPU 사용 (%)",
+              "ar": "استخدام CPU ‏(%)"
             },
             "example": 50
           }
@@ -397,7 +412,8 @@
           "no": "Viftehastigheten (RPM) har endret seg",
           "sv": "Fläkthastigheten (RPM) har ändrats",
           "ru": "Скорость вентилятора (об/мин) изменилась",
-          "ko": "팬 속도 (RPM)가 변경되었습니다"
+          "ko": "팬 속도 (RPM)가 변경되었습니다",
+          "ar": "تغيّرت سرعة المروحة (RPM)"
         },
         "highlight": true,
         "args": [
@@ -423,7 +439,8 @@
               "no": "Viftehastighet (RPM)",
               "sv": "Fläkthastighet (RPM)",
               "ru": "Скорость вентилятора (об/мин)",
-              "ko": "팬 속도 (RPM)"
+              "ko": "팬 속도 (RPM)",
+              "ar": "سرعة المروحة (RPM)"
             },
             "example": 3500
           }
@@ -443,7 +460,8 @@
           "no": "Viftehastigheten (%) har endret seg",
           "sv": "Fläkthastigheten (%) har ändrats",
           "ru": "Скорость вентилятора (%) изменилась",
-          "ko": "팬 속도 (%)가 변경되었습니다"
+          "ko": "팬 속도 (%)가 변경되었습니다",
+          "ar": "تغيّرت سرعة المروحة (%)"
         },
         "highlight": true,
         "args": [
@@ -469,7 +487,8 @@
               "no": "Viftehastighet (%)",
               "sv": "Fläkthastighet (%)",
               "ru": "Скорость вентилятора (%)",
-              "ko": "팬 속도 (%)"
+              "ko": "팬 속도 (%)",
+              "ar": "سرعة المروحة (%)"
             },
             "example": 50
           }
@@ -489,7 +508,8 @@
           "no": "Minnebruket (%) har endret seg",
           "sv": "Minness användning (%) har ändrats",
           "ru": "Использование памяти (%) изменилось",
-          "ko": "메모리 사용량 (%)이 변경되었습니다"
+          "ko": "메모리 사용량 (%)이 변경되었습니다",
+          "ar": "تغيّر استخدام الذاكرة (%)"
         },
         "highlight": true,
         "args": [
@@ -515,7 +535,8 @@
               "no": "Minne brukt (%)",
               "sv": "Använt minne (%)",
               "ru": "Используемая память (%)",
-              "ko": "사용된 메모리 (%)"
+              "ko": "사용된 메모리 (%)",
+              "ar": "استخدام الذاكرة (%)"
             },
             "example": 50
           }
@@ -535,7 +556,8 @@
           "no": "Aktive prosesser endret",
           "sv": "Aktiva processer ändrade",
           "ru": "Активные процессы изменились",
-          "ko": "활성 프로세스 변경됨"
+          "ko": "활성 프로세스 변경됨",
+          "ar": "تغيّر عدد العمليات النشطة"
         },
         "highlight": true,
         "args": [
@@ -561,7 +583,8 @@
               "no": "Antall prosesser",
               "sv": "Antal processer",
               "ru": "Количество процессов",
-              "ko": "프로세스 수"
+              "ko": "프로세스 수",
+              "ar": "عدد العمليات"
             },
             "example": 3
           }
@@ -581,7 +604,8 @@
           "no": "Kjørende prosesser endret",
           "sv": "Körande processer ändrade",
           "ru": "Измененные запущенные процессы",
-          "ko": "실행 중인 프로세스가 변경됨"
+          "ko": "실행 중인 프로세스가 변경됨",
+          "ar": "تغيّر عدد العمليات قيد التشغيل"
         },
         "highlight": true,
         "args": [
@@ -607,7 +631,8 @@
               "no": "Antall prosesser",
               "sv": "Antal processer",
               "ru": "Количество процессов",
-              "ko": "프로세스 수"
+              "ko": "프로세스 수",
+              "ar": "عدد العمليات"
             },
             "example": 3
           }
@@ -627,7 +652,8 @@
           "no": "Lagerbruket (%) har endret seg",
           "sv": "Lagringsanvändningen (%) har ändrats",
           "ru": "Использование хранилища (%) изменилось",
-          "ko": "저장소 사용량 (%)이 변경되었습니다"
+          "ko": "저장소 사용량 (%)이 변경되었습니다",
+          "ar": "تغيّر استخدام التخزين (%)"
         },
         "highlight": true,
         "args": [
@@ -653,7 +679,8 @@
               "no": "Brukt lagringsplass (%)",
               "sv": "Använt lagringsutrymme (%)",
               "ru": "Используемое хранилище (%)",
-              "ko": "사용된 저장소 (%)"
+              "ko": "사용된 저장소 (%)",
+              "ar": "استخدام التخزين (%)"
             },
             "example": 50
           }
@@ -673,7 +700,8 @@
           "no": "Antallet av brukere endret seg",
           "sv": "Antalet användare ändrades",
           "ru": "Количество пользователей изменилось",
-          "ko": "사용자 수가 변경되었습니다"
+          "ko": "사용자 수가 변경되었습니다",
+          "ar": "تغيّر عدد المستخدمين"
         },
         "highlight": true,
         "args": [
@@ -699,7 +727,8 @@
               "no": "Antall brukere",
               "sv": "Antal användare",
               "ru": "Количество пользователей",
-              "ko": "사용자 수"
+              "ko": "사용자 수",
+              "ar": "عدد المستخدمين"
             },
             "example": 3
           }
@@ -719,7 +748,8 @@
           "no": "En bruker har logget inn",
           "sv": "En användare har loggat in",
           "ru": "Пользователь вошёл в систему",
-          "ko": "사용자가 로그인했습니다"
+          "ko": "사용자가 로그인했습니다",
+          "ar": "سجّل مستخدم الدخول"
         },
         "highlight": true,
         "args": [
@@ -745,7 +775,8 @@
               "no": "Brukernavn",
               "sv": "Användarnamn",
               "ru": "Имя пользователя",
-              "ko": "사용자 이름"
+              "ko": "사용자 이름",
+              "ar": "اسم المستخدم"
             },
             "example": "pi"
           },
@@ -764,7 +795,8 @@
               "no": "TTY",
               "sv": "TTY",
               "ru": "TTY",
-              "ko": "TTY"
+              "ko": "TTY",
+              "ar": "TTY"
             },
             "example": "pts/0"
           },
@@ -783,7 +815,8 @@
               "no": "Vert",
               "sv": "Värd",
               "ru": "Хост",
-              "ko": "호스트"
+              "ko": "호스트",
+              "ar": "المضيف"
             },
             "example": "192.168.1.46"
           },
@@ -802,7 +835,8 @@
               "no": "Innloggingstid",
               "sv": "Inloggningstid",
               "ru": "Время входа",
-              "ko": "로그인 시간"
+              "ko": "로그인 시간",
+              "ar": "وقت تسجيل الدخول"
             },
             "example": "2024-08-06T10:52:20+02:00"
           },
@@ -821,7 +855,8 @@
               "no": "Utloggingstid",
               "sv": "Utloggningstid",
               "ru": "Время выхода",
-              "ko": "로그아웃 시간"
+              "ko": "로그아웃 시간",
+              "ar": "وقت تسجيل الخروج"
             },
             "example": " "
           },
@@ -840,7 +875,8 @@
               "no": "Varighet",
               "sv": "Varaktighet",
               "ru": "Длительность",
-              "ko": "지속 시간"
+              "ko": "지속 시간",
+              "ar": "المدة"
             },
             "example": " "
           },
@@ -859,7 +895,8 @@
               "no": "Info",
               "sv": "Information",
               "ru": "Информация",
-              "ko": "정보"
+              "ko": "정보",
+              "ar": "معلومات"
             },
             "example": "still logged in"
           }
@@ -879,7 +916,8 @@
           "no": "En bruker har logget ut",
           "sv": "En användare har loggat ut",
           "ru": "Пользователь вышел",
-          "ko": "사용자가 로그아웃했습니다"
+          "ko": "사용자가 로그아웃했습니다",
+          "ar": "سجّل مستخدم الخروج"
         },
         "highlight": true,
         "args": [
@@ -905,7 +943,8 @@
               "no": "Brukernavn",
               "sv": "Användarnamn",
               "ru": "Имя пользователя",
-              "ko": "사용자 이름"
+              "ko": "사용자 이름",
+              "ar": "اسم المستخدم"
             },
             "example": "pi"
           },
@@ -924,7 +963,8 @@
               "no": "TTY",
               "sv": "TTY",
               "ru": "TTY",
-              "ko": "TTY"
+              "ko": "TTY",
+              "ar": "TTY"
             },
             "example": "pts/0"
           },
@@ -943,7 +983,8 @@
               "no": "Vert",
               "sv": "Värd",
               "ru": "Хост",
-              "ko": "호스트"
+              "ko": "호스트",
+              "ar": "المضيف"
             },
             "example": "192.168.1.46"
           },
@@ -962,7 +1003,8 @@
               "no": "Innloggingstid",
               "sv": "Inloggningstid",
               "ru": "Время входа",
-              "ko": "로그인 시간"
+              "ko": "로그인 시간",
+              "ar": "وقت تسجيل الدخول"
             },
             "example": "2024-08-06T10:52:20+02:00"
           },
@@ -981,7 +1023,8 @@
               "no": "Utloggingstid",
               "sv": "Utloggningstid",
               "ru": "Время выхода",
-              "ko": "로그아웃 시간"
+              "ko": "로그아웃 시간",
+              "ar": "وقت تسجيل الخروج"
             },
             "example": "2024-08-06T10:59:20+02:00"
           },
@@ -1000,7 +1043,8 @@
               "no": "Varighet",
               "sv": "Varaktighet",
               "ru": "Длительность",
-              "ko": "지속 시간"
+              "ko": "지속 시간",
+              "ar": "المدة"
             },
             "example": "00:07"
           },
@@ -1019,7 +1063,8 @@
               "no": "Info",
               "sv": "Info",
               "ru": "Информация",
-              "ko": "정보"
+              "ko": "정보",
+              "ar": "معلومات"
             },
             "example": "gone - no logout"
           }
@@ -1042,7 +1087,8 @@
           "no": "GPIO er !{{høy|lav}}",
           "sv": "GPIO är !{{hög|låg}}",
           "ru": "GPIO это !{{высокий|низкий}}",
-          "ko": "GPIO는 !{{높음|낮음}}"
+          "ko": "GPIO는 !{{높음|낮음}}",
+          "ar": "GPIO !{{مرتفع|منخفض}}"
         },
         "titleFormatted": {
           "en": "GPIO[[io]] is !{{high|low}}",
@@ -1056,7 +1102,8 @@
           "no": "GPIO[[io]] er !{{høy|lav}}",
           "sv": "GPIO[[io]] är !{{hög|låg}}",
           "ru": "GPIO[[io]] это !{{высокий|низкий}}",
-          "ko": "GPIO[[io]]는 !{{높음|낮음}}"
+          "ko": "GPIO[[io]]는 !{{높음|낮음}}",
+          "ar": "GPIO[[io]] !{{مرتفع|منخفض}}"
         },
         "hint": {
           "en": "GPIO 0-53",
@@ -1069,7 +1116,8 @@
           "sv": "GPIO 0-53",
           "pl": "GPIO 0-53",
           "ru": "GPIO 0-53",
-          "ko": "GPIO 0-53"
+          "ko": "GPIO 0-53",
+          "ar": "GPIO 0-53"
         },
         "args": [
           {
@@ -1091,7 +1139,8 @@
               "sv": "GPIO",
               "pl": "GPIO",
               "ru": "GPIO",
-              "ko": "GPIO"
+              "ko": "GPIO",
+              "ar": "GPIO"
             },
             "value": 0,
             "min": 0,
@@ -1115,7 +1164,8 @@
           "no": "Utfør en kommando",
           "sv": "Kör ett kommando",
           "ru": "Выполнить команду",
-          "ko": "명령 실행"
+          "ko": "명령 실행",
+          "ar": "تنفيذ أمر"
         },
         "titleFormatted": {
           "en": "Execute [[command]]",
@@ -1129,7 +1179,8 @@
           "no": "Utfør [[command]]",
           "sv": "Kör [[command]]",
           "ru": "Выполнить [[command]]",
-          "ko": "[[command]] 실행"
+          "ko": "[[command]] 실행",
+          "ar": "تنفيذ [[command]]"
         },
         "hint": {
           "en": "Execute a CLI command.",
@@ -1143,7 +1194,8 @@
           "no": "Utfør en CLI-kommando.",
           "sv": "Kör ett CLI-kommando.",
           "ru": "Выполните команду CLI.",
-          "ko": "CLI 명령을 실행합니다."
+          "ko": "CLI 명령을 실행합니다.",
+          "ar": "تنفيذ أمر CLI."
         },
         "highlight": true,
         "args": [
@@ -1167,7 +1219,8 @@
               "no": "Kommando",
               "sv": "Kommando",
               "ru": "Команда",
-              "ko": "명령어"
+              "ko": "명령어",
+              "ar": "الأمر"
             },
             "placeholder": {
               "en": "sudo who -u"
@@ -1189,7 +1242,8 @@
               "no": "Respons",
               "sv": "Svar",
               "ru": "Ответ",
-              "ko": "응답"
+              "ko": "응답",
+              "ar": "الاستجابة"
             },
             "type": "string",
             "example": "pi pts/1 2024-08-19 11:09 . 76414 (192.168.0.18)"
@@ -1210,7 +1264,8 @@
           "no": "Liste containere (JSON)",
           "sv": "Lista containrar (JSON)",
           "ru": "Список контейнеров (JSON)",
-          "ko": "컨테이너 목록 (JSON)"
+          "ko": "컨테이너 목록 (JSON)",
+          "ar": "سرد الحاويات (JSON)"
         },
         "hint": {
           "en": "Get a list and status of all Docker containers in JSON format.",
@@ -1224,7 +1279,8 @@
           "no": "Få en liste og status for alle Docker-containere i JSON-format.",
           "sv": "Få en lista och status för alla Docker-containrar i JSON-format.",
           "ru": "Получите список и статус всех контейнеров Docker в формате JSON.",
-          "ko": "JSON 형식으로 모든 Docker 컨테이너의 목록과 상태를 가져옵니다."
+          "ko": "JSON 형식으로 모든 Docker 컨테이너의 목록과 상태를 가져옵니다.",
+          "ar": "احصل على قائمة بجميع حاويات Docker وحالتها بتنسيق JSON."
         },
         "highlight": true,
         "args": [
@@ -1249,7 +1305,8 @@
               "no": "Containere",
               "sv": "Containrar",
               "ru": "Контейнеры",
-              "ko": "컨테이너"
+              "ko": "컨테이너",
+              "ar": "الحاويات"
             },
             "type": "string",
             "example": "[{'CONTAINER ID':'b1a043344f3d','IMAGE':'VPNserver:latest','COMMAND':'/init','CREATED':'3 weeks ago','STATUS':'Up About an hour','PORTS':'0.0.0.0:1234->1234','NAMES':'VPNserver'}]"
@@ -1270,7 +1327,8 @@
           "no": "Slå av (!)",
           "sv": "Stäng av (!)",
           "ru": "Выключить (!)",
-          "ko": "전원 끄기 (!)"
+          "ko": "전원 끄기 (!)",
+          "ar": "إيقاف التشغيل (!)"
         },
         "hint": {
           "en": "ATTENTION! There is no command to power on the RPi.",
@@ -1284,7 +1342,8 @@
           "no": "VIKTIG! Det finnes ingen kommando for å starte RPi.",
           "sv": "UPPMÄRKSAMHET! Det finns inget kommando för att slå på RPi.",
           "ru": "ВНИМАНИЕ! Нет команды для включения RPi.",
-          "ko": "주의! RPi를 켜는 명령이 없습니다."
+          "ko": "주의! RPi를 켜는 명령이 없습니다.",
+          "ar": "تنبيه! لا يوجد أمر لتشغيل RPi من جديد."
         },
         "highlight": true,
         "args": [
@@ -1309,7 +1368,8 @@
           "no": "Omstart",
           "sv": "Starta om",
           "ru": "Перезагрузка",
-          "ko": "재부팅"
+          "ko": "재부팅",
+          "ar": "إعادة التشغيل"
         },
         "highlight": true,
         "args": [
@@ -1334,7 +1394,8 @@
           "no": "Start på nytt container",
           "sv": "Starta om container",
           "ru": "Перезапустить контейнер",
-          "ko": "컨테이너 재시작"
+          "ko": "컨테이너 재시작",
+          "ar": "إعادة تشغيل الحاوية"
         },
         "titleFormatted": {
           "en": "Restart container [[id]]",
@@ -1348,7 +1409,8 @@
           "no": "Start på nytt container [[id]]",
           "sv": "Starta om container [[id]]",
           "ru": "Перезапустить контейнер [[id]]",
-          "ko": "컨테이너 재시작 [[id]]"
+          "ko": "컨테이너 재시작 [[id]]",
+          "ar": "إعادة تشغيل الحاوية [[id]]"
         },
         "highlight": true,
         "args": [
@@ -1371,7 +1433,8 @@
               "sv": "ID",
               "pl": "ID",
               "ru": "ID",
-              "ko": "ID"
+              "ko": "ID",
+              "ar": "ID"
             },
             "placeholder": {
               "en": "VPNserver",
@@ -1384,7 +1447,8 @@
               "sv": "VPNserver",
               "pl": "VPNserver",
               "ru": "VPNserver",
-              "ko": "VPNserver"
+              "ko": "VPNserver",
+              "ar": "VPNserver"
             }
           }
         ],
@@ -1403,7 +1467,8 @@
           "no": "Sett GPIO-utgang høy/lav",
           "sv": "Ställ GPIO-utgång hög/låg",
           "ru": "Установите выход GPIO в высокий/низкий",
-          "ko": "GPIO 출력을 높음/낮음으로 설정"
+          "ko": "GPIO 출력을 높음/낮음으로 설정",
+          "ar": "ضبط خرج GPIO على مرتفع/منخفض"
         },
         "titleFormatted": {
           "en": "Set GPIO[[io]] to [[high]]",
@@ -1417,7 +1482,8 @@
           "no": "Sett GPIO[[io]] til [[high]]",
           "sv": "Ställ GPIO[[io]] till [[high]]",
           "ru": "Установите GPIO[[io]] на [[high]]",
-          "ko": "GPIO[[io]]를 [[high]]으로 설정"
+          "ko": "GPIO[[io]]를 [[high]]으로 설정",
+          "ar": "ضبط GPIO[[io]] على [[high]]"
         },
         "highlight": true,
         "args": [
@@ -1440,7 +1506,8 @@
               "sv": "GPIO",
               "pl": "GPIO",
               "ru": "GPIO",
-              "ko": "GPIO"
+              "ko": "GPIO",
+              "ar": "GPIO"
             },
             "placeholder": {
               "en": "GPIO 0-53",
@@ -1453,7 +1520,8 @@
               "sv": "GPIO 0-53",
               "pl": "GPIO 0-53",
               "ru": "GPIO 0-53",
-              "ko": "GPIO 0-53"
+              "ko": "GPIO 0-53",
+              "ar": "GPIO 0-53"
             }
           },
           {
@@ -1471,7 +1539,8 @@
               "no": "Høy Lav",
               "sv": "Hög/Låg",
               "ru": "Высокий/Низкий",
-              "ko": "높음/낮음"
+              "ko": "높음/낮음",
+              "ar": "مرتفع/منخفض"
             }
           }
         ],
@@ -1490,7 +1559,8 @@
           "no": "Start container",
           "sv": "Starta behållare",
           "ru": "Запустить контейнер",
-          "ko": "컨테이너 시작"
+          "ko": "컨테이너 시작",
+          "ar": "تشغيل الحاوية"
         },
         "titleFormatted": {
           "en": "Start container [[id]]",
@@ -1504,7 +1574,8 @@
           "no": "Start container [[id]]",
           "sv": "Starta behållare [[id]]",
           "ru": "Запустить контейнер [[id]]",
-          "ko": "컨테이너 시작 [[id]]"
+          "ko": "컨테이너 시작 [[id]]",
+          "ar": "تشغيل الحاوية [[id]]"
         },
         "highlight": true,
         "args": [
@@ -1527,7 +1598,8 @@
               "sv": "ID",
               "pl": "ID",
               "ru": "ИД",
-              "ko": "ID"
+              "ko": "ID",
+              "ar": "ID"
             },
             "placeholder": {
               "en": "VPNserver",
@@ -1540,7 +1612,8 @@
               "sv": "VPNserver",
               "pl": "VPNserwer",
               "ru": "VPNсервер",
-              "ko": "VPN 서버"
+              "ko": "VPN 서버",
+              "ar": "VPNserver"
             }
           }
         ],
@@ -1559,7 +1632,8 @@
           "no": "Stop container",
           "sv": "Stoppa behållare",
           "ru": "Остановить контейнер",
-          "ko": "컨테이너 중지"
+          "ko": "컨테이너 중지",
+          "ar": "إيقاف الحاوية"
         },
         "titleFormatted": {
           "en": "Stop container [[id]]",
@@ -1573,7 +1647,8 @@
           "no": "Stop container [[id]]",
           "sv": "Stoppa behållare [[id]]",
           "ru": "Остановить контейнер [[id]]",
-          "ko": "컨테이너 중지 [[id]]"
+          "ko": "컨테이너 중지 [[id]]",
+          "ar": "إيقاف الحاوية [[id]]"
         },
         "highlight": true,
         "args": [
@@ -1596,7 +1671,8 @@
               "sv": "ID",
               "pl": "ID",
               "ru": "ИД",
-              "ko": "아이디"
+              "ko": "아이디",
+              "ar": "ID"
             },
             "placeholder": {
               "en": "VPNserver",
@@ -1609,7 +1685,8 @@
               "sv": "VPNserver",
               "pl": "SerwerVPN",
               "ru": "VPN-сервер",
-              "ko": "VPN 서버"
+              "ko": "VPN 서버",
+              "ar": "VPNserver"
             }
           }
         ],
@@ -1628,7 +1705,8 @@
           "no": "Oppdater OS (!)",
           "sv": "Uppdatera OS (!)",
           "ru": "Обновить ОС (!)",
-          "ko": "OS 업데이트 (!)"
+          "ko": "OS 업데이트 (!)",
+          "ar": "تحديث نظام التشغيل (!)"
         },
         "hint": {
           "en": "ATTENTION! This will automatically update the OS without feedback.",
@@ -1642,7 +1720,8 @@
           "no": "OPPMERKSOMHET! Dette vil automatisk oppdatere OS uten tilbakemelding.",
           "sv": "UPPMÄRKSAMHET! Detta kommer att automatiskt uppdatera OS utan feedback.",
           "ru": "ВНИМАНИЕ! Это автоматически обновит ОС без обратной связи.",
-          "ko": "주의! 이는 피드백 없이 OS를 자동으로 업데이트합니다."
+          "ko": "주의! 이는 피드백 없이 OS를 자동으로 업데이트합니다.",
+          "ar": "تنبيه! سيُحدَّث نظام التشغيل تلقائيًا دون أي إشعار."
         },
         "highlight": true,
         "args": [
@@ -1670,7 +1749,8 @@
         "sv": "RPi",
         "pl": "RPi",
         "ru": "RPi",
-        "ko": "RPi"
+        "ko": "RPi",
+        "ar": "RPi"
       },
       "class": "other",
       "capabilities": [
@@ -1737,7 +1817,8 @@
             "sv": "GPU Temp",
             "pl": "Temperatura GPU",
             "ru": "Температура GPU",
-            "ko": "GPU 온도"
+            "ko": "GPU 온도",
+            "ar": "حرارة GPU"
           }
         },
         "measure_temperature.cpu": {
@@ -1753,7 +1834,8 @@
             "sv": "CPU Temp",
             "pl": "Temperatura CPU",
             "ru": "Температура CPU",
-            "ko": "CPU 온도"
+            "ko": "CPU 온도",
+            "ar": "حرارة CPU"
           }
         },
         "meter_processes.running": {
@@ -1769,7 +1851,8 @@
             "sv": "Aktiva processer",
             "pl": "Uruchomione procesy",
             "ru": "Запущенные процессы",
-            "ko": "실행 중인 프로세스"
+            "ko": "실행 중인 프로세스",
+            "ar": "العمليات قيد التشغيل"
           }
         },
         "meter_download_speed.eth0": {
@@ -1785,7 +1868,8 @@
             "sv": "ETH nedladdningshastighet",
             "pl": "Prędkość pobierania ETH",
             "ru": "Скорость загрузки ETH",
-            "ko": "ETH 다운로드 속도"
+            "ko": "ETH 다운로드 속도",
+            "ar": "سرعة تنزيل ETH"
           }
         },
         "meter_upload_speed.eth0": {
@@ -1801,7 +1885,8 @@
             "sv": "ETH uppladdningshastighet",
             "pl": "Prędkość wysyłania ETH",
             "ru": "Скорость загрузки ETH",
-            "ko": "ETH 업로드 속도"
+            "ko": "ETH 업로드 속도",
+            "ar": "سرعة رفع ETH"
           }
         },
         "meter_download_speed.wlan0": {
@@ -1817,7 +1902,8 @@
             "sv": "WLAN nedladdningshastighet",
             "pl": "Prędkość pobierania WLAN",
             "ru": "Скорость загрузки WLAN",
-            "ko": "WLAN 다운로드 속도"
+            "ko": "WLAN 다운로드 속도",
+            "ar": "سرعة تنزيل WLAN"
           }
         },
         "meter_upload_speed.wlan0": {
@@ -1833,7 +1919,8 @@
             "sv": "WLAN uppladdningshastighet",
             "pl": "Prędkość wysyłania WLAN",
             "ru": "Скорость загрузки WLAN",
-            "ko": "WLAN 업로드 속도"
+            "ko": "WLAN 업로드 속도",
+            "ar": "سرعة رفع WLAN"
           }
         },
         "onoff.gpio0": {
@@ -1848,7 +1935,8 @@
             "sv": "GPIO 00",
             "pl": "GPIO 00",
             "ru": "GPIO 00",
-            "ko": "GPIO 00"
+            "ko": "GPIO 00",
+            "ar": "GPIO 00"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -1865,7 +1953,8 @@
             "sv": "GPIO 01",
             "pl": "GPIO 01",
             "ru": "GPIO 01",
-            "ko": "GPIO 01"
+            "ko": "GPIO 01",
+            "ar": "GPIO 01"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -1882,7 +1971,8 @@
             "sv": "GPIO 02",
             "pl": "GPIO 02",
             "ru": "GPIO 02",
-            "ko": "GPIO 02"
+            "ko": "GPIO 02",
+            "ar": "GPIO 02"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -1899,7 +1989,8 @@
             "sv": "GPIO 03",
             "pl": "GPIO 03",
             "ru": "GPIO 03",
-            "ko": "GPIO 03"
+            "ko": "GPIO 03",
+            "ar": "GPIO 03"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -1916,7 +2007,8 @@
             "sv": "GPIO 04",
             "pl": "GPIO 04",
             "ru": "GPIO 04",
-            "ko": "GPIO 04"
+            "ko": "GPIO 04",
+            "ar": "GPIO 04"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -1933,7 +2025,8 @@
             "sv": "GPIO 05",
             "pl": "GPIO 05",
             "ru": "GPIO 05",
-            "ko": "GPIO 05"
+            "ko": "GPIO 05",
+            "ar": "GPIO 05"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -1950,7 +2043,8 @@
             "sv": "GPIO 06",
             "pl": "GPIO 06",
             "ru": "GPIO 06",
-            "ko": "GPIO 06"
+            "ko": "GPIO 06",
+            "ar": "GPIO 06"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -1967,7 +2061,8 @@
             "sv": "GPIO 07",
             "pl": "GPIO 07",
             "ru": "GPIO 07",
-            "ko": "GPIO 07"
+            "ko": "GPIO 07",
+            "ar": "GPIO 07"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -1984,7 +2079,8 @@
             "sv": "GPIO 08",
             "pl": "GPIO 08",
             "ru": "GPIO 08",
-            "ko": "GPIO 08"
+            "ko": "GPIO 08",
+            "ar": "GPIO 08"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -2001,7 +2097,8 @@
             "sv": "GPIO 09",
             "pl": "GPIO 09",
             "ru": "GPIO 09",
-            "ko": "GPIO 09"
+            "ko": "GPIO 09",
+            "ar": "GPIO 09"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -2018,7 +2115,8 @@
             "sv": "GPIO 10",
             "pl": "GPIO 10",
             "ru": "GPIO 10",
-            "ko": "GPIO 10"
+            "ko": "GPIO 10",
+            "ar": "GPIO 10"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -2035,7 +2133,8 @@
             "sv": "GPIO 11",
             "pl": "GPIO 11",
             "ru": "GPIO 11",
-            "ko": "GPIO 11"
+            "ko": "GPIO 11",
+            "ar": "GPIO 11"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -2052,7 +2151,8 @@
             "sv": "GPIO 12",
             "pl": "GPIO 12",
             "ru": "GPIO 12",
-            "ko": "GPIO 12"
+            "ko": "GPIO 12",
+            "ar": "GPIO 12"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -2069,7 +2169,8 @@
             "sv": "GPIO 13",
             "pl": "GPIO 13",
             "ru": "GPIO 13",
-            "ko": "GPIO 13"
+            "ko": "GPIO 13",
+            "ar": "GPIO 13"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -2086,7 +2187,8 @@
             "sv": "GPIO 14",
             "pl": "GPIO 14",
             "ru": "GPIO 14",
-            "ko": "GPIO 14"
+            "ko": "GPIO 14",
+            "ar": "GPIO 14"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -2103,7 +2205,8 @@
             "sv": "GPIO 15",
             "pl": "GPIO 15",
             "ru": "GPIO 15",
-            "ko": "GPIO 15"
+            "ko": "GPIO 15",
+            "ar": "GPIO 15"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -2120,7 +2223,8 @@
             "sv": "GPIO 00 är UTTAG",
             "pl": "GPIO 00 to WYJŚCIE",
             "ru": "GPIO 00 является ВЫХОДОМ",
-            "ko": "GPIO 00은 출력입니다"
+            "ko": "GPIO 00은 출력입니다",
+            "ar": "GPIO 00 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2139,7 +2243,8 @@
             "sv": "GPIO 01 är UTTAG",
             "pl": "GPIO 01 to WYJŚCIE",
             "ru": "GPIO 01 является ВЫХОДОМ",
-            "ko": "GPIO 01은 출력입니다"
+            "ko": "GPIO 01은 출력입니다",
+            "ar": "GPIO 01 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2158,7 +2263,8 @@
             "sv": "GPIO 02 är UTTAG",
             "pl": "GPIO 02 to WYJŚCIE",
             "ru": "GPIO 02 является ВЫХОДОМ",
-            "ko": "GPIO 02은 출력입니다"
+            "ko": "GPIO 02은 출력입니다",
+            "ar": "GPIO 02 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2177,7 +2283,8 @@
             "sv": "GPIO 03 är UTTAG",
             "pl": "GPIO 03 to WYJŚCIE",
             "ru": "GPIO 03 является ВЫХОДОМ",
-            "ko": "GPIO 03은 출력입니다"
+            "ko": "GPIO 03은 출력입니다",
+            "ar": "GPIO 03 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2196,7 +2303,8 @@
             "sv": "GPIO 04 är UTTAG",
             "pl": "GPIO 04 to WYJŚCIE",
             "ru": "GPIO 04 является ВЫХОДОМ",
-            "ko": "GPIO 04은 출력입니다"
+            "ko": "GPIO 04은 출력입니다",
+            "ar": "GPIO 04 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2215,7 +2323,8 @@
             "sv": "GPIO 05 är UTTAG",
             "pl": "GPIO 05 to WYJŚCIE",
             "ru": "GPIO 05 является ВЫХОДОМ",
-            "ko": "GPIO 05은 출력입니다"
+            "ko": "GPIO 05은 출력입니다",
+            "ar": "GPIO 05 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2234,7 +2343,8 @@
             "sv": "GPIO 06 är UTTAG",
             "pl": "GPIO 06 to WYJŚCIE",
             "ru": "GPIO 06 является ВЫХОДОМ",
-            "ko": "GPIO 06은 출력입니다"
+            "ko": "GPIO 06은 출력입니다",
+            "ar": "GPIO 06 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2253,7 +2363,8 @@
             "sv": "GPIO 07 är UTTAG",
             "pl": "GPIO 07 to WYJŚCIE",
             "ru": "GPIO 07 является ВЫХОДОМ",
-            "ko": "GPIO 07은 출력입니다"
+            "ko": "GPIO 07은 출력입니다",
+            "ar": "GPIO 07 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2272,7 +2383,8 @@
             "sv": "GPIO 08 är UTTAG",
             "pl": "GPIO 08 to WYJŚCIE",
             "ru": "GPIO 08 является ВЫХОДОМ",
-            "ko": "GPIO 08은 출력입니다"
+            "ko": "GPIO 08은 출력입니다",
+            "ar": "GPIO 08 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2291,7 +2403,8 @@
             "sv": "GPIO 09 är UTTAG",
             "pl": "GPIO 09 to WYJŚCIE",
             "ru": "GPIO 09 является ВЫХОДОМ",
-            "ko": "GPIO 09은 출력입니다"
+            "ko": "GPIO 09은 출력입니다",
+            "ar": "GPIO 09 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2310,7 +2423,8 @@
             "sv": "GPIO 10 är UTTAG",
             "pl": "GPIO 10 to WYJŚCIE",
             "ru": "GPIO 10 является ВЫХОДОМ",
-            "ko": "GPIO 10은 출력입니다"
+            "ko": "GPIO 10은 출력입니다",
+            "ar": "GPIO 10 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2329,7 +2443,8 @@
             "sv": "GPIO 11 är UTTAG",
             "pl": "GPIO 11 to WYJŚCIE",
             "ru": "GPIO 11 является ВЫХОДОМ",
-            "ko": "GPIO 11은 출력입니다"
+            "ko": "GPIO 11은 출력입니다",
+            "ar": "GPIO 11 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2348,7 +2463,8 @@
             "sv": "GPIO 12 är UTTAG",
             "pl": "GPIO 12 to WYJŚCIE",
             "ru": "GPIO 12 является ВЫХОДОМ",
-            "ko": "GPIO 12은 출력입니다"
+            "ko": "GPIO 12은 출력입니다",
+            "ar": "GPIO 12 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2367,7 +2483,8 @@
             "sv": "GPIO 13 är UTTAG",
             "pl": "GPIO 13 to WYJŚCIE",
             "ru": "GPIO 13 является ВЫХОДОМ",
-            "ko": "GPIO 13은 출력입니다"
+            "ko": "GPIO 13은 출력입니다",
+            "ar": "GPIO 13 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2386,7 +2503,8 @@
             "sv": "GPIO 14 är UTTAG",
             "pl": "GPIO 14 to WYJŚCIE",
             "ru": "GPIO 14 является ВЫХОДОМ",
-            "ko": "GPIO 14은 출력입니다"
+            "ko": "GPIO 14은 출력입니다",
+            "ar": "GPIO 14 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2405,7 +2523,8 @@
             "sv": "GPIO 15 är UTTAG",
             "pl": "GPIO 15 to WYJŚCIE",
             "ru": "GPIO 15 является ВЫХОДОМ",
-            "ko": "GPIO 15은 출력입니다"
+            "ko": "GPIO 15은 출력입니다",
+            "ar": "GPIO 15 كخرج"
           },
           "uiComponent": "button",
           "uiQuickAction": false,
@@ -2469,7 +2588,8 @@
             "no": "RPi informasjon",
             "sv": "RPi-information",
             "ru": "Информация о RPi",
-            "ko": "RPi 정보"
+            "ko": "RPi 정보",
+            "ar": "معلومات RPi"
           },
           "children": [
             {
@@ -2487,7 +2607,8 @@
                 "no": "Navn på nettverket",
                 "sv": "Namn på nätverket",
                 "ru": "Имя в сети",
-                "ko": "네트워크의 이름"
+                "ko": "네트워크의 이름",
+                "ar": "الاسم على الشبكة"
               },
               "value": ""
             },
@@ -2506,7 +2627,8 @@
                 "no": "Modell",
                 "sv": "Modell",
                 "ru": "Модель",
-                "ko": "모델"
+                "ko": "모델",
+                "ar": "الطراز"
               },
               "value": ""
             },
@@ -2525,7 +2647,8 @@
                 "no": "Revisjon",
                 "sv": "Revision",
                 "ru": "Ревизия",
-                "ko": "수정"
+                "ko": "수정",
+                "ar": "المراجعة"
               },
               "value": ""
             },
@@ -2544,7 +2667,8 @@
                 "no": "S/N",
                 "sv": "S/N",
                 "ru": "С/Н",
-                "ko": "일련 번호"
+                "ko": "일련 번호",
+                "ar": "الرقم التسلسلي"
               },
               "value": ""
             },
@@ -2563,7 +2687,8 @@
                 "no": "Prosessorer",
                 "sv": "Processorer",
                 "ru": "Процессоры",
-                "ko": "프로세서"
+                "ko": "프로세서",
+                "ar": "المعالجات"
               },
               "value": ""
             },
@@ -2582,7 +2707,8 @@
                 "no": "OS-arkitektur",
                 "sv": "OS-arkitektur",
                 "ru": "Архитектура ОС",
-                "ko": "운영 체제 아키텍처"
+                "ko": "운영 체제 아키텍처",
+                "ar": "بنية نظام التشغيل"
               },
               "value": ""
             },
@@ -2601,7 +2727,8 @@
                 "no": "OS-navn",
                 "sv": "OS-namn",
                 "ru": "Имя ОС",
-                "ko": "운영 체제 이름"
+                "ko": "운영 체제 이름",
+                "ar": "اسم نظام التشغيل"
               },
               "value": ""
             },
@@ -2620,7 +2747,8 @@
                 "no": "OS-versjon",
                 "sv": "OS-version",
                 "ru": "Версия ОС",
-                "ko": "운영 체제 버전"
+                "ko": "운영 체제 버전",
+                "ar": "إصدار نظام التشغيل"
               },
               "value": ""
             }
@@ -2640,7 +2768,8 @@
             "no": "Tilkoblingsinnstillinger",
             "sv": "Anslutningsinställningar",
             "ru": "Настройки подключения",
-            "ko": "연결 설정"
+            "ko": "연결 설정",
+            "ar": "إعدادات الاتصال"
           },
           "children": [
             {
@@ -2658,7 +2787,8 @@
                 "no": "URL eller IP-adresse",
                 "sv": "URL eller IP-adress",
                 "ru": "URL или IP-адрес",
-                "ko": "URL 또는 IP 주소"
+                "ko": "URL 또는 IP 주소",
+                "ar": "عنوان URL أو IP"
               },
               "value": ""
             },
@@ -2677,7 +2807,8 @@
                 "no": "Port",
                 "sv": "Port",
                 "ru": "Порт",
-                "ko": "포트"
+                "ko": "포트",
+                "ar": "المنفذ"
               },
               "hint": {
                 "en": "Default is 22.",
@@ -2691,7 +2822,8 @@
                 "no": "Standard er 22.",
                 "sv": "Standard är 22.",
                 "ru": "По умолчанию 22.",
-                "ko": "기본값은 22입니다."
+                "ko": "기본값은 22입니다.",
+                "ar": "الافتراضي هو 22."
               },
               "value": 22
             },
@@ -2710,7 +2842,8 @@
                 "no": "Brukernavn",
                 "sv": "Användarnamn",
                 "ru": "Имя пользователя",
-                "ko": "사용자 이름"
+                "ko": "사용자 이름",
+                "ar": "اسم المستخدم"
               },
               "hint": {
                 "en": "Default is pi.",
@@ -2724,7 +2857,8 @@
                 "no": "Standard er pi.",
                 "sv": "Standard är pi.",
                 "ru": "По умолчанию pi.",
-                "ko": "기본값은 pi입니다."
+                "ko": "기본값은 pi입니다.",
+                "ar": "الافتراضي هو pi."
               },
               "value": ""
             },
@@ -2743,7 +2877,8 @@
                 "no": "Passord",
                 "sv": "Lösenord",
                 "ru": "Пароль",
-                "ko": "비밀번호"
+                "ko": "비밀번호",
+                "ar": "كلمة المرور"
               },
               "hint": {
                 "en": "If provided, this password will be used instead of the SSH key. Enter your password if key-based authentication fails. Default is raspberry.",
@@ -2757,7 +2892,8 @@
                 "no": "Hvis oppgitt, vil dette passordet bli brukt i stedet for SSH-nøkkelen. Skriv inn passordet ditt hvis nøkkelbasert autentisering mislykkes. Standard er raspberry.",
                 "sv": "Om det anges används detta lösenord istället för SSH-nyckeln. Ange ditt lösenord om den nyckelbaserade autentiseringen misslyckas. Standard är raspberry.",
                 "ru": "Если указан, этот пароль будет использоваться вместо SSH-ключа. Введите пароль, если аутентификация по ключу не удалась. По умолчанию raspberry.",
-                "ko": "제공된 경우 이 암호가 SSH 키 대신 사용됩니다. 키 기반 인증이 실패하면 암호를 입력하십시오. 기본값은 raspberry입니다."
+                "ko": "제공된 경우 이 암호가 SSH 키 대신 사용됩니다. 키 기반 인증이 실패하면 암호를 입력하십시오. 기본값은 raspberry입니다.",
+                "ar": "إذا أُدخلت كلمة المرور هذه، فستُستخدم بدلًا من مفتاح SSH. أدخلها إذا فشل تسجيل الدخول بالمفتاح. الافتراضي هو raspberry."
               },
               "value": ""
             }
@@ -2777,7 +2913,8 @@
             "no": "Overvåkingsinnstillinger",
             "sv": "Övervakningsinställningar",
             "ru": "Настройки мониторинга",
-            "ko": "모니터링 설정"
+            "ko": "모니터링 설정",
+            "ar": "إعدادات المراقبة"
           },
           "children": [
             {
@@ -2795,7 +2932,8 @@
                 "no": "Statusoppdateringsintervall (s)",
                 "sv": "Statusuppdateringsintervall (s)",
                 "ru": "Интервал обновления статуса (с)",
-                "ko": "상태 업데이트 간격 (초)"
+                "ko": "상태 업데이트 간격 (초)",
+                "ar": "الفاصل الزمني لتحديث الحالة (ث)"
               },
               "hint": {
                 "en": "A lower value provides faster updates in Homey.",
@@ -2809,7 +2947,8 @@
                 "no": "En lavere verdi gir raskere oppdateringer i Homey.",
                 "sv": "Ett lägre värde ger snabbare uppdateringar i Homey.",
                 "ru": "Нижнее значение обеспечивает более быстрые обновления в Homey.",
-                "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다."
+                "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다.",
+                "ar": "القيمة الأقل توفر تحديثات أسرع في Homey."
               },
               "min": 5,
               "max": 60,
@@ -2831,7 +2970,8 @@
                 "no": "GPIO-statusoppdateringsintervall (s)",
                 "sv": "GPIO-statusuppdateringsintervall (s)",
                 "ru": "Интервал обновления статуса GPIO (с)",
-                "ko": "GPIO 상태 업데이트 간격 (초)"
+                "ko": "GPIO 상태 업데이트 간격 (초)",
+                "ar": "الفاصل الزمني لتحديث حالة GPIO ‏(ث)"
               },
               "hint": {
                 "en": "A lower value provides faster updates in Homey. Set to 0 to disable GPIO status polling.",
@@ -2845,7 +2985,8 @@
                 "no": "En lavere verdi gir raskere oppdateringer i Homey. Sett til 0 for å deaktivere GPIO-statuspolling.",
                 "sv": "Ett lägre värde ger snabbare uppdateringar i Homey. Ställ in på 0 för att inaktivera GPIO-statuspolling.",
                 "ru": "Нижнее значение обеспечивает более быстрые обновления в Homey. Установите значение 0, чтобы отключить опрос состояния GPIO.",
-                "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다. GPIO 상태 폴링을 비활성화하려면 0으로 설정하십시오."
+                "ko": "더 낮은 값은 Homey에서 더 빠른 업데이트를 제공합니다. GPIO 상태 폴링을 비활성화하려면 0으로 설정하십시오.",
+                "ar": "القيمة الأقل توفر تحديثات أسرع في Homey. اضبطها على 0 لتعطيل متابعة حالة GPIO."
               },
               "min": 0,
               "max": 5,
@@ -2872,7 +3013,8 @@
         "no": "CPU skalering",
         "sv": "CPU skalning",
         "ru": "Масштабирование ЦП",
-        "ko": "CPU 스케일링"
+        "ko": "CPU 스케일링",
+        "ar": "تدرّج تردد CPU"
       },
       "getable": true,
       "setable": false,
@@ -2887,7 +3029,8 @@
         "sv": "%",
         "pl": "%",
         "ru": "%",
-        "ko": "%"
+        "ko": "%",
+        "ar": "%"
       },
       "decimals": 0,
       "insights": true,
@@ -2907,7 +3050,8 @@
         "no": "CPU brukt",
         "sv": "CPU-användning",
         "ru": "Использование ЦП",
-        "ko": "사용된 CPU"
+        "ko": "사용된 CPU",
+        "ar": "استخدام CPU"
       },
       "getable": true,
       "setable": false,
@@ -2922,7 +3066,8 @@
         "sv": "%",
         "pl": "%",
         "ru": "%",
-        "ko": "%"
+        "ko": "%",
+        "ar": "%"
       },
       "decimals": 0,
       "insights": true,
@@ -2942,7 +3087,8 @@
         "no": "Nedlastingshastighet",
         "sv": "Nedladdningshastighet",
         "ru": "Скорость загрузки",
-        "ko": "다운로드 속도"
+        "ko": "다운로드 속도",
+        "ar": "سرعة التنزيل"
       },
       "getable": true,
       "setable": false,
@@ -2957,7 +3103,8 @@
         "no": "Mbit/s",
         "sv": "Mbit/s",
         "ru": "Mbit/s",
-        "ko": "Mbit/s"
+        "ko": "Mbit/s",
+        "ar": "Mbit/s"
       },
       "decimals": 2,
       "insights": true,
@@ -2977,7 +3124,8 @@
         "no": "Viftehastighet",
         "sv": "Fläkthastighet",
         "ru": "Скорость ventilatora",
-        "ko": "팬 속도"
+        "ko": "팬 속도",
+        "ar": "سرعة المروحة"
       },
       "getable": true,
       "setable": false,
@@ -2993,7 +3141,8 @@
         "no": "RPM",
         "sv": "RPM",
         "ru": "об/мин",
-        "ko": "RPM"
+        "ko": "RPM",
+        "ar": "RPM"
       },
       "decimals": 0,
       "insights": true,
@@ -3013,7 +3162,8 @@
         "no": "Viftehastighet (%)",
         "sv": "Fläkthastighet (%)",
         "ru": "Скорость вентилятора (%)",
-        "ko": "팬 속도 (%)"
+        "ko": "팬 속도 (%)",
+        "ar": "سرعة المروحة (%)"
       },
       "getable": true,
       "setable": false,
@@ -3029,7 +3179,8 @@
         "no": "%",
         "sv": "%",
         "ru": "%",
-        "ko": "%"
+        "ko": "%",
+        "ar": "%"
       },
       "decimals": 0,
       "insights": true,
@@ -3049,7 +3200,8 @@
         "no": "Brukt minne",
         "sv": "Använt minne",
         "ru": "Используемая память",
-        "ko": "사용된 메모리"
+        "ko": "사용된 메모리",
+        "ar": "استخدام الذاكرة"
       },
       "getable": true,
       "setable": false,
@@ -3064,7 +3216,8 @@
         "sv": "%",
         "pl": "%",
         "ru": "%",
-        "ko": "%"
+        "ko": "%",
+        "ar": "%"
       },
       "decimals": 0,
       "insights": true,
@@ -3084,7 +3237,8 @@
         "no": "Aktive prosesser",
         "sv": "Aktiva processer",
         "ru": "Активные процессы",
-        "ko": "활성 프로세스"
+        "ko": "활성 프로세스",
+        "ar": "العمليات النشطة"
       },
       "getable": true,
       "setable": false,
@@ -3105,7 +3259,8 @@
         "no": "Brukt lagringsplass",
         "sv": "Använt lagringsutrymme",
         "ru": "Используемое хранилище",
-        "ko": "사용 중인 저장공간"
+        "ko": "사용 중인 저장공간",
+        "ar": "استخدام التخزين"
       },
       "getable": true,
       "setable": false,
@@ -3120,7 +3275,8 @@
         "sv": "%",
         "pl": "%",
         "ru": "%",
-        "ko": "%"
+        "ko": "%",
+        "ar": "%"
       },
       "decimals": 0,
       "insights": true,
@@ -3140,7 +3296,8 @@
         "no": "Opplastingshastighet",
         "sv": "Uppladdningshastighet",
         "ru": "Скорость загрузки",
-        "ko": "업로드 속도"
+        "ko": "업로드 속도",
+        "ar": "سرعة الرفع"
       },
       "getable": true,
       "setable": false,
@@ -3155,7 +3312,8 @@
         "no": "Mbit/s",
         "sv": "Mbit/s",
         "ru": "Mbit/s",
-        "ko": "Mbit/s"
+        "ko": "Mbit/s",
+        "ar": "Mbit/s"
       },
       "decimals": 2,
       "insights": true,
@@ -3175,7 +3333,8 @@
         "no": "Brukere",
         "sv": "Användare",
         "ru": "Пользователи",
-        "ko": "사용자"
+        "ko": "사용자",
+        "ar": "المستخدمون"
       },
       "getable": true,
       "setable": false,
@@ -3196,7 +3355,8 @@
         "no": "Driftstid",
         "sv": "Driftstid",
         "ru": "Время работы",
-        "ko": "가동 시간"
+        "ko": "가동 시간",
+        "ar": "مدة التشغيل"
       },
       "getable": true,
       "setable": false,

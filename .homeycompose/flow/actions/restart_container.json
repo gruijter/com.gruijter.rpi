@@ -11,7 +11,8 @@
     "no": "Start på nytt container",
     "sv": "Starta om container",
     "ru": "Перезапустить контейнер",
-    "ko": "컨테이너 재시작"
+    "ko": "컨테이너 재시작",
+    "ar": "إعادة تشغيل الحاوية"
   },
   "titleFormatted": {
     "en": "Restart container [[id]]",
@@ -25,7 +26,8 @@
     "no": "Start på nytt container [[id]]",
     "sv": "Starta om container [[id]]",
     "ru": "Перезапустить контейнер [[id]]",
-    "ko": "컨테이너 재시작 [[id]]"
+    "ko": "컨테이너 재시작 [[id]]",
+    "ar": "إعادة تشغيل الحاوية [[id]]"
   },
   "highlight": true,
   "args": [
@@ -48,7 +50,8 @@
         "sv": "ID",
         "pl": "ID",
         "ru": "ID",
-        "ko": "ID"
+        "ko": "ID",
+        "ar": "ID"
       },
       "placeholder": {
         "en": "VPNserver",
@@ -61,7 +64,8 @@
         "sv": "VPNserver",
         "pl": "VPNserver",
         "ru": "VPNserver",
-        "ko": "VPNserver"
+        "ko": "VPNserver",
+        "ar": "VPNserver"
       }
     }
   ]

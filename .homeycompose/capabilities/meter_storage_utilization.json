@@ -12,7 +12,8 @@
     "no": "Brukt lagringsplass",
     "sv": "Använt lagringsutrymme",
     "ru": "Используемое хранилище",
-    "ko": "사용 중인 저장공간"
+    "ko": "사용 중인 저장공간",
+    "ar": "استخدام التخزين"
   },
   "getable": true,
   "setable": false,
@@ -27,7 +28,8 @@
     "sv": "%",
     "pl": "%",
     "ru": "%",
-    "ko": "%"
+    "ko": "%",
+    "ar": "%"
   },
   "decimals": 0,
   "insights": true,

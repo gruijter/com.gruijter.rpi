@@ -11,7 +11,8 @@
     "no": "Viftehastigheten (RPM) har endret seg",
     "sv": "Fläkthastigheten (RPM) har ändrats",
     "ru": "Скорость вентилятора (об/мин) изменилась",
-    "ko": "팬 속도 (RPM)가 변경되었습니다"
+    "ko": "팬 속도 (RPM)가 변경되었습니다",
+    "ar": "تغيّرت سرعة المروحة (RPM)"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "Viftehastighet (RPM)",
         "sv": "Fläkthastighet (RPM)",
         "ru": "Скорость вентилятора (об/мин)",
-        "ko": "팬 속도 (RPM)"
+        "ko": "팬 속도 (RPM)",
+        "ar": "سرعة المروحة (RPM)"
       },
       "example": 3500
     }

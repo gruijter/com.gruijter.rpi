@@ -11,7 +11,8 @@
     "no": "Start container",
     "sv": "Starta behållare",
     "ru": "Запустить контейнер",
-    "ko": "컨테이너 시작"
+    "ko": "컨테이너 시작",
+    "ar": "تشغيل الحاوية"
   },
   "titleFormatted": {
     "en": "Start container [[id]]",
@@ -25,7 +26,8 @@
     "no": "Start container [[id]]",
     "sv": "Starta behållare [[id]]",
     "ru": "Запустить контейнер [[id]]",
-    "ko": "컨테이너 시작 [[id]]"
+    "ko": "컨테이너 시작 [[id]]",
+    "ar": "تشغيل الحاوية [[id]]"
   },
   "highlight": true,
   "args": [
@@ -48,7 +50,8 @@
         "sv": "ID",
         "pl": "ID",
         "ru": "ИД",
-        "ko": "ID"
+        "ko": "ID",
+        "ar": "ID"
       },
       "placeholder": {
         "en": "VPNserver",
@@ -61,7 +64,8 @@
         "sv": "VPNserver",
         "pl": "VPNserwer",
         "ru": "VPNсервер",
-        "ko": "VPN 서버"
+        "ko": "VPN 서버",
+        "ar": "VPNserver"
       }
     }
   ]

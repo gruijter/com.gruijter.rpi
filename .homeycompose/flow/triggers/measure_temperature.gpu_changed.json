@@ -11,7 +11,8 @@
     "no": "GPU-temperaturen endret seg",
     "sv": "GPU-temperaturen ändrades",
     "ru": "Температура GPU изменилась",
-    "ko": "GPU 온도가 변경되었습니다"
+    "ko": "GPU 온도가 변경되었습니다",
+    "ar": "تغيّرت درجة حرارة GPU"
   },
   "highlight": true,
   "args": [
@@ -37,7 +38,8 @@
         "no": "GPU-temperatur",
         "sv": "GPU-temperatur",
         "ru": "Температура GPU",
-        "ko": "GPU 온도"
+        "ko": "GPU 온도",
+        "ar": "درجة حرارة GPU"
       },
       "example": 50
     }
