@@ -249,6 +249,67 @@ test('a refused login asks for a repair and is not retried every second', () => 
   assert.deepStrictEqual([device.available, delays], ['errors.repair', [60000]]);
 }));
 
+test('logins and logouts, in the output of util-linux and of wtmpdb', () => {
+  const active = [
+    'pi       pts/0        10.0.0.18        2024-08-06T10:52:20+02:00   still logged in   ',
+    'john.doe pts/1        fe80::1234:5678  2024-08-06T10:53:20-05:00   still logged in   ',
+    'pi       tty1                          2024-08-06T10:54:20+02:00   still logged in   ',
+    'pi                                     2024-08-06T10:55:20+02:00   still logged in   ',
+    'pi       pts/2        10.0.0.18        2024-08-06T10:56:20+0200 - still logged in           ',
+    'pi       pts/3        laptop.lan       2024-08-06T10:57:20+02:00   still logged in   ',
+  ];
+  const others = [
+    'reboot   system boot  6.6.31+rpt-rpi-v 2024-08-06T10:50:14+02:00   still running',
+    '',
+    'wtmp begins 2024-08-01T10:50:14+02:00',
+  ];
+  const closed = [
+    active[0].replace('  still logged in', '- 2024-08-06T11:06:24+02:00  (00:14)'),
+    active[1].replace('  still logged in', '- 2024-08-08T11:06:24-05:00 (2+00:13)'),
+    active[2].replace('  still logged in', '- down                       (03:49)'),
+    active[3].replace('  still logged in', 'gone - no logout'),
+    active[4].replace('still logged in', 'crash                    (03:49)'),
+    active[5],
+  ];
+  const rpi = new RPI({}, quiet);
+  const parse = (lines) => rpi.parseLastLogin([...lines, ...others].join('\n'));
+  assert.deepStrictEqual(parse(active).map(({ user, tty, host }) => [user, tty, host]), [
+    ['pi', 'pts/0', '10.0.0.18'], ['john.doe', 'pts/1', 'fe80::1234:5678'], ['pi', 'tty1', ''],
+    ['pi', '', ''], ['pi', 'pts/2', '10.0.0.18'], ['pi', 'pts/3', 'laptop.lan'],
+  ]);
+  assert.deepStrictEqual(parse(closed).slice(0, 2).map(({ duration }) => duration), ['00:14', '2+00:13']);
+  assert.deepStrictEqual(rpi.findLogsDelta([]), { newUsers: [], goneUsers: [] });
+  assert.strictEqual(rpi.findLogsDelta(parse(active)).newUsers.length, 6);
+  const { newUsers, goneUsers } = rpi.findLogsDelta(parse(closed));
+  assert.deepStrictEqual([newUsers.length, goneUsers.map(({ tty }) => tty)], [0, ['pts/0', 'pts/1', 'tty1', '', 'pts/2']]);
+  assert.strictEqual(rpi.findLogsDelta(parse(closed)).goneUsers.length, 0);
+});
+
+test('a connection that drops around a command is an error, not an empty answer', async () => {
+  for (const isAccepted of [false, true]) {
+    const server = new Server({ hostKeys: [hostKey.private] }, (client) => {
+      client.on('error', quiet);
+      client.on('authentication', (ctx) => ctx.accept());
+      client.on('session', (accept) => accept().on('exec', (acceptExec) => {
+        if (isAccepted) acceptExec();
+        setTimeout(() => client.end(), 50);
+      }));
+    });
+    await new Promise((resolve) => {
+      server.listen(0, '127.0.0.1', resolve);
+    });
+    const rpi = new RPI({
+      host: '127.0.0.1', port: server.address().port, username: 'pi', password: 'secret',
+    }, quiet);
+    try {
+      await assert.rejects(rpi.silentExec('hostname'), { code: 'connectionError' });
+    } finally {
+      await rpi.disconnect();
+      server.close();
+    }
+  }
+});
+
 test('fan capabilities do not depend on each other', () => {
   const has = (info) => createDriver().getCapabilityList(info).filter((cap) => cap.startsWith('meter_fan'));
   assert.deepStrictEqual(has({ hasFan: false }), []);
