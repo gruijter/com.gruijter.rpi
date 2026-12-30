@@ -18,6 +18,7 @@ const createDevice = (rpi = {}) => {
     rpi,
     values,
     triggers,
+    watched: { containers: [], services: [] },
     log: quiet,
     error: quiet,
     getName: () => 'test',
@@ -38,7 +39,14 @@ const createDevice = (rpi = {}) => {
     },
     homey: {
       app: {
-        triggerGpioHigh: trigger('high'), triggerGpioLow: trigger('low'), triggerUserLogin: trigger('login'), triggerUserLogout: trigger('logout'),
+        triggerGpioHigh: trigger('high'),
+        triggerGpioLow: trigger('low'),
+        triggerUserLogin: trigger('login'),
+        triggerUserLogout: trigger('logout'),
+        triggerOffline: () => triggers.push('offline'),
+        triggerOnline: () => triggers.push('online'),
+        triggerStopped: (target, type, name) => triggers.push([type, name]),
+        getWatched: async () => device.watched,
       },
     },
   });
@@ -93,7 +101,9 @@ test('the poll reads GPIO only on an RPi that has it, and waits for the interval
   });
   device.store.has_gpio = true;
   await device.doPoll();
-  assert.deepStrictEqual(polls, [{ stats: true, gpio: true }]);
+  assert.deepStrictEqual(polls, [{
+    stats: true, gpio: true, containers: false, services: [],
+  }]);
   fail = true;
   for (let i = 0; i < 10; i += 1) {
     mock.timers.tick(1000);
@@ -103,7 +113,7 @@ test('the poll reads GPIO only on an RPi that has it, and waits for the interval
   device.store.has_gpio = false;
   mock.timers.tick(10000);
   await device.doPoll();
-  assert.deepStrictEqual(polls.at(-1), { stats: true, gpio: false });
+  assert.deepStrictEqual([polls.at(-1).stats, polls.at(-1).gpio], [true, false]);
 });
 
 test('an RPi whose GPIO was not recognised before gets its tiles; another system is not asked', async () => {
@@ -128,7 +138,9 @@ test('a tile disappears only when its value is missing for five minutes', async 
   mock.timers.enable({ apis: ['Date'], now: 1e12 });
   const device = createDevice();
   device.missingSince = {};
-  Object.assign(device.store, { has_fan: false, has_fan_pct: false, has_gpu_temp: true });
+  Object.assign(device.store, {
+    has_fan: false, has_fan_pct: false, has_gpu_temp: true, has_throttled: false, has_apt: false,
+  });
   const stats = { gpuTemp: null, cpuFanSpeed: null, cpuFanPwm: null };
   await device.updateDeviceState(stats);
   mock.timers.tick(299000);
@@ -139,6 +151,79 @@ test('a tile disappears only when its value is missing for five minutes', async 
   assert.deepStrictEqual([device.store.has_gpu_temp, device.restarts], [false, 1]);
   await device.updateDeviceState({ ...stats, gpuTemp: 50 });
   assert.deepStrictEqual([device.store.has_gpu_temp, device.restarts], [true, 2]);
+});
+
+test('containers and services in a flow are watched once a minute', async ({ mock }) => {
+  mock.timers.enable({ apis: ['Date'], now: 1e12 });
+  const polls = [];
+  let answer = { containers: [{ id: '41a67e39a573', names: ['portainer'] }], services: { ssh: true } };
+  const device = createDevice({
+    poll: async (what) => {
+      polls.push(what);
+      return what.containers ? answer : {};
+    },
+  });
+  device.watched = { containers: ['portainer', 'db'], services: ['ssh'] };
+  device.store.has_gpio = false;
+  Object.assign(device, {
+    watchDogCounter: 5, lastPollFastTm: 0, lastPollSlowTm: 0, lastHourlyPollTm: 1e12,
+  });
+  const pollAfter = async (seconds) => {
+    mock.timers.tick(seconds * 1000);
+    await device.doPoll();
+  };
+  await device.doPoll();
+  await pollAfter(10);
+  assert.deepStrictEqual(polls.map(({ containers, services }) => [containers, services]), [[true, ['ssh']], [false, []]]);
+  answer = { containers: null, services: { ssh: null } };
+  await pollAfter(50);
+  assert.deepStrictEqual(device.triggers, []);
+  answer = { containers: [], services: { ssh: false } };
+  await pollAfter(60);
+  await pollAfter(60);
+  assert.deepStrictEqual(device.triggers, [['container', 'portainer'], ['service', 'ssh']]);
+  assert.strictEqual(device.isRunning([{ id: '41a67e39a573', names: ['portainer'] }], '41a67e39a573'), true);
+});
+
+test('offline and online flows run once, and not for a first failure after a start of the app', async () => {
+  const device = createDevice();
+  await device.reportOnline();
+  await device.reportFailedStart();
+  await device.reportFailedStart();
+  assert.strictEqual(device.isOnline(), false);
+  await device.reportOnline();
+  await device.reportOnline();
+  assert.deepStrictEqual(device.triggers, ['offline', 'online']);
+  const started = createDevice();
+  await started.reportFailedStart();
+  assert.deepStrictEqual(started.triggers, []);
+  await started.reportFailedStart();
+  assert.deepStrictEqual(started.triggers, ['offline']);
+});
+
+test('updates are counted once a day, with a retry after an hour', async ({ mock }) => {
+  mock.timers.enable({ apis: ['Date'], now: 1e12 });
+  let checks = 0;
+  let fail = true;
+  const device = createDevice({
+    getUpdates: async () => {
+      checks += 1;
+      if (fail) throw Error('failed');
+      return 7;
+    },
+  });
+  await assert.rejects(device.checkUpdates());
+  await device.checkUpdates();
+  assert.strictEqual(checks, 1);
+  fail = false;
+  mock.timers.tick(3600 * 1000);
+  await device.checkUpdates();
+  mock.timers.tick(23 * 3600 * 1000);
+  await device.checkUpdates();
+  assert.deepStrictEqual([checks, device.values.meter_updates], [2, 7]);
+  mock.timers.tick(3600 * 1000);
+  await device.checkUpdates();
+  assert.strictEqual(checks, 3);
 });
 
 test('network speeds in Mbit/s, never negative after a reboot', () => {
@@ -171,9 +256,10 @@ test('container cards accept a chosen container and a typed name', async () => {
 test('every flow card of the manifest that needs code has a listener', async () => {
   const listeners = {};
   const getCard = (id) => {
+    listeners[id] = {};
     const card = {
       registerRunListener: (listener) => {
-        listeners[id] = { run: listener };
+        listeners[id].run = listener;
         return card;
       },
       registerArgumentAutocompleteListener: (name, listener) => {
@@ -188,9 +274,13 @@ test('every flow card of the manifest that needs code has a listener', async () 
   });
   await app.onInit();
   const { flow } = require('../../app.json'); // eslint-disable-line global-require
-  const expected = [...flow.actions, ...flow.conditions, ...flow.triggers.filter(({ id }) => !id.endsWith('_changed'))].map(({ id }) => id);
+  const expected = [...flow.actions, ...flow.conditions, ...flow.triggers.filter(({ id }) => !/_(changed|true|false)$/.test(id))].map(({ id }) => id);
   assert.deepStrictEqual(Object.keys(listeners).sort(), expected.sort());
 
+  const pairs = [...flow.conditions, ...flow.actions].filter(({ id }) => !listeners[id].run);
+  assert.deepStrictEqual(pairs, []);
+  assert.strictEqual(listeners.container_stopped.run({ id: { name: 'db' } }, { name: 'db' }), true);
+  assert.strictEqual(listeners.service_stopped.run({ id: { name: 'ssh' } }, { name: 'cron' }), false);
   assert.strictEqual(listeners.gpio_high.run({ io: 5 }, { io: 5 }), true);
   assert.strictEqual(listeners.gpio_high.run({ io: 5 }, { io: 6 }), false);
   const device = { getContainers: async () => [{ 'CONTAINER ID': 'b1a0', NAMES: 'qbittorrent' }, { 'CONTAINER ID': '41a6', NAMES: 'portainer' }] };

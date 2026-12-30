@@ -29,6 +29,9 @@ const rpi4 = {
   cpuFreq: '600000',
   logins: 'pi       pts/0        10.0.0.18        2024-08-06T10:52:20+02:00   still logged in\n\nwtmp begins 2024-08-01T10:50:14+02:00',
   gpuTemp: "temp=50.1'C",
+  throttled: 'throttled=0x0',
+  apt: '/usr/bin/apt-get',
+  kernels: '6.6.31+rpt-rpi-v8\n/lib/modules/6.6.31+rpt-rpi-v8/modules.dep',
   storage: 'Filesystem     1K-blocks    Used Available Use% Mounted on\n/dev/mmcblk0p2  30000000 2400000  27600000   8% /',
   users: ' 14:03:55 up 1 day, 58 min,  2 users,  load average: 0.17, 0.14, 0.15',
 };
@@ -98,6 +101,9 @@ test('statistics of an RPi, read with one command', async () => {
     WLAN0Traffic: { rxBytes: 51140057, txBytes: 112483994 },
     cpuFanSpeed: null,
     cpuFanPwm: null,
+    undervoltage: false,
+    overheated: false,
+    rebootRequired: false,
   });
 });
 
@@ -243,4 +249,57 @@ pi                -                16:24    8:39m  6:07   2.11s /usr/bin/wayfire
 pi       pts/0    10.0.0.18        21:44   22:34   0.16s  0.16s -bash`,
   }).getUsers();
   assert.deepStrictEqual(users.map(({ USER, TTY, FROM }) => [USER, TTY, FROM]), [['pi', '-', '-'], ['pi', 'pts/0', '10.0.0.18']]);
+});
+
+test('low voltage and heat, also when they passed between two polls', () => {
+  const rpi = new FakeRPi({});
+  const parse = (value) => Object.values(rpi.parseThrottled(`throttled=${value}`));
+  assert.deepStrictEqual(parse('0x50000'), [false, false]);
+  assert.deepStrictEqual(parse('0x50005'), [true, false]);
+  assert.deepStrictEqual(parse('0xd0000'), [false, true]);
+  assert.deepStrictEqual(parse('0xd0000'), [false, false]);
+  assert.deepStrictEqual(parse('0x0'), [false, false]);
+  assert.deepStrictEqual(parse('0x10000'), [true, false]);
+  assert.deepStrictEqual(parse('0x70006'), [false, true]);
+  assert.deepStrictEqual(Object.values(rpi.parseThrottled('')), [null, null]);
+});
+
+test('a restart is needed for a newer kernel of the same kind', () => {
+  const parse = (current, installed, apt = 'apt-get') => new FakeRPi({}).parseReboot({
+    apt, kernels: `${current}\n${installed.map((kernel) => `/lib/modules/${kernel}/modules.dep`).join(' ')}`,
+  });
+  assert.strictEqual(parse('6.6.31+rpt-rpi-v8', ['6.6.31+rpt-rpi-v8', '6.12.25+rpt-rpi-2712']), false);
+  assert.strictEqual(parse('6.6.31+rpt-rpi-v8', ['6.6.31+rpt-rpi-v8', '6.12.25+rpt-rpi-v8']), true);
+  assert.strictEqual(parse('6.12.25+rpt-rpi-v8', ['6.6.31+rpt-rpi-v8', '6.12.25+rpt-rpi-v8']), false);
+  assert.strictEqual(parse('6.1.21-v8+', ['6.1.63-v8+', '6.1.63+']), true);
+  assert.strictEqual(parse('6.8.0-1004-raspi', ['6.8.0-1010-raspi']), true);
+  assert.strictEqual(parse('6.1.0-9-arm64', ['6.1.0-21-arm64']), true);
+  assert.strictEqual(parse('6.6.1', ['*']), false);
+  assert.strictEqual(parse('6.6.31', ['7.0.0'], ''), null);
+  assert.strictEqual(new FakeRPi({}).parseReboot({ apt: 'apt-get', kernels: '6.6.1\n/lib/modules/*/modules.dep\nREQUIRED' }), true);
+});
+
+test('running containers and services', async () => {
+  const rpi = new FakeRPi({ containers: '41a67e39a573|portainer\nb1a043344f3d|db,web/db\nOK', services: 'active\nactivating\nfailed' });
+  assert.deepStrictEqual(await rpi.poll({ containers: true, services: ['ssh', 'slow', 'bad', 'x"; reboot'] }), {
+    gpio: undefined,
+    stats: undefined,
+    containers: [{ id: '41a67e39a573', names: ['portainer'] }, { id: 'b1a043344f3d', names: ['db', 'web/db'] }],
+    services: { ssh: true, slow: null, bad: false },
+  });
+  assert.ok(!rpi.commands[0].includes('reboot'));
+  const other = await new FakeRPi({}).poll({ containers: true, services: ['ssh', 'cron'] });
+  assert.deepStrictEqual([other.containers, other.services], [null, null]);
+  await assert.rejects(rpi.restartService('x; reboot'), /Invalid service/);
+});
+
+test('list of services and number of updates', async () => {
+  const rpi = new FakeRPi({
+    'LC_ALL=C systemctl list-units': 'ssh.service   loaded    active   running OpenBSD Secure Shell server\ngone.service  not-found inactive dead    gone.service',
+    'LC_ALL=C; export LC_ALL;': 'Inst bash [5.2.15-2+b2] (5.2.15-2+b13 Debian:12)\nConf bash (5.2.15-2+b13 Debian:12)\nInst base-files [1] (2)',
+  });
+  assert.deepStrictEqual(await rpi.getServices(), [{ name: 'ssh', description: 'OpenBSD Secure Shell server' }]);
+  assert.strictEqual(await rpi.getUpdates({ refresh: true }), 2);
+  await rpi.getUpdates({ refresh: false });
+  assert.deepStrictEqual(rpi.commands.slice(1).map((command) => command.includes('apt-get -qq update')), [true, false]);
 });

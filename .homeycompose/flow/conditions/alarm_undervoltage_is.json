@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The voltage !{{is|is not}} too low",
+    "nl": "De spanning is !{{te laag|niet te laag}}",
+    "de": "Die Spannung ist !{{zu niedrig|nicht zu niedrig}}",
+    "fr": "La tension !{{est|n'est pas}} trop basse",
+    "es": "El voltaje !{{es|no es}} demasiado bajo",
+    "it": "La tensione !{{è|non è}} troppo bassa",
+    "da": "Spændingen er !{{for lav|ikke for lav}}",
+    "sv": "Spänningen är !{{för låg|inte för låg}}",
+    "no": "Spenningen er !{{for lav|ikke for lav}}",
+    "pl": "Napięcie !{{jest|nie jest}} zbyt niskie",
+    "ru": "Напряжение !{{слишком низкое|не слишком низкое}}",
+    "ar": "الجهد !{{منخفض جدًا|ليس منخفضًا جدًا}}",
+    "ko": "전압이 너무 !{{낮습니다|낮지 않습니다}}"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ]
+}

@@ -71,6 +71,10 @@ const capabilities = [
   'button.gpio14',
   'onoff.gpio15',
   'button.gpio15',
+  'alarm_undervoltage',
+  'alarm_heat',
+  'alarm_reboot',
+  'meter_updates',
 ];
 
 class RPiDriver extends Driver {
@@ -81,7 +85,7 @@ class RPiDriver extends Driver {
   }
 
   getCapabilityList({
-    model, hasFan, hasFanPct, hasGpio, hasGpuTemp,
+    model, hasFan, hasFanPct, hasGpio, hasGpuTemp, hasThrottled, hasApt,
   }) {
     const isRaspberryPi = !!model && model.toLowerCase().includes('raspberry pi');
     return capabilities.filter((cap) => {
@@ -89,6 +93,8 @@ class RPiDriver extends Driver {
       if (cap === 'meter_fan_speed_pct') return (hasFanPct ?? hasFan) !== false;
       if (cap === 'measure_temperature.gpu') return hasGpuTemp !== false;
       if (/^(onoff|button)\.gpio/.test(cap)) return isRaspberryPi && hasGpio !== false;
+      if (['alarm_undervoltage', 'alarm_heat'].includes(cap)) return hasThrottled === true;
+      if (['alarm_reboot', 'meter_updates'].includes(cap)) return hasApt === true;
       return true;
     });
   }
@@ -99,6 +105,8 @@ class RPiDriver extends Driver {
       has_fan: stats.cpuFanSpeed !== null,
       has_fan_pct: stats.cpuFanPwm !== null,
       has_gpu_temp: stats.gpuTemp !== null,
+      has_throttled: stats.undervoltage !== null,
+      has_apt: stats.rebootRequired !== null,
     };
     if (model && model.toLowerCase().includes('raspberry pi')) {
       const { method } = await rpi.getGPIOStates();
@@ -176,6 +184,8 @@ class RPiDriver extends Driver {
             hasFanPct: detected.has_fan_pct,
             hasGpio: detected.has_gpio,
             hasGpuTemp: detected.has_gpu_temp,
+            hasThrottled: detected.has_throttled,
+            hasApt: detected.has_apt,
           }),
           store: { ...detected, hostKey: rpi.hostKey },
           settings,

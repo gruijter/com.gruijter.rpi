@@ -177,7 +177,9 @@ const createRealDevice = (driver, settings, store, capabilities) => {
     changes,
     log: quiet,
     error: quiet,
-    homey: { __: (key) => key, setInterval: () => 1, clearInterval: quiet },
+    homey: {
+      __: (key) => key, setInterval: () => 1, clearInterval: quiet, app: { getWatched: async () => ({ containers: [], services: [] }) },
+    },
     getName: () => 'test',
     getData: () => ({ id: 'x' }),
     getSettings: () => settings,
@@ -210,7 +212,7 @@ test('a new device does not migrate, a repair works at once and removes the old 
   const [{ settings, store, capabilities }] = await handlers.list_devices();
   assert.ok(!capabilities.includes('onoff.gpio0'));
 
-  const device = createRealDevice(driver, { ...settings, pollingInterval: 0, pollingIntervalSlow: 10 }, { ...store }, capabilities);
+  const device = createRealDevice(driver, { ...settings, pollingInterval: 0, pollingIntervalSlow: 10 }, { ...store, updateCheckTm: Date.now() }, capabilities);
   await device.onInit();
   await waitFor(() => device.available);
   assert.deepStrictEqual([device.changes, device.available], [[], true]);

@@ -1,0 +1,74 @@
+{
+  "title": {
+    "en": "Restart service",
+    "nl": "Herstart service",
+    "de": "Dienst neu starten",
+    "fr": "Redémarrer le service",
+    "es": "Reiniciar servicio",
+    "it": "Riavvia servizio",
+    "da": "Genstart tjeneste",
+    "sv": "Starta om tjänst",
+    "no": "Start tjeneste på nytt",
+    "pl": "Uruchom ponownie usługę",
+    "ru": "Перезапустить службу",
+    "ar": "إعادة تشغيل الخدمة",
+    "ko": "서비스 재시작"
+  },
+  "titleFormatted": {
+    "en": "Restart service [[id]]",
+    "nl": "Herstart service [[id]]",
+    "de": "Dienst [[id]] neu starten",
+    "fr": "Redémarrer le service [[id]]",
+    "es": "Reiniciar servicio [[id]]",
+    "it": "Riavvia servizio [[id]]",
+    "da": "Genstart tjeneste [[id]]",
+    "sv": "Starta om tjänst [[id]]",
+    "no": "Start tjenesten [[id]] på nytt",
+    "pl": "Uruchom ponownie usługę [[id]]",
+    "ru": "Перезапустить службу [[id]]",
+    "ar": "إعادة تشغيل الخدمة [[id]]",
+    "ko": "서비스 [[id]] 재시작"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    },
+    {
+      "name": "id",
+      "type": "autocomplete",
+      "title": {
+        "en": "Service",
+        "nl": "Service",
+        "de": "Dienst",
+        "fr": "Service",
+        "es": "Servicio",
+        "it": "Servizio",
+        "da": "Tjeneste",
+        "sv": "Tjänst",
+        "no": "Tjeneste",
+        "pl": "Usługa",
+        "ru": "Служба",
+        "ar": "الخدمة",
+        "ko": "서비스"
+      },
+      "placeholder": {
+        "en": "ssh",
+        "nl": "ssh",
+        "de": "ssh",
+        "fr": "ssh",
+        "es": "ssh",
+        "it": "ssh",
+        "da": "ssh",
+        "sv": "ssh",
+        "no": "ssh",
+        "pl": "ssh",
+        "ru": "ssh",
+        "ar": "ssh",
+        "ko": "ssh"
+      }
+    }
+  ]
+}

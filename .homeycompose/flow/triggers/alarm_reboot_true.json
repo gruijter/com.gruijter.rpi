@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "A restart is needed",
+    "nl": "Een herstart is nodig",
+    "de": "Ein Neustart ist erforderlich",
+    "fr": "Un redémarrage est requis",
+    "es": "Es necesario reiniciar",
+    "it": "È necessario un riavvio",
+    "da": "En genstart er nødvendig",
+    "sv": "En omstart krävs",
+    "no": "En omstart er nødvendig",
+    "pl": "Wymagane jest ponowne uruchomienie",
+    "ru": "Требуется перезагрузка",
+    "ar": "يلزم إعادة التشغيل",
+    "ko": "재시작이 필요합니다"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ]
+}

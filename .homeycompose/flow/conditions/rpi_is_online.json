@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The RPi !{{is|is not}} reachable",
+    "nl": "De RPi is !{{bereikbaar|niet bereikbaar}}",
+    "de": "Der RPi ist !{{erreichbar|nicht erreichbar}}",
+    "fr": "Le RPi !{{est|n'est pas}} joignable",
+    "es": "La RPi !{{está|no está}} accesible",
+    "it": "L'RPi !{{è|non è}} raggiungibile",
+    "da": "RPi'en !{{kan|kan ikke}} nås",
+    "sv": "RPi:n !{{går|går inte}} att nå",
+    "no": "RPi-en !{{kan|kan ikke}} nås",
+    "pl": "RPi !{{jest|nie jest}} osiągalne",
+    "ru": "RPi !{{доступен|недоступен}}",
+    "ar": "RPi !{{متاح|غير متاح}}",
+    "ko": "RPi에 연결할 수 !{{있습니다|없습니다}}"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ]
+}

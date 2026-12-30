@@ -1,0 +1,74 @@
+{
+  "title": {
+    "en": "The container !{{is|is not}} running",
+    "nl": "De container is !{{actief|niet actief}}",
+    "de": "Der Container !{{läuft|läuft nicht}}",
+    "fr": "Le conteneur !{{est|n'est pas}} en cours d'exécution",
+    "es": "El contenedor !{{está|no está}} en ejecución",
+    "it": "Il contenitore !{{è|non è}} in esecuzione",
+    "da": "Containeren !{{kører|kører ikke}}",
+    "sv": "Containern !{{körs|körs inte}}",
+    "no": "Containeren !{{kjører|kjører ikke}}",
+    "pl": "Kontener !{{działa|nie działa}}",
+    "ru": "Контейнер !{{работает|не работает}}",
+    "ar": "الحاوية !{{تعمل|لا تعمل}}",
+    "ko": "컨테이너가 !{{실행 중입니다|실행 중이 아닙니다}}"
+  },
+  "titleFormatted": {
+    "en": "Container [[id]] !{{is|is not}} running",
+    "nl": "Container [[id]] is !{{actief|niet actief}}",
+    "de": "Container [[id]] !{{läuft|läuft nicht}}",
+    "fr": "Le conteneur [[id]] !{{est|n'est pas}} en cours d'exécution",
+    "es": "El contenedor [[id]] !{{está|no está}} en ejecución",
+    "it": "Il contenitore [[id]] !{{è|non è}} in esecuzione",
+    "da": "Container [[id]] !{{kører|kører ikke}}",
+    "sv": "Container [[id]] !{{körs|körs inte}}",
+    "no": "Container [[id]] !{{kjører|kjører ikke}}",
+    "pl": "Kontener [[id]] !{{działa|nie działa}}",
+    "ru": "Контейнер [[id]] !{{работает|не работает}}",
+    "ar": "الحاوية [[id]] !{{تعمل|لا تعمل}}",
+    "ko": "컨테이너 [[id]]이(가) !{{실행 중입니다|실행 중이 아닙니다}}"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    },
+    {
+      "name": "id",
+      "type": "autocomplete",
+      "title": {
+        "en": "Container",
+        "nl": "Container",
+        "de": "Container",
+        "fr": "Conteneur",
+        "es": "Contenedor",
+        "it": "Contenitore",
+        "da": "Container",
+        "sv": "Container",
+        "no": "Container",
+        "pl": "Kontener",
+        "ru": "Контейнер",
+        "ar": "الحاوية",
+        "ko": "컨테이너"
+      },
+      "placeholder": {
+        "en": "VPNserver",
+        "nl": "VPNserver",
+        "de": "VPNserver",
+        "fr": "VPNserver",
+        "es": "VPNserver",
+        "it": "VPNserver",
+        "da": "VPNserver",
+        "sv": "VPNserver",
+        "no": "VPNserver",
+        "pl": "VPNserver",
+        "ru": "VPNserver",
+        "ar": "VPNserver",
+        "ko": "VPNserver"
+      }
+    }
+  ]
+}

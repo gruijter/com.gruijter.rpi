@@ -1,0 +1,52 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Restart needed",
+    "nl": "Herstart nodig",
+    "de": "Neustart erforderlich",
+    "fr": "Redémarrage requis",
+    "es": "Reinicio necesario",
+    "it": "Riavvio necessario",
+    "da": "Genstart nødvendig",
+    "sv": "Omstart krävs",
+    "no": "Omstart nødvendig",
+    "pl": "Wymagany restart",
+    "ru": "Требуется перезагрузка",
+    "ar": "إعادة التشغيل مطلوبة",
+    "ko": "재시작 필요"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "A restart is needed",
+    "nl": "Een herstart is nodig",
+    "de": "Ein Neustart ist erforderlich",
+    "fr": "Un redémarrage est requis",
+    "es": "Es necesario reiniciar",
+    "it": "È necessario un riavvio",
+    "da": "En genstart er nødvendig",
+    "sv": "En omstart krävs",
+    "no": "En omstart er nødvendig",
+    "pl": "Wymagane jest ponowne uruchomienie",
+    "ru": "Требуется перезагрузка",
+    "ar": "يلزم إعادة التشغيل",
+    "ko": "재시작이 필요합니다"
+  },
+  "insightsTitleFalse": {
+    "en": "No restart needed any more",
+    "nl": "Geen herstart meer nodig",
+    "de": "Kein Neustart mehr erforderlich",
+    "fr": "Plus de redémarrage requis",
+    "es": "Ya no es necesario reiniciar",
+    "it": "Riavvio non più necessario",
+    "da": "Genstart er ikke længere nødvendig",
+    "sv": "Omstart krävs inte längre",
+    "no": "Omstart er ikke lenger nødvendig",
+    "pl": "Restart nie jest już wymagany",
+    "ru": "Перезагрузка больше не требуется",
+    "ar": "لم تعد إعادة التشغيل مطلوبة",
+    "ko": "더 이상 재시작이 필요하지 않습니다"
+  },
+  "icon": "./assets/alarm_reboot.svg"
+}

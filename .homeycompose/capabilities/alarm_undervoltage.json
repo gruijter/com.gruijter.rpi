@@ -1,0 +1,52 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Low voltage",
+    "nl": "Te lage spanning",
+    "de": "Unterspannung",
+    "fr": "Sous-tension",
+    "es": "Voltaje bajo",
+    "it": "Tensione bassa",
+    "da": "Lav spænding",
+    "sv": "Låg spänning",
+    "no": "Lav spenning",
+    "pl": "Zbyt niskie napięcie",
+    "ru": "Низкое напряжение",
+    "ar": "جهد منخفض",
+    "ko": "저전압"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "The voltage became too low",
+    "nl": "De spanning werd te laag",
+    "de": "Die Spannung wurde zu niedrig",
+    "fr": "La tension est devenue trop basse",
+    "es": "El voltaje bajó demasiado",
+    "it": "La tensione è diventata troppo bassa",
+    "da": "Spændingen blev for lav",
+    "sv": "Spänningen blev för låg",
+    "no": "Spenningen ble for lav",
+    "pl": "Napięcie stało się zbyt niskie",
+    "ru": "Напряжение стало слишком низким",
+    "ar": "أصبح الجهد منخفضًا جدًا",
+    "ko": "전압이 너무 낮아졌습니다"
+  },
+  "insightsTitleFalse": {
+    "en": "The voltage is normal again",
+    "nl": "De spanning is weer normaal",
+    "de": "Die Spannung ist wieder normal",
+    "fr": "La tension est redevenue normale",
+    "es": "El voltaje vuelve a ser normal",
+    "it": "La tensione è tornata normale",
+    "da": "Spændingen er normal igen",
+    "sv": "Spänningen är normal igen",
+    "no": "Spenningen er normal igjen",
+    "pl": "Napięcie jest znowu prawidłowe",
+    "ru": "Напряжение снова в норме",
+    "ar": "عاد الجهد إلى طبيعته",
+    "ko": "전압이 다시 정상입니다"
+  },
+  "icon": "./assets/alarm_undervoltage.svg"
+}

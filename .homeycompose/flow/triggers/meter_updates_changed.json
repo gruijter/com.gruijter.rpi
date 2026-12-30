@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The number of available updates changed",
+    "nl": "Het aantal beschikbare updates is veranderd",
+    "de": "Die Anzahl der verfügbaren Updates hat sich geändert",
+    "fr": "Le nombre de mises à jour disponibles a changé",
+    "es": "El número de actualizaciones disponibles cambió",
+    "it": "Il numero di aggiornamenti disponibili è cambiato",
+    "da": "Antallet af tilgængelige opdateringer ændrede sig",
+    "sv": "Antalet tillgängliga uppdateringar ändrades",
+    "no": "Antallet tilgjengelige oppdateringer endret seg",
+    "pl": "Liczba dostępnych aktualizacji uległa zmianie",
+    "ru": "Количество доступных обновлений изменилось",
+    "ar": "تغيّر عدد التحديثات المتاحة",
+    "ko": "사용 가능한 업데이트 수가 변경되었습니다"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_updates",
+      "type": "number",
+      "title": {
+        "en": "Available updates",
+        "nl": "Beschikbare updates",
+        "de": "Verfügbare Updates",
+        "fr": "Mises à jour disponibles",
+        "es": "Actualizaciones disponibles",
+        "it": "Aggiornamenti disponibili",
+        "da": "Tilgængelige opdateringer",
+        "sv": "Tillgängliga uppdateringar",
+        "no": "Tilgjengelige oppdateringer",
+        "pl": "Dostępne aktualizacje",
+        "ru": "Доступные обновления",
+        "ar": "التحديثات المتاحة",
+        "ko": "사용 가능한 업데이트"
+      },
+      "example": 3
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The voltage is normal again",
+    "nl": "De spanning is weer normaal",
+    "de": "Die Spannung ist wieder normal",
+    "fr": "La tension est redevenue normale",
+    "es": "El voltaje vuelve a ser normal",
+    "it": "La tensione è tornata normale",
+    "da": "Spændingen er normal igen",
+    "sv": "Spänningen är normal igen",
+    "no": "Spenningen er normal igjen",
+    "pl": "Napięcie jest znowu prawidłowe",
+    "ru": "Напряжение снова в норме",
+    "ar": "عاد الجهد إلى طبيعته",
+    "ko": "전압이 다시 정상입니다"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ]
+}

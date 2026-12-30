@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Available updates",
+    "nl": "Beschikbare updates",
+    "de": "Verfügbare Updates",
+    "fr": "Mises à jour disponibles",
+    "es": "Actualizaciones disponibles",
+    "it": "Aggiornamenti disponibili",
+    "da": "Tilgængelige opdateringer",
+    "sv": "Tillgängliga uppdateringar",
+    "no": "Tilgjengelige oppdateringer",
+    "pl": "Dostępne aktualizacje",
+    "ru": "Доступные обновления",
+    "ar": "التحديثات المتاحة",
+    "ko": "사용 가능한 업데이트"
+  },
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "icon": "./assets/meter_updates.svg"
+}

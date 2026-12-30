@@ -1,0 +1,74 @@
+{
+  "title": {
+    "en": "A container stopped",
+    "nl": "Een container is gestopt",
+    "de": "Ein Container wurde gestoppt",
+    "fr": "Un conteneur s'est arrêté",
+    "es": "Un contenedor se detuvo",
+    "it": "Un contenitore si è arrestato",
+    "da": "En container stoppede",
+    "sv": "En container stoppades",
+    "no": "En container stoppet",
+    "pl": "Kontener został zatrzymany",
+    "ru": "Контейнер остановился",
+    "ar": "توقفت حاوية",
+    "ko": "컨테이너가 중지되었습니다"
+  },
+  "titleFormatted": {
+    "en": "Container [[id]] stopped",
+    "nl": "Container [[id]] is gestopt",
+    "de": "Container [[id]] wurde gestoppt",
+    "fr": "Le conteneur [[id]] s'est arrêté",
+    "es": "El contenedor [[id]] se detuvo",
+    "it": "Il contenitore [[id]] si è arrestato",
+    "da": "Container [[id]] stoppede",
+    "sv": "Container [[id]] stoppades",
+    "no": "Container [[id]] stoppet",
+    "pl": "Kontener [[id]] został zatrzymany",
+    "ru": "Контейнер [[id]] остановился",
+    "ar": "توقفت الحاوية [[id]]",
+    "ko": "컨테이너 [[id]]이(가) 중지되었습니다"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    },
+    {
+      "name": "id",
+      "type": "autocomplete",
+      "title": {
+        "en": "Container",
+        "nl": "Container",
+        "de": "Container",
+        "fr": "Conteneur",
+        "es": "Contenedor",
+        "it": "Contenitore",
+        "da": "Container",
+        "sv": "Container",
+        "no": "Container",
+        "pl": "Kontener",
+        "ru": "Контейнер",
+        "ar": "الحاوية",
+        "ko": "컨테이너"
+      },
+      "placeholder": {
+        "en": "VPNserver",
+        "nl": "VPNserver",
+        "de": "VPNserver",
+        "fr": "VPNserver",
+        "es": "VPNserver",
+        "it": "VPNserver",
+        "da": "VPNserver",
+        "sv": "VPNserver",
+        "no": "VPNserver",
+        "pl": "VPNserver",
+        "ru": "VPNserver",
+        "ar": "VPNserver",
+        "ko": "VPNserver"
+      }
+    }
+  ]
+}

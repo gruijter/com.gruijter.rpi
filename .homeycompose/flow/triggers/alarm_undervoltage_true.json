@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The voltage became too low",
+    "nl": "De spanning werd te laag",
+    "de": "Die Spannung wurde zu niedrig",
+    "fr": "La tension est devenue trop basse",
+    "es": "El voltaje bajó demasiado",
+    "it": "La tensione è diventata troppo bassa",
+    "da": "Spændingen blev for lav",
+    "sv": "Spänningen blev för låg",
+    "no": "Spenningen ble for lav",
+    "pl": "Napięcie stało się zbyt niskie",
+    "ru": "Напряжение стало слишком низким",
+    "ar": "أصبح الجهد منخفضًا جدًا",
+    "ko": "전압이 너무 낮아졌습니다"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ]
+}

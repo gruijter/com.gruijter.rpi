@@ -76,6 +76,51 @@ class MyApp extends Homey.App {
         .catch((err) => this.error(err));
     };
 
+    const getTarget = ({ id }) => (typeof id === 'object' ? (id.name || id.description) : id);
+    const serviceAutoComplete = async (query, args) => {
+      try {
+        const text = query.toLowerCase();
+        return (await args.device.getServices()).filter(({ name, description }) => `${name} ${description}`.toLowerCase().includes(text));
+      } catch (error) {
+        this.error('Autocomplete error:', error.message);
+        return [];
+      }
+    };
+
+    this._offline = this.homey.flow.getDeviceTriggerCard('rpi_offline');
+    this.triggerOffline = (device) => this._offline.trigger(device).catch((err) => this.error(err));
+    this._online = this.homey.flow.getDeviceTriggerCard('rpi_online');
+    this.triggerOnline = (device) => this._online.trigger(device).catch((err) => this.error(err));
+
+    this._stopped = {
+      container: this.homey.flow.getDeviceTriggerCard('container_stopped'),
+      service: this.homey.flow.getDeviceTriggerCard('service_stopped'),
+    };
+    this._stopped.container
+      .registerRunListener((args, state) => getTarget(args) === state.name)
+      .registerArgumentAutocompleteListener('id', autoComplete);
+    this._stopped.service
+      .registerRunListener((args, state) => getTarget(args) === state.name)
+      .registerArgumentAutocompleteListener('id', serviceAutoComplete);
+    this.triggerStopped = (device, type, name) => this._stopped[type].trigger(device, {}, { name }).catch((err) => this.error(err));
+    this.getWatched = async (device) => {
+      const getTargets = async (card) => [...new Set((await card.getArgumentValues(device)).filter(({ id }) => id).map(getTarget))];
+      return { containers: await getTargets(this._stopped.container), services: await getTargets(this._stopped.service) };
+    };
+
+    this.homey.flow.getConditionCard('rpi_is_online').registerRunListener(({ device }) => device.isOnline());
+    this.homey.flow.getConditionCard('alarm_undervoltage_is').registerRunListener(({ device }) => device.getCapabilityValue('alarm_undervoltage') === true);
+    this.homey.flow.getConditionCard('alarm_reboot_is').registerRunListener(({ device }) => device.getCapabilityValue('alarm_reboot') === true);
+    this.homey.flow.getConditionCard('container_is_running')
+      .registerRunListener((args) => args.device.containerIsRunning(getTarget(args)))
+      .registerArgumentAutocompleteListener('id', autoComplete);
+    this.homey.flow.getConditionCard('service_is_running')
+      .registerRunListener((args) => args.device.serviceIsRunning(getTarget(args)))
+      .registerArgumentAutocompleteListener('id', serviceAutoComplete);
+    this.homey.flow.getActionCard('restart_service')
+      .registerRunListener((args) => args.device.restartService(getTarget(args), 'flow'))
+      .registerArgumentAutocompleteListener('id', serviceAutoComplete);
+
     const gpioIsHigh = this.homey.flow.getConditionCard('gpio_is_high');
     gpioIsHigh.registerRunListener((args) => args.device.gpioIsHigh(args));
 

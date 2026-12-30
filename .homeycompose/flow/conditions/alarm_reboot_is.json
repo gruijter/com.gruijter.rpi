@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "A restart !{{is|is not}} needed",
+    "nl": "Een herstart is !{{nodig|niet nodig}}",
+    "de": "Ein Neustart ist !{{erforderlich|nicht erforderlich}}",
+    "fr": "Un redémarrage !{{est|n'est pas}} requis",
+    "es": "!{{Es|No es}} necesario reiniciar",
+    "it": "Un riavvio !{{è|non è}} necessario",
+    "da": "En genstart er !{{nødvendig|ikke nødvendig}}",
+    "sv": "En omstart !{{krävs|krävs inte}}",
+    "no": "En omstart er !{{nødvendig|ikke nødvendig}}",
+    "pl": "Ponowne uruchomienie !{{jest|nie jest}} wymagane",
+    "ru": "Перезагрузка !{{требуется|не требуется}}",
+    "ar": "إعادة التشغيل !{{مطلوبة|غير مطلوبة}}",
+    "ko": "재시작이 !{{필요합니다|필요하지 않습니다}}"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ]
+}

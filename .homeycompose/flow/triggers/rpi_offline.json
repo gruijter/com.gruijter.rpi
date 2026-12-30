@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The RPi became unreachable",
+    "nl": "De RPi is onbereikbaar geworden",
+    "de": "Der RPi ist nicht mehr erreichbar",
+    "fr": "Le RPi est devenu injoignable",
+    "es": "La RPi dejó de estar accesible",
+    "it": "L'RPi è diventato irraggiungibile",
+    "da": "RPi'en kan ikke længere nås",
+    "sv": "RPi:n går inte längre att nå",
+    "no": "RPi-en kan ikke lenger nås",
+    "pl": "RPi stało się nieosiągalne",
+    "ru": "RPi стал недоступен",
+    "ar": "أصبح RPi غير متاح",
+    "ko": "RPi에 연결할 수 없게 되었습니다"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ]
+}

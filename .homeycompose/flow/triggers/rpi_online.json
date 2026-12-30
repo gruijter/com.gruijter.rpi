@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The RPi is reachable again",
+    "nl": "De RPi is weer bereikbaar",
+    "de": "Der RPi ist wieder erreichbar",
+    "fr": "Le RPi est de nouveau joignable",
+    "es": "La RPi vuelve a estar accesible",
+    "it": "L'RPi è di nuovo raggiungibile",
+    "da": "RPi'en kan nås igen",
+    "sv": "RPi:n går att nå igen",
+    "no": "RPi-en kan nås igjen",
+    "pl": "RPi jest znowu osiągalne",
+    "ru": "RPi снова доступен",
+    "ar": "أصبح RPi متاحًا مجددًا",
+    "ko": "RPi에 다시 연결할 수 있습니다"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=rpi"
+    }
+  ]
+}

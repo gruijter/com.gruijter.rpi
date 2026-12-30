@@ -78,6 +78,185 @@
   "flow": {
     "triggers": [
       {
+        "title": {
+          "en": "No restart needed any more",
+          "nl": "Geen herstart meer nodig",
+          "de": "Kein Neustart mehr erforderlich",
+          "fr": "Plus de redémarrage requis",
+          "es": "Ya no es necesario reiniciar",
+          "it": "Riavvio non più necessario",
+          "da": "Genstart er ikke længere nødvendig",
+          "sv": "Omstart krävs inte längre",
+          "no": "Omstart er ikke lenger nødvendig",
+          "pl": "Restart nie jest już wymagany",
+          "ru": "Перезагрузка больше не требуется",
+          "ar": "لم تعد إعادة التشغيل مطلوبة",
+          "ko": "더 이상 재시작이 필요하지 않습니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "alarm_reboot_false"
+      },
+      {
+        "title": {
+          "en": "A restart is needed",
+          "nl": "Een herstart is nodig",
+          "de": "Ein Neustart ist erforderlich",
+          "fr": "Un redémarrage est requis",
+          "es": "Es necesario reiniciar",
+          "it": "È necessario un riavvio",
+          "da": "En genstart er nødvendig",
+          "sv": "En omstart krävs",
+          "no": "En omstart er nødvendig",
+          "pl": "Wymagane jest ponowne uruchomienie",
+          "ru": "Требуется перезагрузка",
+          "ar": "يلزم إعادة التشغيل",
+          "ko": "재시작이 필요합니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "alarm_reboot_true"
+      },
+      {
+        "title": {
+          "en": "The voltage is normal again",
+          "nl": "De spanning is weer normaal",
+          "de": "Die Spannung ist wieder normal",
+          "fr": "La tension est redevenue normale",
+          "es": "El voltaje vuelve a ser normal",
+          "it": "La tensione è tornata normale",
+          "da": "Spændingen er normal igen",
+          "sv": "Spänningen är normal igen",
+          "no": "Spenningen er normal igjen",
+          "pl": "Napięcie jest znowu prawidłowe",
+          "ru": "Напряжение снова в норме",
+          "ar": "عاد الجهد إلى طبيعته",
+          "ko": "전압이 다시 정상입니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "alarm_undervoltage_false"
+      },
+      {
+        "title": {
+          "en": "The voltage became too low",
+          "nl": "De spanning werd te laag",
+          "de": "Die Spannung wurde zu niedrig",
+          "fr": "La tension est devenue trop basse",
+          "es": "El voltaje bajó demasiado",
+          "it": "La tensione è diventata troppo bassa",
+          "da": "Spændingen blev for lav",
+          "sv": "Spänningen blev för låg",
+          "no": "Spenningen ble for lav",
+          "pl": "Napięcie stało się zbyt niskie",
+          "ru": "Напряжение стало слишком низким",
+          "ar": "أصبح الجهد منخفضًا جدًا",
+          "ko": "전압이 너무 낮아졌습니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "alarm_undervoltage_true"
+      },
+      {
+        "title": {
+          "en": "A container stopped",
+          "nl": "Een container is gestopt",
+          "de": "Ein Container wurde gestoppt",
+          "fr": "Un conteneur s'est arrêté",
+          "es": "Un contenedor se detuvo",
+          "it": "Un contenitore si è arrestato",
+          "da": "En container stoppede",
+          "sv": "En container stoppades",
+          "no": "En container stoppet",
+          "pl": "Kontener został zatrzymany",
+          "ru": "Контейнер остановился",
+          "ar": "توقفت حاوية",
+          "ko": "컨테이너가 중지되었습니다"
+        },
+        "titleFormatted": {
+          "en": "Container [[id]] stopped",
+          "nl": "Container [[id]] is gestopt",
+          "de": "Container [[id]] wurde gestoppt",
+          "fr": "Le conteneur [[id]] s'est arrêté",
+          "es": "El contenedor [[id]] se detuvo",
+          "it": "Il contenitore [[id]] si è arrestato",
+          "da": "Container [[id]] stoppede",
+          "sv": "Container [[id]] stoppades",
+          "no": "Container [[id]] stoppet",
+          "pl": "Kontener [[id]] został zatrzymany",
+          "ru": "Контейнер [[id]] остановился",
+          "ar": "توقفت الحاوية [[id]]",
+          "ko": "컨테이너 [[id]]이(가) 중지되었습니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          },
+          {
+            "name": "id",
+            "type": "autocomplete",
+            "title": {
+              "en": "Container",
+              "nl": "Container",
+              "de": "Container",
+              "fr": "Conteneur",
+              "es": "Contenedor",
+              "it": "Contenitore",
+              "da": "Container",
+              "sv": "Container",
+              "no": "Container",
+              "pl": "Kontener",
+              "ru": "Контейнер",
+              "ar": "الحاوية",
+              "ko": "컨테이너"
+            },
+            "placeholder": {
+              "en": "VPNserver",
+              "nl": "VPNserver",
+              "de": "VPNserver",
+              "fr": "VPNserver",
+              "es": "VPNserver",
+              "it": "VPNserver",
+              "da": "VPNserver",
+              "sv": "VPNserver",
+              "no": "VPNserver",
+              "pl": "VPNserver",
+              "ru": "VPNserver",
+              "ar": "VPNserver",
+              "ko": "VPNserver"
+            }
+          }
+        ],
+        "id": "container_stopped"
+      },
+      {
         "highlight": true,
         "title": {
           "en": "GPIO turned high",
@@ -689,6 +868,54 @@
       },
       {
         "title": {
+          "en": "The number of available updates changed",
+          "nl": "Het aantal beschikbare updates is veranderd",
+          "de": "Die Anzahl der verfügbaren Updates hat sich geändert",
+          "fr": "Le nombre de mises à jour disponibles a changé",
+          "es": "El número de actualizaciones disponibles cambió",
+          "it": "Il numero di aggiornamenti disponibili è cambiato",
+          "da": "Antallet af tilgængelige opdateringer ændrede sig",
+          "sv": "Antalet tillgängliga uppdateringar ändrades",
+          "no": "Antallet tilgjengelige oppdateringer endret seg",
+          "pl": "Liczba dostępnych aktualizacji uległa zmianie",
+          "ru": "Количество доступных обновлений изменилось",
+          "ar": "تغيّر عدد التحديثات المتاحة",
+          "ko": "사용 가능한 업데이트 수가 변경되었습니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_updates",
+            "type": "number",
+            "title": {
+              "en": "Available updates",
+              "nl": "Beschikbare updates",
+              "de": "Verfügbare Updates",
+              "fr": "Mises à jour disponibles",
+              "es": "Actualizaciones disponibles",
+              "it": "Aggiornamenti disponibili",
+              "da": "Tilgængelige opdateringer",
+              "sv": "Tillgängliga uppdateringar",
+              "no": "Tilgjengelige oppdateringer",
+              "pl": "Dostępne aktualizacje",
+              "ru": "Доступные обновления",
+              "ar": "التحديثات المتاحة",
+              "ko": "사용 가능한 업데이트"
+            },
+            "example": 3
+          }
+        ],
+        "id": "meter_updates_changed"
+      },
+      {
+        "title": {
           "en": "The number of users changed",
           "nl": "Het aantal gebruikers is veranderd",
           "pl": "Liczba użytkowników uległa zmianie",
@@ -734,6 +961,133 @@
           }
         ],
         "id": "meter_users_changed"
+      },
+      {
+        "title": {
+          "en": "The RPi became unreachable",
+          "nl": "De RPi is onbereikbaar geworden",
+          "de": "Der RPi ist nicht mehr erreichbar",
+          "fr": "Le RPi est devenu injoignable",
+          "es": "La RPi dejó de estar accesible",
+          "it": "L'RPi è diventato irraggiungibile",
+          "da": "RPi'en kan ikke længere nås",
+          "sv": "RPi:n går inte längre att nå",
+          "no": "RPi-en kan ikke lenger nås",
+          "pl": "RPi stało się nieosiągalne",
+          "ru": "RPi стал недоступен",
+          "ar": "أصبح RPi غير متاح",
+          "ko": "RPi에 연결할 수 없게 되었습니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "rpi_offline"
+      },
+      {
+        "title": {
+          "en": "The RPi is reachable again",
+          "nl": "De RPi is weer bereikbaar",
+          "de": "Der RPi ist wieder erreichbar",
+          "fr": "Le RPi est de nouveau joignable",
+          "es": "La RPi vuelve a estar accesible",
+          "it": "L'RPi è di nuovo raggiungibile",
+          "da": "RPi'en kan nås igen",
+          "sv": "RPi:n går att nå igen",
+          "no": "RPi-en kan nås igjen",
+          "pl": "RPi jest znowu osiągalne",
+          "ru": "RPi снова доступен",
+          "ar": "أصبح RPi متاحًا مجددًا",
+          "ko": "RPi에 다시 연결할 수 있습니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "rpi_online"
+      },
+      {
+        "title": {
+          "en": "A service stopped",
+          "nl": "Een service is gestopt",
+          "de": "Ein Dienst wurde gestoppt",
+          "fr": "Un service s'est arrêté",
+          "es": "Un servicio se detuvo",
+          "it": "Un servizio si è arrestato",
+          "da": "En tjeneste stoppede",
+          "sv": "En tjänst stoppades",
+          "no": "En tjeneste stoppet",
+          "pl": "Usługa została zatrzymana",
+          "ru": "Служба остановилась",
+          "ar": "توقفت خدمة",
+          "ko": "서비스가 중지되었습니다"
+        },
+        "titleFormatted": {
+          "en": "Service [[id]] stopped",
+          "nl": "Service [[id]] is gestopt",
+          "de": "Dienst [[id]] wurde gestoppt",
+          "fr": "Le service [[id]] s'est arrêté",
+          "es": "El servicio [[id]] se detuvo",
+          "it": "Il servizio [[id]] si è arrestato",
+          "da": "Tjenesten [[id]] stoppede",
+          "sv": "Tjänsten [[id]] stoppades",
+          "no": "Tjenesten [[id]] stoppet",
+          "pl": "Usługa [[id]] została zatrzymana",
+          "ru": "Служба [[id]] остановилась",
+          "ar": "توقفت الخدمة [[id]]",
+          "ko": "서비스 [[id]]이(가) 중지되었습니다"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          },
+          {
+            "name": "id",
+            "type": "autocomplete",
+            "title": {
+              "en": "Service",
+              "nl": "Service",
+              "de": "Dienst",
+              "fr": "Service",
+              "es": "Servicio",
+              "it": "Servizio",
+              "da": "Tjeneste",
+              "sv": "Tjänst",
+              "no": "Tjeneste",
+              "pl": "Usługa",
+              "ru": "Служба",
+              "ar": "الخدمة",
+              "ko": "서비스"
+            },
+            "placeholder": {
+              "en": "ssh",
+              "nl": "ssh",
+              "de": "ssh",
+              "fr": "ssh",
+              "es": "ssh",
+              "it": "ssh",
+              "da": "ssh",
+              "sv": "ssh",
+              "no": "ssh",
+              "pl": "ssh",
+              "ru": "ssh",
+              "ar": "ssh",
+              "ko": "ssh"
+            }
+          }
+        ],
+        "id": "service_stopped"
       },
       {
         "title": {
@@ -1074,6 +1428,133 @@
     ],
     "conditions": [
       {
+        "title": {
+          "en": "A restart !{{is|is not}} needed",
+          "nl": "Een herstart is !{{nodig|niet nodig}}",
+          "de": "Ein Neustart ist !{{erforderlich|nicht erforderlich}}",
+          "fr": "Un redémarrage !{{est|n'est pas}} requis",
+          "es": "!{{Es|No es}} necesario reiniciar",
+          "it": "Un riavvio !{{è|non è}} necessario",
+          "da": "En genstart er !{{nødvendig|ikke nødvendig}}",
+          "sv": "En omstart !{{krävs|krävs inte}}",
+          "no": "En omstart er !{{nødvendig|ikke nødvendig}}",
+          "pl": "Ponowne uruchomienie !{{jest|nie jest}} wymagane",
+          "ru": "Перезагрузка !{{требуется|не требуется}}",
+          "ar": "إعادة التشغيل !{{مطلوبة|غير مطلوبة}}",
+          "ko": "재시작이 !{{필요합니다|필요하지 않습니다}}"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "alarm_reboot_is"
+      },
+      {
+        "title": {
+          "en": "The voltage !{{is|is not}} too low",
+          "nl": "De spanning is !{{te laag|niet te laag}}",
+          "de": "Die Spannung ist !{{zu niedrig|nicht zu niedrig}}",
+          "fr": "La tension !{{est|n'est pas}} trop basse",
+          "es": "El voltaje !{{es|no es}} demasiado bajo",
+          "it": "La tensione !{{è|non è}} troppo bassa",
+          "da": "Spændingen er !{{for lav|ikke for lav}}",
+          "sv": "Spänningen är !{{för låg|inte för låg}}",
+          "no": "Spenningen er !{{for lav|ikke for lav}}",
+          "pl": "Napięcie !{{jest|nie jest}} zbyt niskie",
+          "ru": "Напряжение !{{слишком низкое|не слишком низкое}}",
+          "ar": "الجهد !{{منخفض جدًا|ليس منخفضًا جدًا}}",
+          "ko": "전압이 너무 !{{낮습니다|낮지 않습니다}}"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "alarm_undervoltage_is"
+      },
+      {
+        "title": {
+          "en": "The container !{{is|is not}} running",
+          "nl": "De container is !{{actief|niet actief}}",
+          "de": "Der Container !{{läuft|läuft nicht}}",
+          "fr": "Le conteneur !{{est|n'est pas}} en cours d'exécution",
+          "es": "El contenedor !{{está|no está}} en ejecución",
+          "it": "Il contenitore !{{è|non è}} in esecuzione",
+          "da": "Containeren !{{kører|kører ikke}}",
+          "sv": "Containern !{{körs|körs inte}}",
+          "no": "Containeren !{{kjører|kjører ikke}}",
+          "pl": "Kontener !{{działa|nie działa}}",
+          "ru": "Контейнер !{{работает|не работает}}",
+          "ar": "الحاوية !{{تعمل|لا تعمل}}",
+          "ko": "컨테이너가 !{{실행 중입니다|실행 중이 아닙니다}}"
+        },
+        "titleFormatted": {
+          "en": "Container [[id]] !{{is|is not}} running",
+          "nl": "Container [[id]] is !{{actief|niet actief}}",
+          "de": "Container [[id]] !{{läuft|läuft nicht}}",
+          "fr": "Le conteneur [[id]] !{{est|n'est pas}} en cours d'exécution",
+          "es": "El contenedor [[id]] !{{está|no está}} en ejecución",
+          "it": "Il contenitore [[id]] !{{è|non è}} in esecuzione",
+          "da": "Container [[id]] !{{kører|kører ikke}}",
+          "sv": "Container [[id]] !{{körs|körs inte}}",
+          "no": "Container [[id]] !{{kjører|kjører ikke}}",
+          "pl": "Kontener [[id]] !{{działa|nie działa}}",
+          "ru": "Контейнер [[id]] !{{работает|не работает}}",
+          "ar": "الحاوية [[id]] !{{تعمل|لا تعمل}}",
+          "ko": "컨테이너 [[id]]이(가) !{{실행 중입니다|실행 중이 아닙니다}}"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          },
+          {
+            "name": "id",
+            "type": "autocomplete",
+            "title": {
+              "en": "Container",
+              "nl": "Container",
+              "de": "Container",
+              "fr": "Conteneur",
+              "es": "Contenedor",
+              "it": "Contenitore",
+              "da": "Container",
+              "sv": "Container",
+              "no": "Container",
+              "pl": "Kontener",
+              "ru": "Контейнер",
+              "ar": "الحاوية",
+              "ko": "컨테이너"
+            },
+            "placeholder": {
+              "en": "VPNserver",
+              "nl": "VPNserver",
+              "de": "VPNserver",
+              "fr": "VPNserver",
+              "es": "VPNserver",
+              "it": "VPNserver",
+              "da": "VPNserver",
+              "sv": "VPNserver",
+              "no": "VPNserver",
+              "pl": "VPNserver",
+              "ru": "VPNserver",
+              "ar": "VPNserver",
+              "ko": "VPNserver"
+            }
+          }
+        ],
+        "id": "container_is_running"
+      },
+      {
         "highlight": true,
         "title": {
           "en": "GPIO is !{{high|low}}",
@@ -1148,6 +1629,107 @@
           }
         ],
         "id": "gpio_is_high"
+      },
+      {
+        "title": {
+          "en": "The RPi !{{is|is not}} reachable",
+          "nl": "De RPi is !{{bereikbaar|niet bereikbaar}}",
+          "de": "Der RPi ist !{{erreichbar|nicht erreichbar}}",
+          "fr": "Le RPi !{{est|n'est pas}} joignable",
+          "es": "La RPi !{{está|no está}} accesible",
+          "it": "L'RPi !{{è|non è}} raggiungibile",
+          "da": "RPi'en !{{kan|kan ikke}} nås",
+          "sv": "RPi:n !{{går|går inte}} att nå",
+          "no": "RPi-en !{{kan|kan ikke}} nås",
+          "pl": "RPi !{{jest|nie jest}} osiągalne",
+          "ru": "RPi !{{доступен|недоступен}}",
+          "ar": "RPi !{{متاح|غير متاح}}",
+          "ko": "RPi에 연결할 수 !{{있습니다|없습니다}}"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          }
+        ],
+        "id": "rpi_is_online"
+      },
+      {
+        "title": {
+          "en": "The service !{{is|is not}} running",
+          "nl": "De service is !{{actief|niet actief}}",
+          "de": "Der Dienst !{{läuft|läuft nicht}}",
+          "fr": "Le service !{{est|n'est pas}} en cours d'exécution",
+          "es": "El servicio !{{está|no está}} en ejecución",
+          "it": "Il servizio !{{è|non è}} in esecuzione",
+          "da": "Tjenesten !{{kører|kører ikke}}",
+          "sv": "Tjänsten !{{körs|körs inte}}",
+          "no": "Tjenesten !{{kjører|kjører ikke}}",
+          "pl": "Usługa !{{działa|nie działa}}",
+          "ru": "Служба !{{работает|не работает}}",
+          "ar": "الخدمة !{{تعمل|لا تعمل}}",
+          "ko": "서비스가 !{{실행 중입니다|실행 중이 아닙니다}}"
+        },
+        "titleFormatted": {
+          "en": "Service [[id]] !{{is|is not}} running",
+          "nl": "Service [[id]] is !{{actief|niet actief}}",
+          "de": "Dienst [[id]] !{{läuft|läuft nicht}}",
+          "fr": "Le service [[id]] !{{est|n'est pas}} en cours d'exécution",
+          "es": "El servicio [[id]] !{{está|no está}} en ejecución",
+          "it": "Il servizio [[id]] !{{è|non è}} in esecuzione",
+          "da": "Tjenesten [[id]] !{{kører|kører ikke}}",
+          "sv": "Tjänsten [[id]] !{{körs|körs inte}}",
+          "no": "Tjenesten [[id]] !{{kjører|kjører ikke}}",
+          "pl": "Usługa [[id]] !{{działa|nie działa}}",
+          "ru": "Служба [[id]] !{{работает|не работает}}",
+          "ar": "الخدمة [[id]] !{{تعمل|لا تعمل}}",
+          "ko": "서비스 [[id]]이(가) !{{실행 중입니다|실행 중이 아닙니다}}"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          },
+          {
+            "name": "id",
+            "type": "autocomplete",
+            "title": {
+              "en": "Service",
+              "nl": "Service",
+              "de": "Dienst",
+              "fr": "Service",
+              "es": "Servicio",
+              "it": "Servizio",
+              "da": "Tjeneste",
+              "sv": "Tjänst",
+              "no": "Tjeneste",
+              "pl": "Usługa",
+              "ru": "Служба",
+              "ar": "الخدمة",
+              "ko": "서비스"
+            },
+            "placeholder": {
+              "en": "ssh",
+              "nl": "ssh",
+              "de": "ssh",
+              "fr": "ssh",
+              "es": "ssh",
+              "it": "ssh",
+              "da": "ssh",
+              "sv": "ssh",
+              "no": "ssh",
+              "pl": "ssh",
+              "ru": "ssh",
+              "ar": "ssh",
+              "ko": "ssh"
+            }
+          }
+        ],
+        "id": "service_is_running"
       }
     ],
     "actions": [
@@ -1453,6 +2035,81 @@
           }
         ],
         "id": "restart_container"
+      },
+      {
+        "title": {
+          "en": "Restart service",
+          "nl": "Herstart service",
+          "de": "Dienst neu starten",
+          "fr": "Redémarrer le service",
+          "es": "Reiniciar servicio",
+          "it": "Riavvia servizio",
+          "da": "Genstart tjeneste",
+          "sv": "Starta om tjänst",
+          "no": "Start tjeneste på nytt",
+          "pl": "Uruchom ponownie usługę",
+          "ru": "Перезапустить службу",
+          "ar": "إعادة تشغيل الخدمة",
+          "ko": "서비스 재시작"
+        },
+        "titleFormatted": {
+          "en": "Restart service [[id]]",
+          "nl": "Herstart service [[id]]",
+          "de": "Dienst [[id]] neu starten",
+          "fr": "Redémarrer le service [[id]]",
+          "es": "Reiniciar servicio [[id]]",
+          "it": "Riavvia servizio [[id]]",
+          "da": "Genstart tjeneste [[id]]",
+          "sv": "Starta om tjänst [[id]]",
+          "no": "Start tjenesten [[id]] på nytt",
+          "pl": "Uruchom ponownie usługę [[id]]",
+          "ru": "Перезапустить службу [[id]]",
+          "ar": "إعادة تشغيل الخدمة [[id]]",
+          "ko": "서비스 [[id]] 재시작"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=rpi"
+          },
+          {
+            "name": "id",
+            "type": "autocomplete",
+            "title": {
+              "en": "Service",
+              "nl": "Service",
+              "de": "Dienst",
+              "fr": "Service",
+              "es": "Servicio",
+              "it": "Servizio",
+              "da": "Tjeneste",
+              "sv": "Tjänst",
+              "no": "Tjeneste",
+              "pl": "Usługa",
+              "ru": "Служба",
+              "ar": "الخدمة",
+              "ko": "서비스"
+            },
+            "placeholder": {
+              "en": "ssh",
+              "nl": "ssh",
+              "de": "ssh",
+              "fr": "ssh",
+              "es": "ssh",
+              "it": "ssh",
+              "da": "ssh",
+              "sv": "ssh",
+              "no": "ssh",
+              "pl": "ssh",
+              "ru": "ssh",
+              "ar": "ssh",
+              "ko": "ssh"
+            }
+          }
+        ],
+        "id": "restart_service"
       },
       {
         "title": {
@@ -1801,7 +2458,11 @@
         "onoff.gpio14",
         "button.gpio14",
         "onoff.gpio15",
-        "button.gpio15"
+        "button.gpio15",
+        "alarm_undervoltage",
+        "alarm_heat",
+        "alarm_reboot",
+        "meter_updates"
       ],
       "capabilitiesOptions": {
         "measure_temperature.gpu": {
@@ -2999,6 +3660,110 @@
     }
   ],
   "capabilities": {
+    "alarm_reboot": {
+      "type": "boolean",
+      "title": {
+        "en": "Restart needed",
+        "nl": "Herstart nodig",
+        "de": "Neustart erforderlich",
+        "fr": "Redémarrage requis",
+        "es": "Reinicio necesario",
+        "it": "Riavvio necessario",
+        "da": "Genstart nødvendig",
+        "sv": "Omstart krävs",
+        "no": "Omstart nødvendig",
+        "pl": "Wymagany restart",
+        "ru": "Требуется перезагрузка",
+        "ar": "إعادة التشغيل مطلوبة",
+        "ko": "재시작 필요"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "A restart is needed",
+        "nl": "Een herstart is nodig",
+        "de": "Ein Neustart ist erforderlich",
+        "fr": "Un redémarrage est requis",
+        "es": "Es necesario reiniciar",
+        "it": "È necessario un riavvio",
+        "da": "En genstart er nødvendig",
+        "sv": "En omstart krävs",
+        "no": "En omstart er nødvendig",
+        "pl": "Wymagane jest ponowne uruchomienie",
+        "ru": "Требуется перезагрузка",
+        "ar": "يلزم إعادة التشغيل",
+        "ko": "재시작이 필요합니다"
+      },
+      "insightsTitleFalse": {
+        "en": "No restart needed any more",
+        "nl": "Geen herstart meer nodig",
+        "de": "Kein Neustart mehr erforderlich",
+        "fr": "Plus de redémarrage requis",
+        "es": "Ya no es necesario reiniciar",
+        "it": "Riavvio non più necessario",
+        "da": "Genstart er ikke længere nødvendig",
+        "sv": "Omstart krävs inte längre",
+        "no": "Omstart er ikke lenger nødvendig",
+        "pl": "Restart nie jest już wymagany",
+        "ru": "Перезагрузка больше не требуется",
+        "ar": "لم تعد إعادة التشغيل مطلوبة",
+        "ko": "더 이상 재시작이 필요하지 않습니다"
+      },
+      "icon": "./assets/alarm_reboot.svg"
+    },
+    "alarm_undervoltage": {
+      "type": "boolean",
+      "title": {
+        "en": "Low voltage",
+        "nl": "Te lage spanning",
+        "de": "Unterspannung",
+        "fr": "Sous-tension",
+        "es": "Voltaje bajo",
+        "it": "Tensione bassa",
+        "da": "Lav spænding",
+        "sv": "Låg spänning",
+        "no": "Lav spenning",
+        "pl": "Zbyt niskie napięcie",
+        "ru": "Низкое напряжение",
+        "ar": "جهد منخفض",
+        "ko": "저전압"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "The voltage became too low",
+        "nl": "De spanning werd te laag",
+        "de": "Die Spannung wurde zu niedrig",
+        "fr": "La tension est devenue trop basse",
+        "es": "El voltaje bajó demasiado",
+        "it": "La tensione è diventata troppo bassa",
+        "da": "Spændingen blev for lav",
+        "sv": "Spänningen blev för låg",
+        "no": "Spenningen ble for lav",
+        "pl": "Napięcie stało się zbyt niskie",
+        "ru": "Напряжение стало слишком низким",
+        "ar": "أصبح الجهد منخفضًا جدًا",
+        "ko": "전압이 너무 낮아졌습니다"
+      },
+      "insightsTitleFalse": {
+        "en": "The voltage is normal again",
+        "nl": "De spanning is weer normaal",
+        "de": "Die Spannung ist wieder normal",
+        "fr": "La tension est redevenue normale",
+        "es": "El voltaje vuelve a ser normal",
+        "it": "La tensione è tornata normale",
+        "da": "Spændingen er normal igen",
+        "sv": "Spänningen är normal igen",
+        "no": "Spenningen er normal igjen",
+        "pl": "Napięcie jest znowu prawidłowe",
+        "ru": "Напряжение снова в норме",
+        "ar": "عاد الجهد إلى طبيعته",
+        "ko": "전압이 다시 정상입니다"
+      },
+      "icon": "./assets/alarm_undervoltage.svg"
+    },
     "meter_cpu_scaling": {
       "type": "number",
       "title": {
@@ -3281,6 +4046,30 @@
       "decimals": 0,
       "insights": true,
       "icon": "./assets/storage_utilization.svg"
+    },
+    "meter_updates": {
+      "type": "number",
+      "title": {
+        "en": "Available updates",
+        "nl": "Beschikbare updates",
+        "de": "Verfügbare Updates",
+        "fr": "Mises à jour disponibles",
+        "es": "Actualizaciones disponibles",
+        "it": "Aggiornamenti disponibili",
+        "da": "Tilgængelige opdateringer",
+        "sv": "Tillgängliga uppdateringar",
+        "no": "Tilgjengelige oppdateringer",
+        "pl": "Dostępne aktualizacje",
+        "ru": "Доступные обновления",
+        "ar": "التحديثات المتاحة",
+        "ko": "사용 가능한 업데이트"
+      },
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "icon": "./assets/meter_updates.svg"
     },
     "meter_upload_speed": {
       "type": "number",

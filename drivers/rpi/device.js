@@ -33,7 +33,12 @@ const OPTIONAL_CAPABILITIES = [
   { key: 'has_fan', stat: 'cpuFanSpeed' },
   { key: 'has_fan_pct', stat: 'cpuFanPwm' },
   { key: 'has_gpu_temp', stat: 'gpuTemp' },
+  { key: 'has_throttled', stat: 'undervoltage' },
+  { key: 'has_apt', stat: 'rebootRequired' },
 ];
+const WATCH_INTERVAL = 55 * 1000;
+const UPDATE_CHECK_INTERVAL = 24 * 60 * 60 * 1000;
+const UPDATE_CHECK_RETRY = 60 * 60 * 1000;
 const LOGIN_ERRORS = ['authFailed', 'invalidKey', 'hostKeyChanged'];
 
 class RPiDevice extends Device {
@@ -77,7 +82,27 @@ class RPiDevice extends Device {
     if (error.code === 'hostKeyChanged') key = 'errors.hostKeyChanged';
     else if (LOGIN_ERRORS.includes(error.code)) key = 'errors.repair';
     this.setUnavailable(this.homey.__(key)).catch(() => null);
+    if (error.code === 'connectionError') this.reportFailedStart().catch((err) => this.error(err));
     this.restartDevice(60 * 1000).catch((err) => this.error(err));
+  }
+
+  async reportFailedStart() {
+    this.failedStarts = (this.failedStarts || 0) + 1;
+    if (this.getStoreValue('offline') === true || (!this.wasOnline && this.failedStarts < 2)) return;
+    await this.setStoreValue('offline', true);
+    this.homey.app.triggerOffline(this);
+  }
+
+  async reportOnline() {
+    this.failedStarts = 0;
+    this.wasOnline = true;
+    if (this.getStoreValue('offline') !== true) return;
+    await this.setStoreValue('offline', false);
+    this.homey.app.triggerOnline(this);
+  }
+
+  isOnline() {
+    return this.getStoreValue('offline') !== true;
   }
 
   async migrate() {
@@ -95,6 +120,8 @@ class RPiDevice extends Device {
         hasFanPct: this.getStoreValue('has_fan_pct'),
         hasGpio: this.getStoreValue('has_gpio'),
         hasGpuTemp: this.getStoreValue('has_gpu_temp'),
+        hasThrottled: this.getStoreValue('has_throttled'),
+        hasApt: this.getStoreValue('has_apt'),
       });
       const caps = this.getCapabilities();
       const maxIndex = Math.max(correctCaps.length, caps.length);
@@ -258,7 +285,14 @@ class RPiDevice extends Device {
           return;
         }
       }
-      const { stats, gpio } = await this.rpi.poll({ stats: doSlowPoll, gpio: doFastPoll });
+      const watch = doSlowPoll && (now - (this.lastWatchTm || 0)) >= WATCH_INTERVAL ? await this.getWatched() : null;
+      if (watch) this.lastWatchTm = now;
+      const {
+        stats, gpio, containers, services,
+      } = await this.rpi.poll({
+        stats: doSlowPoll, gpio: doFastPoll, containers: !!watch && watch.containers.length > 0, services: watch ? watch.services : [],
+      });
+      await this.reportOnline();
       if (gpio) {
         if (!this.gpioMethodLogged && gpio.method) {
           this.log(`Active GPIO polling method: '${gpio.method}'.`);
@@ -269,7 +303,10 @@ class RPiDevice extends Device {
       if (stats) {
         await this.updateDeviceState(stats);
         await this.updateLogTrigger(stats.lastLogins);
+        this.checkUpdates().catch((err) => this.error('Update check error', err.message));
       }
+      if (containers) this.updateRunning('container', Object.fromEntries(watch.containers.map((name) => [name, this.isRunning(containers, name)])));
+      if (services) this.updateRunning('service', services);
       this.setAvailable().catch(() => null);
       this.watchDogCounter = MAX_FAILED_POLLS;
       this.busy = false;
@@ -278,6 +315,46 @@ class RPiDevice extends Device {
       this.busy = false;
       this.error('Poll error', error.message);
       if (LOGIN_ERRORS.includes(error.code) && !this.restarting) this.retryLater(error);
+    }
+  }
+
+  async getWatched() {
+    try {
+      return await this.homey.app.getWatched(this);
+    } catch (error) {
+      this.error('Flows not readable:', error.message);
+      return null;
+    }
+  }
+
+  isRunning(containers, target) {
+    return containers.some(({ id, names }) => names.includes(target) || (/^[0-9a-f]{12,64}$/.test(target) && target.startsWith(id)));
+  }
+
+  updateRunning(type, states) {
+    this.running = this.running || { container: {}, service: {} };
+    const old = this.running[type];
+    const known = Object.entries(states).filter(([, isRunning]) => isRunning !== null);
+    const stopped = known.filter(([name, isRunning]) => !isRunning && old[name]).map(([name]) => name);
+    this.running[type] = { ...old, ...Object.fromEntries(known) };
+    stopped.forEach((name) => {
+      this.log(`${type} stopped:`, name);
+      this.homey.app.triggerStopped(this, type, name);
+    });
+  }
+
+  async checkUpdates({ force = false } = {}) {
+    const now = Date.now();
+    const isDue = now - (this.getStoreValue('updateCheckTm') || 0) >= UPDATE_CHECK_INTERVAL && now >= (this.nextUpdateCheckTm || 0);
+    if (this.checkingUpdates || !this.hasCapability('meter_updates') || !(isDue || force)) return;
+    this.nextUpdateCheckTm = now + UPDATE_CHECK_RETRY;
+    this.checkingUpdates = true;
+    this.updateCheck = this.rpi.getUpdates({ refresh: !force });
+    try {
+      await this.setCapability('meter_updates', await this.updateCheck);
+      if (!force) await this.setStoreValue('updateCheckTm', now);
+    } finally {
+      this.checkingUpdates = false;
     }
   }
 
@@ -406,6 +483,9 @@ class RPiDevice extends Device {
         'meter_processes.active': stats.totalProcesses,
         'meter_processes.running': stats.runningProcesses,
         uptime: stats.uptime,
+        alarm_undervoltage: stats.undervoltage ?? undefined,
+        alarm_heat: stats.overheated ?? undefined,
+        alarm_reboot: stats.rebootRequired ?? undefined,
         meter_users: stats.users,
         'meter_download_speed.eth0': speeds.dseth,
         'meter_upload_speed.eth0': speeds.useth,
@@ -507,7 +587,9 @@ class RPiDevice extends Device {
     try {
       if (!this.rpi) throw Error('Rpi not ready');
       this.log(`${this.getName()} update command sent by ${source}`);
+      await Promise.resolve(this.updateCheck).catch(() => null);
       await this.rpi.update();
+      this.checkUpdates({ force: true }).catch((err) => this.error(err));
       return true;
     } catch (error) {
       this.error(`${this.getName()}`, error && error.message);
@@ -533,6 +615,36 @@ class RPiDevice extends Device {
       this.log(`${this.getName()} poweroff command sent by ${source}`);
       await this.rpi.poweroff();
       return true;
+    } catch (error) {
+      this.error(`${this.getName()}`, error && error.message);
+      return Promise.reject(error);
+    }
+  }
+
+  async containerIsRunning(name) {
+    if (!this.rpi) throw Error('Rpi not ready');
+    const { containers } = await this.rpi.poll({ containers: true });
+    if (!containers) throw Error('Docker does not answer');
+    return this.isRunning(containers, name);
+  }
+
+  async serviceIsRunning(name) {
+    if (!this.rpi) throw Error('Rpi not ready');
+    const { services } = await this.rpi.poll({ services: [name] });
+    if (!services) throw Error('The state of the service is unknown');
+    return services[name] === true;
+  }
+
+  async getServices() {
+    if (!this.rpi) throw Error('Rpi not ready');
+    return this.rpi.getServices();
+  }
+
+  async restartService(name, source) {
+    try {
+      if (!this.rpi) throw Error('Rpi not ready');
+      this.log(`${this.getName()} restart service ${name} from ${source}`);
+      return await this.rpi.restartService(name);
     } catch (error) {
       this.error(`${this.getName()}`, error && error.message);
       return Promise.reject(error);

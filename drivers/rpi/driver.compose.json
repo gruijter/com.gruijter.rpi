@@ -63,7 +63,11 @@
     "onoff.gpio14",
     "button.gpio14",
     "onoff.gpio15",
-    "button.gpio15"
+    "button.gpio15",
+    "alarm_undervoltage",
+    "alarm_heat",
+    "alarm_reboot",
+    "meter_updates"
   ],
   "capabilitiesOptions": {
     "measure_temperature.gpu": {
