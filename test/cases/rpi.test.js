@@ -293,6 +293,11 @@ test('running containers and services', async () => {
   await assert.rejects(rpi.restartService('x; reboot'), /Invalid service/);
 });
 
+test('the number of updates is unknown when the package lists are old', async () => {
+  const rpi = new FakeRPi({ 'LC_ALL=C; export LC_ALL;': 'OLD_LISTS\nInst bash [1] (2)' });
+  assert.strictEqual(await rpi.getUpdates({ refresh: true }), null);
+});
+
 test('list of services and number of updates', async () => {
   const rpi = new FakeRPi({
     'LC_ALL=C systemctl list-units': 'ssh.service   loaded    active   running OpenBSD Secure Shell server\ngone.service  not-found inactive dead    gone.service',

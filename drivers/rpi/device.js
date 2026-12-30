@@ -351,8 +351,10 @@ class RPiDevice extends Device {
     this.checkingUpdates = true;
     this.updateCheck = this.rpi.getUpdates({ refresh: !force });
     try {
-      await this.setCapability('meter_updates', await this.updateCheck);
-      if (!force) await this.setStoreValue('updateCheckTm', now);
+      const updates = await this.updateCheck;
+      await this.setCapability('meter_updates', updates);
+      if (updates === null) this.log(`${this.getName()} could not refresh the list of updates`);
+      else if (!force) await this.setStoreValue('updateCheckTm', now);
     } finally {
       this.checkingUpdates = false;
     }
