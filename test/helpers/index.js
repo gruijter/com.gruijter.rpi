@@ -12,7 +12,7 @@ Module._load = function loadWithoutHomey(name, ...args) {
 
 const RPI = require('../../lib/rpi_ssh');
 
-const DELIMITER = '___RPISSH_DELIM___';
+const SEPARATOR = '___RPISSH___';
 
 class FakeRPi extends RPI {
 
@@ -29,10 +29,13 @@ class FakeRPi extends RPI {
       const key = Object.keys(this.outputs).find((start) => line.startsWith(start));
       return key === undefined ? null : this.outputs[key];
     };
-    if (command.includes(DELIMITER)) {
-      return command.split(`echo "${DELIMITER}"`).map((part) => answer(part) || '').join(`\n${DELIMITER}\n`);
+    if (command.includes(SEPARATOR)) {
+      return command.split(`echo "${SEPARATOR}`).slice(1).map((part) => {
+        const [name] = part.split('"');
+        return `${SEPARATOR}${name}\n${this.outputs[name] ?? ''}\n`;
+      }).join('');
     }
-    const output = answer(command);
+    const output = answer(command.replace(/^sh -c '/, ''));
     if (output === null) throw Error('command not found');
     return output;
   }

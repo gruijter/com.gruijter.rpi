@@ -26,6 +26,14 @@ const RPI = require('../../lib/rpi_ssh');
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
+const MAX_FAILED_POLLS = 5;
+const MAX_POLL_TIME = 60 * 1000;
+const MAX_MISSING_TIME = 5 * 60 * 1000;
+const OPTIONAL_CAPABILITIES = [
+  { key: 'has_fan', stat: 'cpuFanSpeed' },
+  { key: 'has_fan_pct', stat: 'cpuFanPwm' },
+  { key: 'has_gpu_temp', stat: 'gpuTemp' },
+];
 const LOGIN_ERRORS = ['authFailed', 'invalidKey', 'hostKeyChanged'];
 
 class RPiDevice extends Device {
@@ -37,8 +45,8 @@ class RPiDevice extends Device {
       await this.destroyListeners();
       this.unloaded = false;
       this.busy = false;
-      this.skipCounter = 0;
-      this.watchDogCounter = 15;
+      this.watchDogCounter = MAX_FAILED_POLLS;
+      this.missingSince = {};
       this.lastPollFastTm = 0;
       this.lastPollSlowTm = 0;
       this.lastHourlyPollTm = 0;
@@ -222,49 +230,48 @@ class RPiDevice extends Device {
     try {
       if (this.watchDogCounter <= 0) {
         this.log('watchdog triggered, restarting Homey device now');
+        this.rpi.disconnect().catch((err) => this.error(err));
         this.setUnavailable(this.homey.__('device.connectionError')).catch(() => null);
         this.restartDevice(60 * 1000).catch((err) => this.error(err));
         return;
       }
       const now = Date.now();
-      const doFastPoll = this.settings.pollingInterval > 0 && ((now - this.lastPollFastTm) >= (this.settings.pollingInterval * 1000));
+      if (this.busy) {
+        if (now - this.pollStartTm > MAX_POLL_TIME) this.watchDogCounter = 0;
+        return;
+      }
+      const doFastPoll = this.isGpioPolled() && ((now - this.lastPollFastTm) >= (this.settings.pollingInterval * 1000));
       const doSlowPoll = (now - this.lastPollSlowTm) >= (this.settings.pollingIntervalSlow * 1000);
       const doHourlyPoll = (now - this.lastHourlyPollTm) > 1000 * 60 * 60;
       if (!doFastPoll && !doSlowPoll) return;
-      if (this.busy) {
-        this.watchDogCounter -= 1;
-        this.skipCounter += 1;
-        if (this.skipCounter > 1) this.log(`${this.getName()} skipping multiple polls`, this.skipCounter, this.watchDogCounter);
-        return;
-      }
       this.busy = true;
-      this.skipCounter = 0;
-      if (doSlowPoll) {
-        const stats = await this.rpi.getStats();
-        await this.updateDeviceState(stats);
-        if (stats && stats.lastLogins) {
-          await this.updateLogTrigger(stats.lastLogins);
-        }
-        this.lastPollSlowTm = now;
-      }
-      if (doFastPoll) {
-        const { states: gpio, method } = await this.rpi.getGPIOStates();
-
-        if (!this.gpioMethodLogged && method) {
-          this.log(`Active GPIO polling method: '${method}'.`);
-          this.gpioMethodLogged = true;
-        }
-
-        await this.updateGpioState(gpio);
-        this.lastPollFastTm = now;
-      }
+      this.pollStartTm = now;
+      if (doSlowPoll) this.lastPollSlowTm = now;
+      if (doFastPoll) this.lastPollFastTm = now;
       if (doHourlyPoll) {
         const sysInfo = await this.rpi.getSysInfo();
         await this.updateSysInfo(sysInfo);
+        await this.detectGpio();
         this.lastHourlyPollTm = now;
+        if (this.restarting) {
+          this.busy = false;
+          return;
+        }
+      }
+      const { stats, gpio } = await this.rpi.poll({ stats: doSlowPoll, gpio: doFastPoll });
+      if (gpio) {
+        if (!this.gpioMethodLogged && gpio.method) {
+          this.log(`Active GPIO polling method: '${gpio.method}'.`);
+          this.gpioMethodLogged = true;
+        }
+        await this.updateGpioState(gpio.states);
+      }
+      if (stats) {
+        await this.updateDeviceState(stats);
+        await this.updateLogTrigger(stats.lastLogins);
       }
       this.setAvailable().catch(() => null);
-      this.watchDogCounter = 15;
+      this.watchDogCounter = MAX_FAILED_POLLS;
       this.busy = false;
     } catch (error) {
       this.watchDogCounter -= 1;
@@ -272,6 +279,23 @@ class RPiDevice extends Device {
       this.error('Poll error', error.message);
       if (LOGIN_ERRORS.includes(error.code) && !this.restarting) this.retryLater(error);
     }
+  }
+
+  isRaspberryPi() {
+    return !!this.settings.model && this.settings.model.toLowerCase().includes('raspberry pi');
+  }
+
+  isGpioPolled() {
+    return this.settings.pollingInterval > 0 && this.isRaspberryPi() && this.getStoreValue('has_gpio') !== false;
+  }
+
+  async detectGpio() {
+    if (!this.isRaspberryPi() || this.getStoreValue('has_gpio') === true) return;
+    const { method } = await this.rpi.getGPIOStates();
+    if (this.getStoreValue('has_gpio') === !!method) return;
+    this.log(`GPIO of ${this.getName()}: ${method || 'not available'}`);
+    await this.setStoreValue('has_gpio', !!method);
+    this.restartDevice(1000).catch((err) => this.error(err));
   }
 
   async setCapability(capability, value) {
@@ -314,12 +338,14 @@ class RPiDevice extends Device {
     );
     let sysInfoChanged = false;
     Object.entries(newSysInfo).forEach((entry) => {
-      if (currentSettings[entry[0]] && (currentSettings[entry[0]] !== entry[1])) {
+      if (currentSettings[entry[0]] !== entry[1]) {
         this.log(`${this.getName()} updating sysInfo`, entry[0], entry[1]);
         sysInfoChanged = true;
       }
     });
-    if (sysInfoChanged) this.setSettings(newSysInfo).catch((err) => this.error(err));
+    if (!sysInfoChanged) return;
+    await this.setSettings(newSysInfo).catch((err) => this.error(err));
+    this.settings = { ...this.settings, ...newSysInfo };
   }
 
   async updateGpioState(gpio) {
@@ -347,7 +373,7 @@ class RPiDevice extends Device {
           }
         }
       }
-      this.lastGpio = { ...gpio };
+      this.lastGpio = { ...this.lastGpio, ...gpio };
     } catch (error) {
       this.error(error);
     }
@@ -357,76 +383,19 @@ class RPiDevice extends Device {
     try {
       const speeds = this.calculateSpeed(stats, this.lastStats);
 
-      let added = false;
-
-      const isRaspberryPi = this.settings.model && this.settings.model.toLowerCase().includes('raspberry pi');
-      if (isRaspberryPi && (this.getStoreValue('has_gpio') === null || this.getStoreValue('has_gpio') === undefined)) {
-        const { method } = await this.rpi.getGPIOStates().catch(() => ({ method: null }));
-        const hasGpio = method !== null;
-        this.log(`Dynamic GPIO check result for ${this.getName()}: hasGpio = ${hasGpio} (method: ${method})`);
-        await this.setStoreValue('has_gpio', hasGpio).catch((err) => this.error(err));
-        if (!hasGpio) {
-          added = true;
+      let changed = false;
+      for (const { key, stat } of OPTIONAL_CAPABILITIES) {
+        const isPresent = stats[stat] !== null && stats[stat] !== undefined;
+        this.missingSince[key] = isPresent ? null : this.missingSince[key] || Date.now();
+        const isGone = !isPresent && Date.now() - this.missingSince[key] >= MAX_MISSING_TIME;
+        const stored = this.getStoreValue(key);
+        const isKnown = stored === true || stored === false;
+        if (stored !== isPresent && (isPresent || !isKnown || isGone)) {
+          await this.setStoreValue(key, isPresent);
+          changed = true;
         }
       }
-
-      if (stats.cpuFanSpeed !== null && stats.cpuFanSpeed !== undefined) {
-        if (this.getStoreValue('has_fan') !== true) {
-          await this.setStoreValue('has_fan', true).catch((err) => this.error(err));
-        }
-        if (!this.hasCapability('meter_fan_speed')) {
-          this.log(`Adding meter_fan_speed capability dynamically for ${this.getName()}`);
-          await this.addCapability('meter_fan_speed').catch((err) => this.error(err));
-          added = true;
-        }
-      } else {
-        if (this.getStoreValue('has_fan') !== false) {
-          await this.setStoreValue('has_fan', false).catch((err) => this.error(err));
-        }
-        if (this.hasCapability('meter_fan_speed')) {
-          this.log(`Removing meter_fan_speed capability dynamically for ${this.getName()}`);
-          await this.removeCapability('meter_fan_speed').catch((err) => this.error(err));
-        }
-      }
-
-      const hasFanPct = stats.cpuFanPwm !== null && stats.cpuFanPwm !== undefined;
-      if (this.getStoreValue('has_fan_pct') !== hasFanPct) {
-        await this.setStoreValue('has_fan_pct', hasFanPct).catch((err) => this.error(err));
-      }
-      if (hasFanPct) {
-        if (!this.hasCapability('meter_fan_speed_pct')) {
-          this.log(`Adding meter_fan_speed_pct capability dynamically for ${this.getName()}`);
-          await this.addCapability('meter_fan_speed_pct').catch((err) => this.error(err));
-          added = true;
-        }
-      } else if (this.hasCapability('meter_fan_speed_pct')) {
-        this.log(`Removing meter_fan_speed_pct capability dynamically for ${this.getName()}`);
-        await this.removeCapability('meter_fan_speed_pct').catch((err) => this.error(err));
-      }
-
-      if (stats.gpuTemp !== null && stats.gpuTemp !== undefined) {
-        if (this.getStoreValue('has_gpu_temp') !== true) {
-          await this.setStoreValue('has_gpu_temp', true).catch((err) => this.error(err));
-        }
-        if (!this.hasCapability('measure_temperature.gpu')) {
-          this.log(`Adding measure_temperature.gpu capability dynamically for ${this.getName()}`);
-          await this.addCapability('measure_temperature.gpu').catch((err) => this.error(err));
-          added = true;
-        }
-      } else {
-        if (this.getStoreValue('has_gpu_temp') !== false) {
-          await this.setStoreValue('has_gpu_temp', false).catch((err) => this.error(err));
-        }
-        if (this.hasCapability('measure_temperature.gpu')) {
-          this.log(`Removing measure_temperature.gpu capability dynamically for ${this.getName()}`);
-          await this.removeCapability('measure_temperature.gpu').catch((err) => this.error(err));
-        }
-      }
-
-      if (added) {
-        this.log('Re-ordering capabilities to put fan and GPU capabilities in the correct position...');
-        await this.migrate().catch((err) => this.error(err));
-      }
+      if (changed) this.restartDevice(1000).catch((err) => this.error(err));
 
       const capabilityStates = {
         'measure_temperature.cpu': stats.cpuTemp,
@@ -480,7 +449,15 @@ class RPiDevice extends Device {
     }
   }
 
+  async refreshGpio() {
+    if (!this.rpi) throw Error('Rpi not ready');
+    if (this.lastGpio && this.isGpioPolled()) return;
+    const { states } = await this.rpi.getGPIOStates();
+    await this.updateGpioState(states);
+  }
+
   async gpioIsHigh(args) {
+    await this.refreshGpio();
     if (!this.lastGpio || !this.lastGpio[args.io]) throw Error('GPIO state unkown');
     return this.lastGpio[args.io].level;
   }
@@ -501,13 +478,11 @@ class RPiDevice extends Device {
   async setGpioOutput(args, source) {
     try {
       if (!this.rpi) throw Error('Rpi not ready');
-      if (!this.lastGpio) {
-        const { states: gpio } = await this.rpi.getGPIOStates();
-        await this.updateGpioState(gpio);
-      }
-      if (this?.lastGpio[args.io]?.func !== 'OUTPUT') throw Error(`GPIO${args.io} is not set as OUTPUT`);
+      await this.refreshGpio();
+      if (this.lastGpio?.[args.io]?.func !== 'OUTPUT') throw Error(`GPIO${args.io} is not set as OUTPUT`);
       this.log(`${this.getName()} Setting GPIO${args.io} to ${args.high} by ${source}`);
-      await this.rpi.setGPIOState(args);
+      const { states } = await this.rpi.setGPIOState(args);
+      await this.updateGpioState(states);
       return true;
     } catch (error) {
       this.error(`${this.getName()}`, error && error.message);
@@ -519,7 +494,8 @@ class RPiDevice extends Device {
     try {
       if (!this.rpi) throw Error('Rpi not ready');
       this.log(`${this.getName()} Setting GPIO${args.io} to OUTPUT ${args.output} by ${source}`);
-      await this.rpi.setGPIOFunction(args);
+      const { states } = await this.rpi.setGPIOFunction(args);
+      await this.updateGpioState(states);
       return true;
     } catch (error) {
       this.error(`${this.getName()}`, error && error.message);

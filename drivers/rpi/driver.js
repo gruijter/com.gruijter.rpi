@@ -119,6 +119,7 @@ class RPiDriver extends Driver {
     try {
       await rpi.connect();
       const sysInfo = await rpi.getSysInfo();
+      if (!sysInfo.serial) throw Object.assign(new Error('This system gives no name or serial number'), { code: 'commandFailed' });
       const isOther = (d) => d !== device && (d.getSettings().serial || d.getData().id) === sysInfo.serial;
       if (device && this.getDevices().some(isOther)) throw Object.assign(new Error('Another device has this system'), { code: 'inUse' });
       if (!privateKey || RPI.hasPassphrase(privateKey)) {

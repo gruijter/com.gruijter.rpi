@@ -12,23 +12,25 @@ const netDev = (wlan, eth) => `Inter-|   Receive                                
  wlan1: 5 1 0 0 0 0 0 0 5 1 0 0 0 0 0 0`;
 
 const rpi4 = {
-  'cat /proc/cpuinfo': 'processor\t: 0\nprocessor\t: 1\nprocessor\t: 2\nprocessor\t: 3\nRevision\t: b03111\nSerial\t\t: 1000000003a833d2\nModel\t\t: Raspberry Pi 4 Model B Rev 1.1\n',
-  'cat /etc/os-release': 'PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"\nNAME="Debian GNU/Linux"\nVERSION_ID="12"\nVERSION="12 (bookworm)"\n',
-  'uname -m': 'aarch64',
-  'uname -n': 'rpi4',
-  'cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq': '1500000',
-  'cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq': '600000',
-  'uptime -s': '2024-08-05 12:07:42',
-  uptime: ' 14:03:55 up 1 day, 58 min,  2 users,  load average: 0.17, 0.14, 0.15',
-  'vcgencmd measure_temp': "temp=50.1'C",
-  '(for f in /sys/class/thermal': '44388',
-  'df /': 'Filesystem     1K-blocks    Used Available Use% Mounted on\n/dev/mmcblk0p2  30000000 2400000  27600000   8% /',
-  'cat /proc/net/dev': netDev([51140057, 112483994], [100, 200]),
-  'cat /proc/meminfo': 'MemTotal:        4000000 kB\nMemFree:          100000 kB\nMemAvailable:    3240000 kB\nBuffers: 1 kB\nCached: 1 kB',
-  'cat /proc/uptime': '89880.12 300000.00',
-  'cat /proc/loadavg': '0.21 0.14 0.15 1/78 12345',
-  'cat /proc/stat': 'cpu  100 0 100 700 100 0 0 0 0 0\ncpu0 1 1 1 1\nprocs_running 2\nprocs_blocked 1',
-  'last -50': 'pi       pts/0        10.0.0.18        2024-08-06T10:52:20+02:00   still logged in\n\nwtmp begins 2024-08-01T10:50:14+02:00',
+  names: 'rpi4\naarch64',
+  cpuInfo: 'processor\t: 0\nprocessor\t: 1\nprocessor\t: 2\nprocessor\t: 3\nRevision\t: b03111\nSerial\t\t: 1000000003a833d2\nModel\t\t: Raspberry Pi 4 Model B Rev 1.1\n',
+  osInfo: 'PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"\nNAME="Debian GNU/Linux"\nVERSION_ID="12"\nVERSION="12 (bookworm)"\n',
+  cpuMaxFreq: '1500000',
+  model: 'Raspberry Pi 4 Model B Rev 1.1\0',
+  serial: '1000000003a833d2\0',
+  proc: [
+    '89880.12 300000.00',
+    '0.21 0.14 0.15 1/78 12345',
+    'MemTotal:        4000000 kB\nMemFree:          100000 kB\nMemAvailable:    3240000 kB\nBuffers: 1 kB\nCached: 1 kB',
+    'cpu  100 0 100 700 100 0 0 0 0 0\ncpu0 1 1 1 1\nprocs_running 2\nprocs_blocked 1',
+  ].join('\n'),
+  net: netDev([51140057, 112483994], [100, 200]),
+  cpuTemp: '44388',
+  cpuFreq: '600000',
+  logins: 'pi       pts/0        10.0.0.18        2024-08-06T10:52:20+02:00   still logged in\n\nwtmp begins 2024-08-01T10:50:14+02:00',
+  gpuTemp: "temp=50.1'C",
+  storage: 'Filesystem     1K-blocks    Used Available Use% Mounted on\n/dev/mmcblk0p2  30000000 2400000  27600000   8% /',
+  users: ' 14:03:55 up 1 day, 58 min,  2 users,  load average: 0.17, 0.14, 0.15',
 };
 
 test('system info of an RPi', async () => {
@@ -45,11 +47,27 @@ test('system info of an RPi', async () => {
   });
 });
 
-test('a system without a serial number uses the product UUID or the host name', async () => {
+test('a system without a usable serial number uses another identity', async () => {
   const getSerial = async (outputs) => (await new FakeRPi(outputs).getSysInfo()).serial;
-  const pc = { 'cat /proc/cpuinfo': 'processor\t: 0\n', 'uname -n': 'pc' };
-  assert.strictEqual(await getSerial({ ...pc, 'cat /sys/class/dmi/id/product_uuid': 'abc-123\n' }), 'abc-123');
-  assert.strictEqual(await getSerial(pc), 'pc');
+  const other = { cpuInfo: 'processor\t: 0\nSerial\t\t: 0000000000000000\n', names: 'other\narmv7l' };
+  assert.strictEqual(await getSerial({ ...other, serial: '02c00042\0', uuid: 'abc-123' }), '02c00042');
+  assert.strictEqual(await getSerial({ ...other, uuid: 'abc-123', machineId: 'f00d' }), 'abc-123');
+  assert.strictEqual(await getSerial({ ...other, machineId: 'f00d' }), 'f00d');
+  assert.strictEqual(await getSerial(other), 'other');
+  assert.strictEqual(await getSerial({}), null);
+});
+
+test('an RPi with a kernel that hides the model in cpuinfo', async () => {
+  const { model, serial } = await new FakeRPi({ ...rpi4, cpuInfo: 'processor\t: 0\n' }).getSysInfo();
+  assert.deepStrictEqual([model, serial], ['Raspberry Pi 4 Model B Rev 1.1', '1000000003a833d2']);
+});
+
+test('half an answer is an error, not a set of empty values', async () => {
+  const rpi = new FakeRPi(rpi4);
+  rpi.execute = async () => 'Welcome!\n___RPISSH___names\nrpi4\n';
+  await assert.rejects(rpi.getSysInfo(), { code: 'commandFailed' });
+  rpi.execute = async () => 'unknown command';
+  await assert.rejects(rpi.poll({ gpio: true }), { code: 'commandFailed' });
 });
 
 test('statistics of an RPi, read with one command', async () => {
@@ -59,9 +77,9 @@ test('statistics of an RPi, read with one command', async () => {
   const stats = await rpi.getStats();
   assert.strictEqual(rpi.commands.length, 1);
   const {
-    bootDate, timestamp, lastLogins, ...values
+    timestamp, lastLogins, ...values
   } = stats;
-  assert.ok(bootDate instanceof Date && timestamp instanceof Date);
+  assert.ok(timestamp instanceof Date);
   assert.strictEqual(lastLogins.length, 1);
   assert.deepStrictEqual(values, {
     uptime: '1 days, 0:58',
@@ -86,30 +104,29 @@ test('statistics of an RPi, read with one command', async () => {
 test('CPU usage is measured between two polls, and waiting for the disk is not usage', async () => {
   const rpi = new FakeRPi({ ...rpi4 });
   await rpi.getStats();
-  rpi.outputs['cat /proc/stat'] = 'cpu  120 0 110 740 130 0 0 0 0 0';
+  rpi.outputs.proc = 'cpu  120 0 110 740 130 0 0 0 0 0';
   assert.strictEqual((await rpi.getStats()).cpuUsage, 30);
 });
 
 test('fan, old kernel and BusyBox', async () => {
   const rpi = new FakeRPi({
     ...rpi4,
-    'cat /sys/devices/platform/cooling_fan/hwmon/*/fan1_input': '2950',
-    'cat /sys/devices/platform/cooling_fan/hwmon/*/pwm1': '75',
-    'cat /proc/meminfo': 'MemTotal: 1000 kB\nMemFree: 300 kB\nBuffers: 100 kB\nCached: 200 kB',
-    'df /': 'Filesystem           1K-blocks      Used Available Use% Mounted on\n/dev/root\n                      30000000 2400000  27600000  12% /',
+    fan: '2950|75',
+    proc: 'MemTotal: 1000 kB\nMemFree: 300 kB\nBuffers: 100 kB\nCached: 200 kB',
+    storage: 'Filesystem           1K-blocks      Used Available Use% Mounted on\n/dev/root\n                      30000000 2400000  27600000  12% /',
   });
   const stats = await rpi.getStats();
   assert.deepStrictEqual([stats.cpuFanSpeed, stats.cpuFanPwm, stats.memUsage, stats.storageUsage], [2950, 75, 40, 12]);
 });
 
 test('a system where nearly every command fails still gives statistics', async () => {
-  const stats = await new FakeRPi({ 'cat /proc/uptime': '60.00 1.00' }).getStats();
+  const stats = await new FakeRPi({ proc: '60.00 1.00' }).getStats();
   assert.deepStrictEqual([stats.uptime, stats.gpuTemp, stats.cpuTemp, stats.users, stats.lastLogins], ['0:01', null, null, 0, []]);
 });
 
 test('GPIO states of pinctrl and of raspi-gpio', async () => {
   const pinctrl = await new FakeRPi({
-    'pinctrl get': [
+    gpio: [
       ' 0: ip    pu | hi // ID_SDA/GPIO0 = input',
       ' 4: op dl pd | lo // GPIO4 = output',
       ' 5: op -- pn | hi // GPIO5 = output',
@@ -133,22 +150,73 @@ test('GPIO states of pinctrl and of raspi-gpio', async () => {
       },
     },
   });
-  const old = await new FakeRPi({ 'raspi-gpio get': 'BANK0 (GPIO 0 to 27):\nGPIO 0: level=1 func=INPUT pull=UP\nGPIO 42: level=0 func=OUTPUT pull=UP' }).getGPIOStates();
+  const old = await new FakeRPi({ gpio: 'BANK0 (GPIO 0 to 27):\nGPIO 0: level=1 func=INPUT pull=UP\nGPIO 42: level=0 func=OUTPUT pull=UP' }).getGPIOStates();
   assert.strictEqual(old.method, 'raspi-gpio');
   assert.deepStrictEqual(Object.values(old.states).map(({ level, func }) => [level, func]), [[true, 'INPUT'], [false, 'OUTPUT']]);
   assert.deepStrictEqual(await new FakeRPi({}).getGPIOStates(), { states: {}, method: null });
+  assert.deepStrictEqual(await new FakeRPi({ gpio: 'No GPIO chips found' }).getGPIOStates(), { states: {}, method: null });
 });
 
-test('setting a GPIO falls back to raspi-gpio', async () => {
-  const modern = new FakeRPi({ 'pinctrl set': '' });
-  await modern.setGPIOState({ io: 5, high: true });
-  await modern.setGPIOFunction({ io: 5, output: false });
-  assert.deepStrictEqual(modern.commands, ['pinctrl set 5 dh', 'pinctrl set 5 ip']);
-  const old = new FakeRPi({ 'raspi-gpio set': '' });
-  await old.setGPIOState({ io: 6, high: false });
-  await old.setGPIOFunction({ io: 6, output: true });
-  assert.deepStrictEqual(old.commands, ['pinctrl set 6 dl', 'raspi-gpio set 6 dl', 'pinctrl set 6 op', 'raspi-gpio set 6 op']);
-  await assert.rejects(new FakeRPi({}).setGPIOState({ io: 5, high: true }));
+test('GPIO states of an RPi 0 to 3, which cannot show the pull, and of an RPi 5', async () => {
+  const getStates = async (gpio) => Object.values((await new FakeRPi({ gpio }).getGPIOStates()).states)
+    .map(({
+      level, func, alt, pull,
+    }) => [level, func, alt, pull]);
+  assert.deepStrictEqual(await getStates(' 0: ip    -- | hi // ID_SDA/GPIO0 = input\n14: a0    -- | hi // TXD0/GPIO14 = TXD0\n17: op dh -- | hi // GPIO17 = output'), [
+    [true, 'INPUT', null, null], [true, 'ALT', 0, null], [true, 'OUTPUT', null, null],
+  ]);
+  assert.deepStrictEqual(await getStates(' 2: no    pu | -- // GPIO2 = none\n 3: no    pu | hi // GPIO3 = none'), [[true, null, null, 'UP']]);
+  assert.deepStrictEqual(await getStates('GPIO 2: level=1 alt=0 func=SDA1 pull=UP\nGPIO 3: level=0 fsel=1 func=OUTPUT'), [
+    [true, 'SDA1', 0, 'UP'], [false, 'OUTPUT', null, null],
+  ]);
+});
+
+test('a GPIO is set and read back with one command', async () => {
+  const rpi = new FakeRPi({ '{ pinctrl set 5 dh': ' 5: op dh -- | hi // GPIO5 = output' });
+  const { states } = await rpi.setGPIOState({ io: 5, high: true });
+  assert.deepStrictEqual([states[5].level, states[5].func], [true, 'OUTPUT']);
+  assert.deepStrictEqual(rpi.commands, ["sh -c '{ pinctrl set 5 dh && pinctrl get 5; } || { raspi-gpio set 5 dh && raspi-gpio get 5; }'"]);
+  await assert.rejects(new FakeRPi({}).setGPIOFunction({ io: 5, output: true }));
+  for (const io of ['5; reboot', 54, -1, undefined]) await assert.rejects(rpi.setGPIOState({ io, high: true }), /Invalid GPIO/);
+  assert.strictEqual(rpi.commands.length, 1);
+});
+
+test('storage, users and GPU temperature are read once a minute', async ({ mock }) => {
+  mock.timers.enable({ apis: ['Date'], now: 1e12 });
+  const rpi = new FakeRPi(rpi4);
+  await rpi.getStats();
+  mock.timers.tick(59000);
+  const stats = await rpi.getStats();
+  assert.ok(!rpi.commands.at(-1).includes('df /'));
+  assert.deepStrictEqual([stats.storageUsage, stats.users, stats.gpuTemp], [8, 2, 50.1]);
+  mock.timers.tick(1000);
+  await rpi.getStats();
+  assert.ok(rpi.commands.at(-1).includes('df /'));
+});
+
+test('logins and logouts on a system without last', async () => {
+  const session = (id, values) => Object.entries(values).map(([key, value]) => `/run/systemd/sessions/${id}:${key}=${value}`).join('\n');
+  const homey = session(1, {
+    USER: 'pi', CLASS: 'user', STATE: 'active', REMOTE_HOST: '10.0.0.2', REALTIME: '1700000000000000',
+  });
+  const manager = session(2, { USER: 'pi', CLASS: 'manager', REALTIME: '1700000001000000' });
+  const ssh = session(3, {
+    USER: 'ann', CLASS: 'user', STATE: 'active', REMOTE_HOST: 'fe80::1', REALTIME: '1700000002000000',
+  });
+  const screen = session('c4', {
+    USER: 'bob', CLASS: 'user', STATE: 'online', TTY: 'tty1', REALTIME: '1700000003000000',
+  });
+  const rpi = new FakeRPi({ client: '10.0.0.2 5000 10.0.0.3 22' });
+  const poll = async (...sessions) => {
+    rpi.outputs.logins = ['SESSIONS', homey, manager, ...sessions].join('\n');
+    const { newUsers, goneUsers } = rpi.findLogsDelta(await rpi.getLastLogin());
+    return [newUsers.map(({ user }) => user), goneUsers.map(({ user }) => user)];
+  };
+  assert.deepStrictEqual(await poll(), [[], []]);
+  assert.deepStrictEqual(await poll(ssh, screen), [['ann', 'bob'], []]);
+  assert.deepStrictEqual(await poll(screen), [[], ['ann']]);
+  assert.deepStrictEqual(await poll(screen.replace('online', 'closing')), [[], ['bob']]);
+  assert.deepStrictEqual(await poll(), [[], []]);
 });
 
 test('Docker containers, also one that is stopped and has no ports', async () => {
@@ -159,7 +227,7 @@ test('Docker containers, also one that is stopped and has no ports', async () =>
   ];
   const widths = rows[0].map((_, i) => Math.max(...rows.map((row) => row[i].length)) + 3);
   const output = rows.map((row) => row.map((cell, i) => cell.padEnd(widths[i])).join('').trimEnd()).join('\n');
-  const [first, second] = await new FakeRPi({ 'sudo docker ps -a': output }).getContainers();
+  const [first, second] = await new FakeRPi({ '$(command -v sudo) docker ps -a': output }).getContainers();
   assert.deepStrictEqual(Object.keys(first), rows[0]);
   assert.deepStrictEqual(Object.values(first), rows[1]);
   assert.deepStrictEqual(Object.values(second), rows[2]);
@@ -167,6 +235,7 @@ test('Docker containers, also one that is stopped and has no ports', async () =>
 });
 
 test('active users, also one without a terminal', async () => {
+  assert.deepStrictEqual(await new FakeRPi({ w: 'no header here' }).getUsers(), []);
   const users = await new FakeRPi({
     w: ` 21:44:10 up 1 day,  2 users,  load average: 0.10, 0.10, 0.10
 USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT

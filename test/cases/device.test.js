@@ -21,6 +21,17 @@ const createDevice = (rpi = {}) => {
     log: quiet,
     error: quiet,
     getName: () => 'test',
+    settings: { model: 'Raspberry Pi 4 Model B', pollingInterval: 5, pollingIntervalSlow: 10 },
+    store: {},
+    getStoreValue: (key) => device.store[key],
+    setStoreValue: async (key, value) => {
+      device.store[key] = value;
+    },
+    setAvailable: async () => {},
+    restarts: 0,
+    restartDevice: async () => {
+      device.restarts += 1;
+    },
     hasCapability: () => true,
     setCapabilityValue: async (capability, value) => {
       values[capability] = value;
@@ -53,11 +64,81 @@ test('only a GPIO that is an output can be set', async () => {
   const sent = [];
   const device = createDevice({
     getGPIOStates: async () => ({ states: { 5: input(true), 6: output(true) } }),
-    setGPIOState: async (set) => sent.push(set),
+    setGPIOState: async (set) => {
+      sent.push(set);
+      return { states: { [set.io]: output(set.high) } };
+    },
   });
   await assert.rejects(device.setGpioOutput({ io: 5, high: true }, 'test'), /GPIO5/);
   assert.strictEqual(await device.setGpioOutput({ io: 6, high: false }, 'test'), true);
   assert.deepStrictEqual(sent, [{ io: 6, high: false }]);
+  assert.strictEqual(device.values['onoff.gpio6'], false);
+  assert.deepStrictEqual(device.triggers, [['low', 6]]);
+});
+
+test('the poll reads GPIO only on an RPi that has it, and waits for the interval after a failure', async ({ mock }) => {
+  mock.timers.enable({ apis: ['Date'], now: 1e12 });
+  const polls = [];
+  let fail = false;
+  const device = createDevice({
+    getSysInfo: async () => ({}),
+    poll: async (what) => {
+      polls.push(what);
+      if (fail) throw Error('failed');
+      return { gpio: what.gpio && { states: {}, method: 'pinctrl' } };
+    },
+  });
+  Object.assign(device, {
+    watchDogCounter: 5, lastPollFastTm: 0, lastPollSlowTm: 0, lastHourlyPollTm: 1e12, getSettings: () => ({}),
+  });
+  device.store.has_gpio = true;
+  await device.doPoll();
+  assert.deepStrictEqual(polls, [{ stats: true, gpio: true }]);
+  fail = true;
+  for (let i = 0; i < 10; i += 1) {
+    mock.timers.tick(1000);
+    await device.doPoll();
+  }
+  assert.deepStrictEqual([polls.length, device.watchDogCounter], [3, 3]);
+  device.store.has_gpio = false;
+  mock.timers.tick(10000);
+  await device.doPoll();
+  assert.deepStrictEqual(polls.at(-1), { stats: true, gpio: false });
+});
+
+test('an RPi whose GPIO was not recognised before gets its tiles; another system is not asked', async () => {
+  let asked = 0;
+  const device = createDevice({
+    getGPIOStates: async () => {
+      asked += 1;
+      return { states: {}, method: 'pinctrl' };
+    },
+  });
+  device.store.has_gpio = false;
+  await device.detectGpio();
+  await device.detectGpio();
+  assert.deepStrictEqual([asked, device.store.has_gpio, device.restarts], [1, true, 1]);
+  device.store.has_gpio = false;
+  device.settings.model = 'Orange Pi Zero';
+  await device.detectGpio();
+  assert.strictEqual(asked, 1);
+});
+
+test('a tile disappears only when its value is missing for five minutes', async ({ mock }) => {
+  mock.timers.enable({ apis: ['Date'], now: 1e12 });
+  const device = createDevice();
+  device.missingSince = {};
+  Object.assign(device.store, { has_fan: false, has_fan_pct: false, has_gpu_temp: true });
+  const stats = { gpuTemp: null, cpuFanSpeed: null, cpuFanPwm: null };
+  await device.updateDeviceState(stats);
+  mock.timers.tick(299000);
+  await device.updateDeviceState(stats);
+  assert.deepStrictEqual([device.store.has_gpu_temp, device.restarts], [true, 0]);
+  mock.timers.tick(1000);
+  await device.updateDeviceState(stats);
+  assert.deepStrictEqual([device.store.has_gpu_temp, device.restarts], [false, 1]);
+  await device.updateDeviceState({ ...stats, gpuTemp: 50 });
+  assert.deepStrictEqual([device.store.has_gpu_temp, device.restarts], [true, 2]);
 });
 
 test('network speeds in Mbit/s, never negative after a reboot', () => {
